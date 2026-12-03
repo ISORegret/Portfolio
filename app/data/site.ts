@@ -3,7 +3,10 @@
  * Edit here — no code changes needed for most updates.
  */
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://isoregretmedia.com';
+const CANONICAL_SITE_URL = 'https://isoregretmedia.com';
+
+/** Canonical host for metadata, sitemap, and JSON-LD. Override with NEXT_PUBLIC_SITE_URL on Vercel if needed. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || CANONICAL_SITE_URL) as typeof CANONICAL_SITE_URL;
 
 /** Used in <meta name="keywords"> and for internal consistency — search engines weigh content & titles more, but this helps focus. */
 export const seoKeywords = [

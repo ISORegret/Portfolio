@@ -34,28 +34,41 @@ export function pageMetadata(opts: {
   }
 }
 
-export function localBusinessBase() {
+/** Single sitewide LocalBusiness entity — emitted once in the root layout. */
+export function siteLocalBusinessJsonLd() {
   return {
-    '@type': ['ProfessionalService', 'LocalBusiness'],
+    '@context': 'https://schema.org',
+    '@type': ['Photographer', 'ProfessionalService', 'LocalBusiness'],
     name: siteConfig.brandName,
     url: SITE_URL,
+    image: `${SITE_URL}/og.jpg`,
     email: 'Brickel.Ryan@icloud.com',
-    areaServed: [
-      'Jacksonville, FL',
-      'St. Augustine, FL',
-      'Amelia Island, FL',
-      'Daytona, FL',
-      'First Coast, FL',
-    ],
-    sameAs: ['https://www.instagram.com/iso.regret/'],
+    description: siteConfig.defaultDescription,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Jacksonville',
       addressRegion: 'FL',
       addressCountry: 'US',
     },
+    areaServed: [...AREA_SERVED],
+    sameAs: ['https://www.instagram.com/iso.regret/'],
+    priceRange: '$150–$2,500',
   }
 }
+
+const AREA_SERVED = [
+  'Jacksonville, FL',
+  'St. Augustine, FL',
+  'Amelia Island, FL',
+  'Daytona, FL',
+  'First Coast, FL',
+] as const
+
+const providerRef = () => ({
+  '@type': 'LocalBusiness' as const,
+  name: siteConfig.brandName,
+  url: SITE_URL,
+})
 
 export function faqPageSchema(items: FaqEntry[]) {
   return {
@@ -77,18 +90,13 @@ export function serviceSchema(opts: {
 }) {
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      { '@context': 'https://schema.org', ...localBusinessBase() },
-      {
-        '@type': 'Service',
-        name: opts.name,
-        description: opts.description,
-        serviceType: opts.serviceType,
-        provider: { '@type': 'LocalBusiness', name: siteConfig.brandName, url: SITE_URL },
-        areaServed: localBusinessBase().areaServed,
-        url: canonical(opts.path),
-      },
-    ],
+    '@type': 'Service',
+    name: opts.name,
+    description: opts.description,
+    serviceType: opts.serviceType,
+    provider: providerRef(),
+    areaServed: [...AREA_SERVED],
+    url: canonical(opts.path),
   }
 }
 
@@ -100,21 +108,16 @@ export function offerCatalogSchema(path: string) {
   ]
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      { '@context': 'https://schema.org', ...localBusinessBase() },
-      {
-        '@type': 'OfferCatalog',
-        name: 'ISO.Regret photography packages',
-        url: canonical(path),
-        itemListElement: packages.map((pkg) => ({
-          '@type': 'Offer',
-          name: pkg.name,
-          price: pkg.price,
-          priceCurrency: 'USD',
-          description: pkg.description,
-          seller: { '@type': 'LocalBusiness', name: siteConfig.brandName },
-        })),
-      },
-    ],
+    '@type': 'OfferCatalog',
+    name: 'ISO.Regret photography packages',
+    url: canonical(path),
+    itemListElement: packages.map((pkg) => ({
+      '@type': 'Offer',
+      name: pkg.name,
+      price: pkg.price,
+      priceCurrency: 'USD',
+      description: pkg.description,
+      seller: providerRef(),
+    })),
   }
 }

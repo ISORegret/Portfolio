@@ -5,6 +5,7 @@ import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import SiteLoader from '../components/SiteLoader'
 import { SITE_URL, siteConfig, seoKeywords } from './data/site'
+import { siteLocalBusinessJsonLd } from '../lib/seo'
 
 const display = Playfair_Display({
   subsets: ['latin'],
@@ -58,24 +59,7 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': ['Photographer', 'LocalBusiness'],
-  name: siteConfig.brandName,
-  url: SITE_URL,
-  image: `${SITE_URL}/og.jpg`,
-  email: 'Brickel.Ryan@icloud.com',
-  description: siteConfig.defaultDescription,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Jacksonville',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: ['Jacksonville, FL', 'St. Augustine, FL', 'Amelia Island, FL', 'Daytona, FL', 'First Coast, FL'],
-  sameAs: ['https://www.instagram.com/iso.regret/'],
-  priceRange: '$150–$2,500',
-}
+const jsonLd = siteLocalBusinessJsonLd()
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

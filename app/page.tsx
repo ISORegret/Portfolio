@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import FilmGallery from '../components/FilmGallery'
 import HomeHero from '../components/HomeHero'
 import PricingPackages from '../components/PricingPackages'
@@ -11,6 +12,13 @@ import { buildArchive } from '../lib/files'
 import { albumHrefWithFrom } from '../lib/albumBackNavigation'
 
 import { projects } from '../app/data/projects'
+import { canonical, faqPageSchema } from '../lib/seo'
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: canonical('/'),
+  },
+}
 
 /**
  * The design mock's exact Shoots wall — 7 numbered tiles, 12-col grid
@@ -66,6 +74,8 @@ const faqs = [
   },
 ] as const
 
+const homeFaqSchema = faqPageSchema([...faqs])
+
 export default function Page() {
   const films = buildArchive().filter((file) => file.kind === 'film' && file.src && file.poster)
   const filmTiles: MockTile[] = films.map((film) => ({
@@ -83,6 +93,7 @@ export default function Page() {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }} />
       <HomeHero />
 
       <section className="band band-ink statement-band" aria-label="Introduction">
@@ -99,6 +110,10 @@ export default function Page() {
               {' · '}
               <Link href="/pricing" className="text-link">
                 Pricing &amp; packages
+              </Link>
+              {' · '}
+              <Link href="/car-photoshoot-cost" className="text-link">
+                Car photoshoot cost
               </Link>
               {' · '}
               <Link href="/files" className="text-link">

@@ -57,7 +57,7 @@ export default function PricingPage() {
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]} />
           <Reveal>
             <p className="eyebrow">Jacksonville, FL</p>
-            <h1 className="display display-xl mt-3">Photography pricing and packages</h1>
+            <h1 className="display display-xl mt-3">Photography pricing and packages in Jacksonville</h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-[rgb(var(--text-muted))]">
               Published rates for photo and video work in Jacksonville and across the First Coast. Every package ends in
               an edited Pixieset gallery; films are included on Signature and Cinematic when motion is part of the brief.
