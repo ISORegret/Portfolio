@@ -3,7 +3,10 @@
  * Edit here — no code changes needed for most updates.
  */
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://isoregretmedia.com';
+// Canonical host, decided Dec 2, 2026: https://isoregretmedia.com (no www).
+// Hardcoded on purpose — the sitemap used to list www.isoregret.com URLs
+// (from the Vercel env var) and that host times out.
+export const SITE_URL = 'https://isoregretmedia.com';
 
 /** Used in <meta name="keywords"> and for internal consistency — search engines weigh content & titles more, but this helps focus. */
 export const seoKeywords = [
