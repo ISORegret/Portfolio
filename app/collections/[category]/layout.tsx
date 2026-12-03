@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { SITE_URL } from '../../data/site';
+import { mergeSocialMetadata, SITE_URL } from '../../../lib/seo';
 import { withBrand } from '../../../lib/brandedTitle';
 
 const titleMap: Record<string, string> = {
@@ -25,8 +25,8 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: { title: title.absolute, description, url },
     alternates: { canonical: url },
+    ...mergeSocialMetadata({ title: title.absolute, description, url }),
   };
 }
 

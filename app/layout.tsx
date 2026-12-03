@@ -1,31 +1,19 @@
 import './globals.css'
 import type { Metadata, Viewport } from 'next'
-import { Playfair_Display, Archivo } from 'next/font/google'
 import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import SiteLoader from '../components/SiteLoader'
 import { SITE_URL, siteConfig, seoKeywords } from './data/site'
+import { OG_IMAGE_ALT, OG_IMAGE_PATH, OG_IMAGE_URL, siteLocalBusinessJsonLd } from '../lib/seo'
 
-const display = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-display',
-})
-
-const sans = Archivo({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-sans',
-})
+const googleFontsStylesheet =
+  'https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=swap'
 
 const ogImage = {
-  url: '/og.jpg',
+  url: OG_IMAGE_URL,
   width: 1200,
   height: 630,
-  alt: 'ISO.Regret — Jacksonville photo and film',
+  alt: OG_IMAGE_ALT,
 }
 
 export const metadata: Metadata = {
@@ -48,7 +36,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.brandName} | Jacksonville photographer`,
     description: siteConfig.defaultDescription,
-    images: ['/og.jpg'],
+    images: [OG_IMAGE_URL],
+  },
+  icons: {
+    icon: [{ url: '/icon.png', type: 'image/png', sizes: '48x48' }],
+    apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '32x32' }],
   },
   robots: { index: true, follow: true },
 }
@@ -58,28 +50,16 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': ['Photographer', 'LocalBusiness'],
-  name: siteConfig.brandName,
-  url: SITE_URL,
-  image: `${SITE_URL}/og.jpg`,
-  email: 'Brickel.Ryan@icloud.com',
-  description: siteConfig.defaultDescription,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Jacksonville',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: ['Jacksonville', 'St. Augustine', 'Amelia Island', 'Daytona', 'First Coast'],
-  sameAs: ['https://www.instagram.com/iso.regret/'],
-  priceRange: '$150–$2,500',
-}
+const jsonLd = { ...siteLocalBusinessJsonLd(), description: siteConfig.defaultDescription }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href={googleFontsStylesheet} rel="stylesheet" />
+      </head>
       <body className="min-h-screen bg-bg font-sans text-[rgb(var(--text))] antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a

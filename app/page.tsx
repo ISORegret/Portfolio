@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import FilmGallery from '../components/FilmGallery'
 import HomeHero from '../components/HomeHero'
 import PricingPackages from '../components/PricingPackages'
@@ -9,9 +10,21 @@ import FaqAccordion from '../components/FaqAccordion'
 import SpecBuilder from '../components/SpecBuilder'
 import { buildArchive } from '../lib/files'
 import { albumHrefWithFrom } from '../lib/albumBackNavigation'
-import { faqPageJsonLd } from '../lib/seo'
+import { faqPageJsonLd, mergeSocialMetadata, SITE_URL } from '../lib/seo'
+import { siteConfig } from '../app/data/site'
 
 import { projects } from '../app/data/projects'
+
+const homeTitle = `${siteConfig.brandName} | Jacksonville photographer · automotive, real estate & events`
+
+export const metadata: Metadata = {
+  alternates: { canonical: SITE_URL },
+  ...mergeSocialMetadata({
+    title: homeTitle,
+    description: siteConfig.defaultDescription,
+    url: SITE_URL,
+  }),
+}
 
 /**
  * The design mock's exact Shoots wall — 7 numbered tiles, 12-col grid
@@ -98,6 +111,32 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="band band-charcoal" aria-labelledby="services-heading">
+        <div className="shell">
+          <Reveal>
+            <p className="eyebrow">Services</p>
+            <h2 id="services-heading" className="display display-md mt-3">
+              What I shoot
+            </h2>
+            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
+              <Link href="/automotive" className="text-link">
+                Automotive photography
+              </Link>{' '}
+              — commissioned car shoots, meets and shows, rollers and short films across Jacksonville and the First
+              Coast. Wondering what it costs? See{' '}
+              <Link href="/car-photoshoot-cost" className="text-link">
+                what a car photoshoot costs
+              </Link>{' '}
+              or the full{' '}
+              <Link href="/pricing" className="text-link">
+                pricing and packages
+              </Link>
+              .
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section id="shoots" className="band band-charcoal" aria-labelledby="shoots-heading">
         <div className="shell">
           <Reveal>
@@ -158,32 +197,6 @@ export default function Page() {
       </section>
 
       <PricingPackages />
-
-      <section className="band band-charcoal" aria-labelledby="services-heading">
-        <div className="shell">
-          <Reveal>
-            <p className="eyebrow">Services</p>
-            <h2 id="services-heading" className="display display-md mt-3">
-              What I shoot
-            </h2>
-            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              <Link href="/automotive" className="text-link">
-                Automotive photography
-              </Link>{' '}
-              — commissioned car shoots, meets and shows, rollers and short films across Jacksonville and the First
-              Coast. Wondering what it costs? See{' '}
-              <Link href="/car-photoshoot-cost" className="text-link">
-                what a car photoshoot costs
-              </Link>{' '}
-              or the full{' '}
-              <Link href="/pricing" className="text-link">
-                pricing and packages
-              </Link>
-              .
-            </p>
-          </Reveal>
-        </div>
-      </section>
 
       <section id="contact" className="band band-charcoal">
         <span id="spec" />

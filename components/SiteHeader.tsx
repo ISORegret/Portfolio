@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePathname } from 'next/navigation'
 import Wordmark from './Wordmark'
-import { isNavActive, navLinks } from '../lib/nav'
+import { bookShootHref, isNavActive, navLinks } from '../lib/nav'
 
 export default function SiteHeader() {
   const pathname = usePathname()
@@ -85,6 +85,9 @@ export default function SiteHeader() {
             )
           })}
         </nav>
+        <Link href={bookShootHref} className="site-book nav-cta" onClick={() => onNavigate(bookShootHref)}>
+          Book a shoot
+        </Link>
         <button
           type="button"
           className="menu-toggle site-menu-button"
@@ -120,6 +123,13 @@ export default function SiteHeader() {
                     </Link>
                   )
                 })}
+                <Link
+                  href={bookShootHref}
+                  className="menu-link nav-cta mt-8 self-start"
+                  onClick={() => onNavigate(bookShootHref)}
+                >
+                  Book a shoot
+                </Link>
               </nav>
             </div>,
             document.body,

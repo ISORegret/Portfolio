@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
   color-scheme: dark;
   --bg: 10 10 11;
   --bg-elevated: 18 18 20;

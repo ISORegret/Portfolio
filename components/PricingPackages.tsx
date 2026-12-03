@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { siteConfig } from '../app/data/site'
 
@@ -21,6 +22,11 @@ export default function PricingPackages() {
             <h2 id="rates-heading" className="display display-md mt-3">
               Rates
             </h2>
+            <p className="mt-4">
+              <Link href="/car-photoshoot-cost" className="text-link">
+                What does a car photoshoot cost?
+              </Link>
+            </p>
           </div>
         </div>
         <div className="grid gap-5 md:grid-cols-3">

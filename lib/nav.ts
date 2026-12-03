@@ -1,12 +1,12 @@
 /**
  * Easton Chang minimal nav: one row of small-caps links, top-right —
- * Portfolio (the Stills wall) / Motion (films) / Rates / Contact.
- * The buyer-split collections (Automotive / Real Estate / Events) are
- * still reachable from the Shoots filters and the archive; the header
- * stays out of the way and lets the work lead.
+ * Portfolio (the Stills wall) / Automotive / Motion (films) / Rates /
+ * Contact. Automotive is a top-level service page, so it gets a header
+ * link instead of living only in the footer and the homepage strip.
  */
 export const navLinks = [
   { href: '/#shoots', label: 'Portfolio' },
+  { href: '/automotive', label: 'Automotive' },
   { href: '/films', label: 'Motion' },
   { href: '/pricing', label: 'Rates' },
   { href: '/#contact', label: 'Contact' },
@@ -18,6 +18,7 @@ export function isNavActive(href: string, pathname: string, hash: string): boole
   if (href === '/#shoots') {
     return pathname === '/' && hash === '#shoots'
   }
+  if (href === '/automotive') return pathname === '/automotive' || pathname.startsWith('/automotive/')
   if (href === '/films') return pathname === '/films' || pathname.startsWith('/films/')
   if (href === '/pricing') return pathname === '/pricing'
   if (href === '/#contact') return pathname === '/' && (hash === '#contact' || hash === '#spec')

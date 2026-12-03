@@ -3,19 +3,18 @@ import Link from 'next/link'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import FaqAccordion from '../../components/FaqAccordion'
 import Reveal from '../../components/Reveal'
-import { SITE_URL, faqPageJsonLd, offerCatalogJsonLd } from '../../lib/seo'
+import { faqPageJsonLd, mergeSocialMetadata, offerCatalogJsonLd, SITE_URL } from '../../lib/seo'
+
+const costUrl = `${SITE_URL}/car-photoshoot-cost`
+const ogTitle = 'What a Car Photoshoot Costs in Jacksonville | ISO.Regret'
+const description =
+  'Car photoshoot pricing in Jacksonville, FL: packages from $150 for a short session, $650 half-day with film, $2,500 full-day cinematic. Galleries in 5 days. Book a shoot.'
 
 export const metadata: Metadata = {
   title: 'What a Car Photoshoot Costs in Jacksonville',
-  description:
-    'Car photoshoot pricing in Jacksonville, FL: packages from $150 for a short session, $650 half-day with film, $2,500 full-day cinematic. Galleries in 5 days. Book a shoot.',
-  alternates: { canonical: `${SITE_URL}/car-photoshoot-cost` },
-  openGraph: {
-    title: 'What a Car Photoshoot Costs in Jacksonville | ISO.Regret',
-    description:
-      'Car photoshoot pricing in Jacksonville, FL: packages from $150 for a short session, $650 half-day with film, $2,500 full-day cinematic. Galleries in 5 days.',
-    url: `${SITE_URL}/car-photoshoot-cost`,
-  },
+  description,
+  alternates: { canonical: costUrl },
+  ...mergeSocialMetadata({ title: ogTitle, description, url: costUrl }),
 }
 
 const faqs = [
