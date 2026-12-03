@@ -4,13 +4,15 @@ import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import SiteLoader from '../components/SiteLoader'
 import { SITE_URL, siteConfig, seoKeywords } from './data/site'
-import { siteLocalBusinessJsonLd } from '../lib/seo'
+import { absoluteAsset, DEFAULT_OG_IMAGE_PATH, siteLocalBusinessJsonLd } from '../lib/seo'
 
 const googleFontsStylesheet =
   'https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=swap'
 
+const ogImageUrl = absoluteAsset(DEFAULT_OG_IMAGE_PATH)
+
 const ogImage = {
-  url: '/og.jpg',
+  url: ogImageUrl,
   width: 1200,
   height: 630,
   alt: 'ISO.Regret — Jacksonville photo and film',
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.brandName} | Jacksonville photographer`,
     description: siteConfig.defaultDescription,
-    images: ['/og.jpg'],
+    images: [ogImageUrl],
   },
   robots: { index: true, follow: true },
 }

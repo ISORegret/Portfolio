@@ -18,6 +18,8 @@ export const metadata: Metadata = pageMetadata({
   description,
   path: '/automotive',
   absoluteTitle: true,
+  ogImagePath: '/gallery/damespoint/cover.jpg',
+  ogImageAlt: 'Automotive still at Dames Point, Jacksonville, photographed by ISO.Regret',
 })
 
 const automotiveFaqs = [

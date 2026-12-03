@@ -8,28 +8,56 @@ export function canonical(path: string): string {
   return `${SITE_URL}${normalized}`
 }
 
+export function absoluteAsset(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  return `${SITE_URL}${normalized}`
+}
+
+export const DEFAULT_OG_IMAGE_PATH = '/og.jpg'
+
+/** Canonical @id for the sitewide LocalBusiness JSON-LD node. */
+export function siteBusinessId(): string {
+  return `${SITE_URL}/#business`
+}
+
 export function pageMetadata(opts: {
   title: string
   description: string
   path: string
   absoluteTitle?: boolean
+  ogImagePath?: string
+  ogImageAlt?: string
 }): Metadata {
   const url = canonical(opts.path)
   const title = opts.absoluteTitle ? { absolute: opts.title } : opts.title
+  const imagePath = opts.ogImagePath ?? DEFAULT_OG_IMAGE_PATH
+  const imageUrl = absoluteAsset(imagePath)
+  const imageAlt = opts.ogImageAlt ?? 'ISO.Regret — Jacksonville photo and film'
+  const displayTitle = opts.absoluteTitle ? opts.title : `${opts.title} | ${siteConfig.brandName}`
+
   return {
     title,
     description: opts.description,
     alternates: { canonical: url },
     openGraph: {
-      title: opts.absoluteTitle ? opts.title : `${opts.title} | ${siteConfig.brandName}`,
+      title: displayTitle,
       description: opts.description,
       url,
       type: 'website',
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: imageAlt,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: opts.absoluteTitle ? opts.title : `${opts.title} | ${siteConfig.brandName}`,
+      title: displayTitle,
       description: opts.description,
+      images: [imageUrl],
     },
   }
 }
@@ -38,10 +66,11 @@ export function pageMetadata(opts: {
 export function siteLocalBusinessJsonLd() {
   return {
     '@context': 'https://schema.org',
+    '@id': siteBusinessId(),
     '@type': ['Photographer', 'ProfessionalService', 'LocalBusiness'],
     name: siteConfig.brandName,
     url: SITE_URL,
-    image: `${SITE_URL}/og.jpg`,
+    image: absoluteAsset(DEFAULT_OG_IMAGE_PATH),
     email: 'Brickel.Ryan@icloud.com',
     description: siteConfig.defaultDescription,
     address: {
@@ -64,11 +93,7 @@ const AREA_SERVED = [
   'First Coast, FL',
 ] as const
 
-const providerRef = () => ({
-  '@type': 'LocalBusiness' as const,
-  name: siteConfig.brandName,
-  url: SITE_URL,
-})
+const businessEntityRef = () => ({ '@id': siteBusinessId() })
 
 export function faqPageSchema(items: FaqEntry[]) {
   return {
@@ -94,7 +119,7 @@ export function serviceSchema(opts: {
     name: opts.name,
     description: opts.description,
     serviceType: opts.serviceType,
-    provider: providerRef(),
+    provider: businessEntityRef(),
     areaServed: [...AREA_SERVED],
     url: canonical(opts.path),
   }
@@ -117,7 +142,7 @@ export function offerCatalogSchema(path: string) {
       price: pkg.price,
       priceCurrency: 'USD',
       description: pkg.description,
-      seller: providerRef(),
+      seller: businessEntityRef(),
     })),
   }
 }
