@@ -18,6 +18,9 @@ const ALLOWED = new Set([
   '/collections/automotive',
   '/collections/real-estate',
   '/collections/street',
+  '/automotive',
+  '/pricing',
+  '/car-photoshoot-cost',
 ])
 
 const LABELS: Record<string, string> = {
@@ -35,6 +38,9 @@ const LABELS: Record<string, string> = {
   '/collections/automotive': 'automotive',
   '/collections/real-estate': 'real estate',
   '/collections/street': 'street',
+  '/automotive': 'automotive',
+  '/pricing': 'pricing',
+  '/car-photoshoot-cost': 'car photoshoot cost',
 }
 
 export type AlbumBackTarget = { href: string; label: string }

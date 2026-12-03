@@ -72,7 +72,7 @@ const jsonLd = {
     addressRegion: 'FL',
     addressCountry: 'US',
   },
-  areaServed: ['Jacksonville', 'Northeast Florida'],
+  areaServed: ['Jacksonville, FL', 'St. Augustine, FL', 'Amelia Island, FL', 'Daytona, FL', 'First Coast, FL'],
   sameAs: ['https://www.instagram.com/iso.regret/'],
   priceRange: '$150–$2,500',
 }

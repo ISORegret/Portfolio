@@ -5,7 +5,19 @@ import { SITE_URL } from './data/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  const staticRoutes = ['', '/files', '/films', '/blog', '/connect', '/collections/automotive', '/collections/real-estate', '/collections/street']
+  const staticRoutes = [
+    '',
+    '/automotive',
+    '/car-photoshoot-cost',
+    '/pricing',
+    '/files',
+    '/films',
+    '/blog',
+    '/connect',
+    '/collections/automotive',
+    '/collections/real-estate',
+    '/collections/street',
+  ]
 
   return [
     ...staticRoutes.map((path) => ({

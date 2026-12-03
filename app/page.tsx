@@ -92,6 +92,23 @@ export default function Page() {
             <p className="measure mt-5 text-[rgb(var(--text-muted))]">
               Cars, listings and nights worth remembering — shot in Jacksonville and across the First Coast.
             </p>
+            <p className="measure mt-4 text-sm leading-relaxed text-[rgb(var(--text-muted))]">
+              <Link href="/automotive" className="text-link">
+                Automotive photography
+              </Link>
+              {' · '}
+              <Link href="/pricing" className="text-link">
+                Pricing &amp; packages
+              </Link>
+              {' · '}
+              <Link href="/files" className="text-link">
+                Photo archive
+              </Link>
+              {' · '}
+              <Link href="/films" className="text-link">
+                Films
+              </Link>
+            </p>
           </Reveal>
         </div>
       </section>

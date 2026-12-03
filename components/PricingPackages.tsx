@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { siteConfig } from '../app/data/site'
 
@@ -22,6 +23,9 @@ export default function PricingPackages() {
               Rates
             </h2>
           </div>
+          <Link href="/pricing" className="text-link text-sm">
+            Full pricing page
+          </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {packages.map((pkg, index) => (

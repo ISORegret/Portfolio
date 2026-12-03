@@ -8,7 +8,7 @@
 export const navLinks = [
   { href: '/#shoots', label: 'Portfolio' },
   { href: '/films', label: 'Motion' },
-  { href: '/#rates', label: 'Rates' },
+  { href: '/pricing', label: 'Rates' },
   { href: '/#contact', label: 'Contact' },
 ] as const
 
@@ -19,7 +19,7 @@ export function isNavActive(href: string, pathname: string, hash: string): boole
     return pathname === '/' && hash === '#shoots'
   }
   if (href === '/films') return pathname === '/films' || pathname.startsWith('/films/')
-  if (href === '/#rates') return pathname === '/' && hash === '#rates'
+  if (href === '/pricing') return pathname === '/pricing' || (pathname === '/' && hash === '#rates')
   if (href === '/#contact') return pathname === '/' && (hash === '#contact' || hash === '#spec')
   return false
 }
