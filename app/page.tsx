@@ -98,6 +98,32 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="band band-charcoal" aria-labelledby="services-heading">
+        <div className="shell">
+          <Reveal>
+            <p className="eyebrow">Services</p>
+            <h2 id="services-heading" className="display display-md mt-3">
+              What I shoot
+            </h2>
+            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
+              <Link href="/automotive" className="text-link">
+                Automotive photography
+              </Link>{' '}
+              — commissioned car shoots, meets and shows, rollers and short films across Jacksonville and the First
+              Coast. Wondering what it costs? See{' '}
+              <Link href="/car-photoshoot-cost" className="text-link">
+                what a car photoshoot costs
+              </Link>{' '}
+              or the full{' '}
+              <Link href="/pricing" className="text-link">
+                pricing and packages
+              </Link>
+              .
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section id="shoots" className="band band-charcoal" aria-labelledby="shoots-heading">
         <div className="shell">
           <Reveal>
@@ -158,32 +184,6 @@ export default function Page() {
       </section>
 
       <PricingPackages />
-
-      <section className="band band-charcoal" aria-labelledby="services-heading">
-        <div className="shell">
-          <Reveal>
-            <p className="eyebrow">Services</p>
-            <h2 id="services-heading" className="display display-md mt-3">
-              What I shoot
-            </h2>
-            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              <Link href="/automotive" className="text-link">
-                Automotive photography
-              </Link>{' '}
-              — commissioned car shoots, meets and shows, rollers and short films across Jacksonville and the First
-              Coast. Wondering what it costs? See{' '}
-              <Link href="/car-photoshoot-cost" className="text-link">
-                what a car photoshoot costs
-              </Link>{' '}
-              or the full{' '}
-              <Link href="/pricing" className="text-link">
-                pricing and packages
-              </Link>
-              .
-            </p>
-          </Reveal>
-        </div>
-      </section>
 
       <section id="contact" className="band band-charcoal">
         <span id="spec" />
