@@ -1,13 +1,23 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { posts } from '../data/posts'
 import { withBrand } from '../../lib/brandedTitle'
+import { mergeSocialMetadata, SITE_URL } from '../../lib/seo'
 import { ArrowRight } from 'lucide-react'
 
 const title = withBrand('Journal')
+const description = 'Short posts on how select shots were made — gear, light, and process.'
+const blogUrl = `${SITE_URL}/blog`
 
-export const metadata = {
+export const metadata: Metadata = {
   title,
-  description: 'Short posts on how select shots were made — gear, light, and process.',
+  description,
+  alternates: { canonical: blogUrl },
+  ...mergeSocialMetadata({
+    title: title.absolute,
+    description,
+    url: blogUrl,
+  }),
 }
 
 export default function BlogPage() {

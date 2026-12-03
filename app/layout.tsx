@@ -5,6 +5,7 @@ import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import SiteLoader from '../components/SiteLoader'
 import { SITE_URL, siteConfig, seoKeywords } from './data/site'
+import { OG_IMAGE_ALT, OG_IMAGE_PATH, OG_IMAGE_URL, siteLocalBusinessJsonLd } from '../lib/seo'
 
 const display = Playfair_Display({
   subsets: ['latin'],
@@ -22,10 +23,10 @@ const sans = Archivo({
 })
 
 const ogImage = {
-  url: '/og.jpg',
+  url: OG_IMAGE_URL,
   width: 1200,
   height: 630,
-  alt: 'ISO.Regret — Jacksonville photo and film',
+  alt: OG_IMAGE_ALT,
 }
 
 export const metadata: Metadata = {
@@ -48,7 +49,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.brandName} | Jacksonville photographer`,
     description: siteConfig.defaultDescription,
-    images: ['/og.jpg'],
+    images: [OG_IMAGE_URL],
+  },
+  icons: {
+    icon: [{ url: OG_IMAGE_PATH, type: 'image/jpeg' }],
+    shortcut: OG_IMAGE_PATH,
   },
   robots: { index: true, follow: true },
 }
@@ -58,24 +63,7 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': ['Photographer', 'LocalBusiness'],
-  name: siteConfig.brandName,
-  url: SITE_URL,
-  image: `${SITE_URL}/og.jpg`,
-  email: 'Brickel.Ryan@icloud.com',
-  description: siteConfig.defaultDescription,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Jacksonville',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: ['Jacksonville', 'St. Augustine', 'Amelia Island', 'Daytona', 'First Coast'],
-  sameAs: ['https://www.instagram.com/iso.regret/'],
-  priceRange: '$150–$2,500',
-}
+const jsonLd = { ...siteLocalBusinessJsonLd(), description: siteConfig.defaultDescription }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

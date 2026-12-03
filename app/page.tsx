@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import FilmGallery from '../components/FilmGallery'
 import HomeHero from '../components/HomeHero'
 import PricingPackages from '../components/PricingPackages'
@@ -9,9 +10,21 @@ import FaqAccordion from '../components/FaqAccordion'
 import SpecBuilder from '../components/SpecBuilder'
 import { buildArchive } from '../lib/files'
 import { albumHrefWithFrom } from '../lib/albumBackNavigation'
-import { faqPageJsonLd } from '../lib/seo'
+import { faqPageJsonLd, mergeSocialMetadata, SITE_URL } from '../lib/seo'
+import { siteConfig } from '../app/data/site'
 
 import { projects } from '../app/data/projects'
+
+const homeTitle = `${siteConfig.brandName} | Jacksonville photographer · automotive, real estate & events`
+
+export const metadata: Metadata = {
+  alternates: { canonical: SITE_URL },
+  ...mergeSocialMetadata({
+    title: homeTitle,
+    description: siteConfig.defaultDescription,
+    url: SITE_URL,
+  }),
+}
 
 /**
  * The design mock's exact Shoots wall — 7 numbered tiles, 12-col grid

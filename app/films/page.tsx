@@ -1,20 +1,18 @@
 import type { Metadata } from 'next'
 import FilmGallery from '../../components/FilmGallery'
-import { SITE_URL } from '../data/site'
+import { mergeSocialMetadata, SITE_URL } from '../../lib/seo'
 import { buildArchive } from '../../lib/files'
 
 const title = 'Films'
 const description = 'Film files by ISO.Regret, including Tilt Time and Panel Pours.'
+const filmsUrl = `${SITE_URL}/films`
+const ogTitle = `${title} | ISO.Regret`
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: {
-    title: `${title} | ISO.Regret`,
-    description,
-    url: `${SITE_URL}/films`,
-  },
-  alternates: { canonical: `${SITE_URL}/films` },
+  alternates: { canonical: filmsUrl },
+  ...mergeSocialMetadata({ title: ogTitle, description, url: filmsUrl }),
 }
 
 export default function FilmsPage() {

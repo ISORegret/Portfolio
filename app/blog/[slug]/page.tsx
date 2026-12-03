@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
 import { getPostBySlug } from '../../data/posts'
-import { SITE_URL } from '../../data/site'
+import { mergeSocialMetadata, SITE_URL } from '../../../lib/seo'
 import { withBrand } from '../../../lib/brandedTitle'
 import { ArrowLeft } from 'lucide-react'
 
@@ -18,9 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: post.excerpt,
-    openGraph: { title: title.absolute, description: post.excerpt, url, type: 'article' },
-    twitter: { card: 'summary_large_image', title: title.absolute, description: post.excerpt },
     alternates: { canonical: url },
+    ...mergeSocialMetadata({
+      title: title.absolute,
+      description: post.excerpt,
+      url,
+      type: 'article',
+    }),
   }
 }
 

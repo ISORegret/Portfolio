@@ -4,20 +4,18 @@ import Link from 'next/link'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import FaqAccordion from '../../components/FaqAccordion'
 import Reveal from '../../components/Reveal'
-import { SITE_URL, faqPageJsonLd, offerCatalogJsonLd, serviceJsonLd } from '../../lib/seo'
+import { faqPageJsonLd, mergeSocialMetadata, offerCatalogJsonLd, serviceJsonLd, SITE_URL } from '../../lib/seo'
+
+const automotiveUrl = `${SITE_URL}/automotive`
+const ogTitle = 'Jacksonville Automotive Photographer | ISO.Regret'
+const description =
+  'ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, meets, and rollers. Packages from $150. Galleries in 5 days. Book a shoot.'
 
 export const metadata: Metadata = {
   title: 'Jacksonville Automotive Photographer',
-  description:
-    'ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, meets, and rollers. Packages from $150. Galleries in 5 days. Book a shoot.',
-  alternates: { canonical: `${SITE_URL}/automotive` },
-  openGraph: {
-    title: 'Jacksonville Automotive Photographer | ISO.Regret',
-    description:
-      'ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, meets, and rollers. Packages from $150. Galleries in 5 days. Book a shoot.',
-    url: `${SITE_URL}/automotive`,
-    images: [{ url: '/gallery/blue-mustang/blue-mustang-roller.jpg', width: 2048, height: 1152, alt: 'S650 Mustang GT Premium roller — ISO.Regret' }],
-  },
+  description,
+  alternates: { canonical: automotiveUrl },
+  ...mergeSocialMetadata({ title: ogTitle, description, url: automotiveUrl }),
 }
 
 const faqs = [

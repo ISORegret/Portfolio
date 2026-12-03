@@ -1,20 +1,18 @@
 import type { Metadata } from 'next'
 import FileBrowser from '../../components/FileBrowser'
-import { SITE_URL } from '../data/site'
+import { mergeSocialMetadata, SITE_URL } from '../../lib/seo'
 import { buildArchive } from '../../lib/files'
 
 const title = 'Photos'
 const description = 'Photo galleries by ISO.Regret — automotive, street, and events. Jacksonville, FL.'
+const filesUrl = `${SITE_URL}/files`
+const ogTitle = `${title} | ISO.Regret`
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: {
-    title: `${title} | ISO.Regret`,
-    description,
-    url: `${SITE_URL}/files`,
-  },
-  alternates: { canonical: `${SITE_URL}/files` },
+  alternates: { canonical: filesUrl },
+  ...mergeSocialMetadata({ title: ogTitle, description, url: filesUrl }),
 }
 
 export default function FilesPage() {

@@ -4,19 +4,18 @@ import Breadcrumbs from '../../components/Breadcrumbs'
 import FaqAccordion from '../../components/FaqAccordion'
 import PricingPackages from '../../components/PricingPackages'
 import Reveal from '../../components/Reveal'
-import { SITE_URL, faqPageJsonLd, offerCatalogJsonLd } from '../../lib/seo'
+import { faqPageJsonLd, mergeSocialMetadata, offerCatalogJsonLd, SITE_URL } from '../../lib/seo'
+
+const pricingUrl = `${SITE_URL}/pricing`
+const ogTitle = 'Photography Pricing and Packages in Jacksonville | ISO.Regret'
+const description =
+  'ISO.Regret photography packages in Jacksonville, FL: Essential from $150, Signature from $650, Cinematic from $2,500. Galleries in 5 days, films in 10. Book a shoot.'
 
 export const metadata: Metadata = {
   title: 'Photography Pricing and Packages in Jacksonville',
-  description:
-    'ISO.Regret photography packages in Jacksonville, FL: Essential from $150, Signature from $650, Cinematic from $2,500. Galleries in 5 days, films in 10. Book a shoot.',
-  alternates: { canonical: `${SITE_URL}/pricing` },
-  openGraph: {
-    title: 'Photography Pricing and Packages in Jacksonville | ISO.Regret',
-    description:
-      'ISO.Regret photography packages in Jacksonville, FL: Essential from $150, Signature from $650, Cinematic from $2,500. Galleries in 5 days, films in 10.',
-    url: `${SITE_URL}/pricing`,
-  },
+  description,
+  alternates: { canonical: pricingUrl },
+  ...mergeSocialMetadata({ title: ogTitle, description, url: pricingUrl }),
 }
 
 const faqs = [
