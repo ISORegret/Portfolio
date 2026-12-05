@@ -90,6 +90,22 @@ main {
      no pop, no cut — the splash holds still and fades, the hero
      is revealed underneath). */
   transition: opacity 1200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* FAILSAFE (Dec 5, 2026 — Ryan: refresh froze on the splash).
+     If the loader is somehow still mounted 5s in — JS dead, a
+     chunk failed to load, hydration bailed, anything — it fades
+     itself out and stops blocking the page. The normal flow
+     unmounts by ~2.9s (the safety cap in SiteLoader.tsx), so this
+     never visibly runs on a healthy load; it only fires when the
+     splash would otherwise stick forever. */
+  animation: site-loader-failsafe 0.8s ease 5s forwards;
+}
+
+@keyframes site-loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 /* Dissolve: the loader fades to transparent, revealing the page
