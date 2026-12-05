@@ -22,14 +22,14 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'How much does a photoshoot cost?',
-    a: 'Shoots start at $150 for a short session around Jacksonville with 15 edited photos. Everything else — half-day shoots, short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one of those is different. Travel outside Jacksonville is quoted up front.',
+    a: 'Sessions start at $150 for a short session around Jacksonville with 15 edited photos. Everything else — half-day sessions, short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one of those is different. Travel outside Jacksonville is quoted up front.',
   },
   {
     q: 'How long until I get my photos?',
     a: 'Photos are delivered within 1–5 days, as a high-resolution Pixieset gallery. Raw files are not included.',
   },
   {
-    q: 'What if it rains on the shoot day?',
+    q: 'What if it rains on the session day?',
     a: 'Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.',
   },
   {
@@ -55,14 +55,14 @@ export default function PricingPage() {
             <p className="eyebrow">Pricing · Jacksonville, FL</p>
             <h1 className="display display-xl mt-3">Let&rsquo;s break it down.</h1>
             <p className="measure mt-6 text-lg leading-relaxed">
-              Shoots start at $150.
+              Sessions start at $150.
             </p>
             <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
               That gets you a short session around Jacksonville (surrounding areas are a little more due to travel)
               and 15 photos, all edited by me. It&rsquo;s the easiest way to get your car shot the way you want.
             </p>
             <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
-              Everything else, I quote. Half-day shoots, short films, rolling shots, build reveals, shop and dealer
+              Everything else, I quote. Half-day sessions, short films, rolling shots, build reveals, shop and dealer
               work, events. Every one of those is different, so I&rsquo;d rather give you a real number than a package
               that doesn&rsquo;t fit.
             </p>
@@ -82,7 +82,7 @@ export default function PricingPage() {
             <p className="mt-4">
               New to this?{' '}
               <Link href="/blog/how-to-get-your-dream-car-photographed-in-jacksonville" className="text-link">
-                Here&rsquo;s how a shoot works
+                Here&rsquo;s how a session works
               </Link>
             </p>
           </Reveal>
@@ -118,7 +118,7 @@ export default function PricingPage() {
               <div>
                 <h3 className="font-display text-2xl">Do I need to prep the car?</h3>
                 <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">
-                  A clean car shoots best. I&rsquo;ll send a short checklist before the shoot.
+                  A clean car shoots best. I&rsquo;ll send a short checklist before the session.
                 </p>
               </div>
             </div>
@@ -134,9 +134,9 @@ export default function PricingPage() {
       <section aria-labelledby="whats-included" className="band band-ink">
         <div className="shell">
           <Reveal>
-            <p className="eyebrow">Included in every shoot</p>
+            <p className="eyebrow">Included in every session</p>
             <h2 id="whats-included" className="display display-md mt-3">
-              What every shoot includes
+              What every session includes
             </h2>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
               Edited stills and an online gallery, delivered high resolution via Pixieset — photos within 1–5 days.

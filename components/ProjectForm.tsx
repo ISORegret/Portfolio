@@ -12,7 +12,7 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mldwlpkk'
  * not the transaction. Same Formspree endpoint as the old contact
  * form. Only the $150 starting price is published (Dec 5 pricing
  * change) — everything else is quoted, so the "What are you looking
- * for?" field lists the shoot type, not a price.
+ * for?" field lists the session type, not a price.
  */
 export default function ProjectForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -88,7 +88,7 @@ export default function ProjectForm() {
           name="message"
           required
           disabled={locked}
-          placeholder="What you have in mind — the place, the date, the kind of shoot."
+          placeholder="What you have in mind — the place, the date, the kind of session."
         />
       </Field>
       {status === 'error' ? (

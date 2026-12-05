@@ -314,7 +314,10 @@ export default function SiteLoader() {
       <button type="button" className="site-loader-skip" aria-label="Skip loading animation">
         Skip
       </button>
-      <span className="site-loader-bar" style={{ width: `${count}%` }} aria-hidden />
+      {/* Dec 5, 2026 — Ryan: the gold progress bar at the bottom of
+          the splash is gone. It read as a gold bar across the bottom
+          of the flash screen, and the counter already shows the
+          progress. Nothing gold sits at the bottom of the loader now. */}
     </div>
   )
 }

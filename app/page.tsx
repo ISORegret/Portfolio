@@ -31,7 +31,7 @@ export const metadata: Metadata = {
  *
  * Rates (Dec 5, 2026 — Ryan): the homepage carries NO package
  * block at all, not even Essential $150. The rates area is just
- * the one line "Shoots from $150. See rates →" to /pricing. The
+ * the one line "Sessions from $150. See rates →" to /pricing. The
  * full "Let's break it down" copy lives on /pricing only.
  *
  * Spacing (Dec 5, 2026 — Ryan's screenshot): the old rates band
@@ -94,13 +94,13 @@ export default function Page() {
               them a tight pair, one right under the other. */}
           <p className="mt-3">
             <Link href="/pricing" className="text-link">
-              Shoots from $150. See rates →
+              Sessions from $150. See rates →
             </Link>
           </p>
           <p className="measure mt-2 text-lg leading-relaxed">
             New to this?{' '}
             <Link href={guideHref} className="text-link">
-              Here&rsquo;s how a shoot works
+              Here&rsquo;s how a session works
             </Link>
           </p>
         </div>

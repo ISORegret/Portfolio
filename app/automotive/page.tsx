@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'How much does a car photoshoot cost in Jacksonville?',
-    a: 'Shoots start at $150 for a short session around Jacksonville with 15 edited photos. Everything else — half-day shoots, short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one of those is different. Travel outside Jacksonville is quoted up front.',
+    a: 'Sessions start at $150 for a short session around Jacksonville with 15 edited photos. Everything else — half-day sessions, short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one of those is different. Travel outside Jacksonville is quoted up front.',
   },
   {
     q: 'How should I prepare my car?',
@@ -44,7 +44,7 @@ const faqs = [
     a: 'Photos are delivered within 1–5 days, as a high-resolution Pixieset gallery. Raw files are not included.',
   },
   {
-    q: 'What if it rains on the shoot day?',
+    q: 'What if it rains on the session day?',
     a: 'Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.',
   },
   {
@@ -120,7 +120,7 @@ export default function AutomotivePage() {
         <Reveal delay={0.08}>
           <p className="measure mt-8 text-lg leading-relaxed">
             ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, car meets, and rollers,
-            working across the First Coast. Shoots start at $150. Photos are delivered within 1–5 days.
+            working across the First Coast. Sessions start at $150. Photos are delivered within 1–5 days.
             Stills and film, built around light, motion, and the details that make a car worth remembering.
           </p>
           <p className="mt-6">
@@ -224,7 +224,7 @@ export default function AutomotivePage() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              Shoots start at $150 for a short session with 15 edited photos. Everything else — half-day shoots,
+              Sessions start at $150 for a short session with 15 edited photos. Everything else — half-day sessions,
               short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one
               of those is different.
             </p>

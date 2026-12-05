@@ -80,7 +80,7 @@ export const siteConfig = {
         'Short session, up to 1 hour',
         '15 edited photos',
         'Online gallery delivery',
-        'Suits listings, meets & single-car shoots',
+        'Suits listings, meets & single-car sessions',
       ],
       cta: 'Start a project',
       href: '/contact',
