@@ -112,6 +112,17 @@ main {
   object-fit: cover;
 }
 
+/* The vertical loader photo sits on top of the hero image and
+   fades out during the land (~200ms, same as LAND_MS), so the
+   flash screen becomes the hero instead of swapping to it. */
+.site-loader-img--vertical {
+  transition: opacity 200ms ease;
+}
+
+.site-loader--landing .site-loader-img--vertical {
+  opacity: 0;
+}
+
 /* The shade over the loader photo — IDENTICAL to the hero shade
    (.hero-shade, Easton Chang whisper gradients), and it is NEVER
    faded during the morph: at the landing the hero's own shade takes

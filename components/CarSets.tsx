@@ -14,6 +14,17 @@ import { albumHrefWithFrom } from '../lib/albumBackNavigation'
  * their old titles because Ryan held their suggested names back
  * ("Spring Lineup", "December Lineup" — he doesn't recognise them).
  *
+ * ORDER (Dec 5, 2026 — Ryan spotted the mismatch): the caption
+ * (title, type · date · frames, short line) comes FIRST and the
+ * photo sits UNDER it. The photo used to come first with the
+ * caption below, so scrolling down, a caption read as the intro
+ * to the NEXT set's photo — "Under the Streetlight" (Mustang)
+ * above a green Macan, "Chasing the Last Light" (Macan) above a
+ * red Nissan Z. The files and the data pairing were correct all
+ * along (every cover was verified as its own album's photo); the
+ * layout was what paired them wrong. Caption first, photo under
+ * it, and each photo is its own set's cover.
+ *
  * Types follow the existing site copy: the blue Mustang is the
  * roller set, the Macan is statics, the rest are meet coverage.
  * Frame counts are the albums' real on-site image counts.
@@ -63,9 +74,16 @@ export default function CarSets() {
         return (
           <Reveal key={set.slug} delay={index === 0 ? 0 : 0.05}>
             <article className="car-set">
+              <h3 className="display text-4xl md:text-5xl">
+                <Link href={albumHrefWithFrom(set.slug, '/')}>{project.title}</Link>
+              </h3>
+              <p className="car-set-meta mt-3">{meta}</p>
+              {set.line ? (
+                <p className="mt-3 max-w-2xl leading-relaxed text-[rgb(var(--text-muted))]">{set.line}</p>
+              ) : null}
               <Link
                 href={albumHrefWithFrom(set.slug, '/')}
-                className="car-set-media group block"
+                className="car-set-media group mt-5 block"
                 aria-label={`${project.title} — view the shoot`}
               >
                 <Image
@@ -78,13 +96,6 @@ export default function CarSets() {
                   className="transition duration-700 group-hover:scale-[1.02]"
                 />
               </Link>
-              <h3 className="display mt-5 text-4xl md:text-5xl">
-                <Link href={albumHrefWithFrom(set.slug, '/')}>{project.title}</Link>
-              </h3>
-              <p className="car-set-meta mt-3">{meta}</p>
-              {set.line ? (
-                <p className="mt-3 max-w-2xl leading-relaxed text-[rgb(var(--text-muted))]">{set.line}</p>
-              ) : null}
             </article>
           </Reveal>
         )

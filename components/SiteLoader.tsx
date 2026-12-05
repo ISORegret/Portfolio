@@ -29,12 +29,23 @@ import { siteConfig } from '../app/data/site'
  *
  * Behaviour now (Direction B, Dec 5, 2026 — shortened, once per
  * session):
- * 1. S650 FULL-SCREEN behind a giant wordmark + slow 0–100% counter (~0.8s).
+ * 1. A VERTICAL roller of the same blue S650, FULL-SCREEN, behind a
+ *    giant wordmark + slow 0–100% counter (~0.8s). Dec 5, 2026 —
+ *    Ryan asked for the flash screen to be a vertical full-screen
+ *    photo that then becomes the hero: the loader photo is the
+ *    vertical S650 roller (s550-roller-vertical.webp, 1200×1800,
+ *    same car and shoot as the hero), and it crossfades into the
+ *    hero image as the loader lands on the hero frame — the same
+ *    photo family, so the change reads as one image becoming the
+ *    hero, not a swap to something else.
  * 2. At 100%: SETTLE (~0.2s) — the wordmark, counter and the
  *    legibility scrim fade out while the photo is still full-screen
  *    and static. Then shrink to a framed inset (~0.3s), then land
- *    on the hero frame (~0.2s). Same photo in the same frame
- *    underneath, so the landing has no flash or jump. ~1.5s total.
+ *    on the hero frame (~0.2s). During the land the vertical photo
+ *    fades out over the same ~0.2s, revealing the hero image
+ *    stacked directly beneath it in the same frame — and the hero
+ *    image underneath is the exact same URL as the page hero, so
+ *    when the loader unmounts there is no flash or jump. ~1.5s total.
  * 3. Once per session: after the first play, a sessionStorage flag
  *    skips the loader on later full loads in the same tab — the
  *    entrance is a first-impression moment, not a toll on every
@@ -246,7 +257,7 @@ export default function SiteLoader() {
 
   return (
     <div
-      className={`site-loader${phase === 'settle' ? ' site-loader--settling' : ''}${morphing ? ' site-loader--morphing' : ''}${curtain ? ' site-loader--leaving' : ''}`}
+      className={`site-loader${phase === 'settle' ? ' site-loader--settling' : ''}${morphing ? ' site-loader--morphing' : ''}${phase === 'land' ? ' site-loader--landing' : ''}${curtain ? ' site-loader--leaving' : ''}`}
       role="status"
       aria-label="Loading ISO Regret Media"
       onClick={() => {
@@ -258,8 +269,11 @@ export default function SiteLoader() {
         else if (morphing) landNow()
       }}
     >
-      {/* The S650, full-screen during the count, shrinking into a
-          framed inset, then landing on the hero frame. */}
+      {/* Two stacked photos. On top: the vertical S650 roller,
+          full-screen during the count. Beneath it: the hero image
+          itself, same URL as the page hero. During the land the
+          vertical photo fades out, so the loader photo becomes the
+          hero — same frame, same car, no flash on unmount. */}
       <div
         className={`site-loader-media${phase === 'shrink' ? ' site-loader-media--framed' : ''}`}
         style={
@@ -269,9 +283,15 @@ export default function SiteLoader() {
         }
         aria-hidden
       >
-        {/* Plain <img>: same URL as the hero's priority image, so the
-            browser serves it from cache and the landing frame matches. */}
+        {/* Plain <img>s: the hero URL is the same as the hero's
+            priority image, so the browser serves it from cache and
+            the landing frame matches. */}
         <img src={siteConfig.hero.imageSrc} alt="" className="site-loader-img" />
+        <img
+          src="/gallery/blue-mustang/s550-roller-vertical.webp"
+          alt=""
+          className="site-loader-img site-loader-img--vertical"
+        />
       </div>
       <div className="site-loader-shade" aria-hidden />
       {/* Legibility scrim for the wordmark only — fades out during the

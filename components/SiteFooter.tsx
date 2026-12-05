@@ -1,30 +1,18 @@
-import Link from 'next/link'
 import BackToTop from './BackToTop'
 
 /**
  * Mock footer: exactly three lines.
  * © ISO.Regret Media — Jacksonville, FL · Instagram — @iso.regret · Brickel.Ryan@icloud.com
- * Plus a links row to the service and pricing pages (rebuild page map).
+ *
+ * Dec 5, 2026 — Ryan asked for the footer link index to go (the
+ * AUTOMOTIVE / CAR PHOTOSHOOT COST / PRICING and FILMS / PHOTOS /
+ * CONNECT rows): confusing, not needed. The top nav still links
+ * those pages. Only the three lines above stay, plus TOP.
  */
-const footerLinks = [
-  { href: '/automotive', label: 'Automotive' },
-  { href: '/car-photoshoot-cost', label: 'Car photoshoot cost' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/films', label: 'Films' },
-  { href: '/files', label: 'Photos' },
-  { href: '/connect', label: 'Connect' },
-] as const
 
 export default function SiteFooter() {
   return (
     <>
-      <nav className="shell flex flex-wrap gap-x-6 gap-y-2 py-6 text-sm text-[rgb(var(--text-muted))]" aria-label="Footer">
-        {footerLinks.map((link) => (
-          <Link key={link.href} href={link.href} className="text-link">
-            {link.label}
-          </Link>
-        ))}
-      </nav>
       <footer className="m-foot">
         <span>© ISO.Regret Media — Jacksonville, FL</span>
         <a href="https://www.instagram.com/iso.regret" target="_blank" rel="noreferrer">
