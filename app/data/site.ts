@@ -35,9 +35,15 @@ export const siteConfig = {
   colorStory:
     'True-to-life color for listings, punch and atmosphere for cars and events, and mood when the story calls for it—graded for wherever your images live.',
   hero: {
-    /** Poster still. Shown on its own when video is off or motion is reduced. */
-    imageSrc: '/gallery/blue-mustang/blue-mustang-roller.jpg',
-    imageAlt: 'S650 Mustang GT Premium roller — ISO.Regret',
+    /**
+     * Poster still. Shown on its own when video is off or motion is reduced.
+     * Dec 5, 2026 — Ryan: splash (loader) stays the blue S650 Mustang,
+     * hero is a DIFFERENT car — the yellow Lamborghini from the
+     * Waterfront Auto Show (Chrome by the Water cover). The loader
+     * crossfades Mustang splash → Lambo hero by design.
+     */
+    imageSrc: '/gallery/waterfront-auto-show-2026/cover.jpg',
+    imageAlt: 'Yellow Lamborghini at the Waterfront Auto Show — ISO.Regret',
     /**
      * Muted full-bleed loop. H.264, 1080p, faststart, no audio.
      * Set to '' to use the poster only. Homepage hero is a still roller

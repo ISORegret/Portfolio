@@ -16,11 +16,13 @@ const EASE = [0.22, 1, 0.36, 1] as const
  * - One line of copy, in Ryan's own words, and the Start a project
  *   button live BELOW the image (.hero-intro), never stamped across
  *   its centre — the car is the subject, nothing covers it.
- * - Loader entrance: the SiteLoader morphs the S650 into this hero's
- *   frame — that IS the entrance, so the hero image stays at scale 1
- *   (no second Ken Burns zoom) and the Scroll cue simply fades up
- *   once the loader lands ('iso-loader-complete', fallback ~2s).
- *   Reduced motion: instant.
+ * - Loader entrance: the SiteLoader morphs the Mustang splash photo
+ *   into this hero's frame — that IS the entrance, so the hero image
+ *   stays at scale 1 (no second Ken Burns zoom) and the Scroll cue
+ *   simply fades up once the loader lands ('iso-loader-complete',
+ *   fallback ~2s). Dec 5, 2026 — Ryan: splash stays the blue S650,
+ *   hero is the yellow Lamborghini, so the morph goes Mustang → Lambo
+ *   by design. Reduced motion: instant.
  */
 export default function HomeHero() {
   const { hero, brandName } = siteConfig

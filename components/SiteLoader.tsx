@@ -33,11 +33,12 @@ import { siteConfig } from '../app/data/site'
  *    giant wordmark + slow 0–100% counter (~0.8s). Dec 5, 2026 —
  *    Ryan asked for the flash screen to be a vertical full-screen
  *    photo that then becomes the hero: the loader photo is the
- *    vertical S650 roller (s550-roller-vertical.webp, 1200×1800,
- *    same car and shoot as the hero), and it crossfades into the
- *    hero image as the loader lands on the hero frame — the same
- *    photo family, so the change reads as one image becoming the
- *    hero, not a swap to something else.
+ *    vertical S650 roller (s550-roller-vertical.webp, 1200×1800).
+ *    It crossfades into the hero image as the loader lands on the
+ *    hero frame. Dec 5, 2026 — Ryan: the splash stays the Mustang
+ *    but the hero is now a DIFFERENT car (yellow Lamborghini), so
+ *    the crossfade is deliberately Mustang → Lambo, not the same
+ *    photo becoming the hero.
  * 2. At 100%: SETTLE (~0.2s) — the wordmark, counter and the
  *    legibility scrim fade out while the photo is still full-screen
  *    and static. Then shrink to a framed inset (~0.3s), then land
@@ -273,7 +274,8 @@ export default function SiteLoader() {
           full-screen during the count. Beneath it: the hero image
           itself, same URL as the page hero. During the land the
           vertical photo fades out, so the loader photo becomes the
-          hero — same frame, same car, no flash on unmount. */}
+          hero — same frame (Dec 5, 2026: different car by design —
+          Mustang splash → yellow Lambo hero), no flash on unmount. */}
       <div
         className={`site-loader-media${phase === 'shrink' ? ' site-loader-media--framed' : ''}`}
         style={
