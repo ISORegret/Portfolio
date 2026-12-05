@@ -84,16 +84,19 @@ main {
   color: rgb(var(--text));
   cursor: pointer;
   transition:
-    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
     background-color 300ms ease;
 }
 
 /* The S650: full-screen during the count, then left/top/width/height
    animate — first to a framed inset (the visible shrink), then to
    the hero frame measured at runtime (FLIP morph). The frame
-   transition runs 350ms (the shrink) and 500ms (the land) — exactly
+   transition runs 450ms (the shrink) and 600ms (the land) — exactly
    the phase timers in SiteLoader, so the frame has finished moving
-   the moment the loader unmounts. No mid-flight jump. */
+   the moment the loader unmounts. No mid-flight jump. The easing is
+   a gentle ease-out (Dec 5, 2026 — Ryan: the old fast-start curve
+   read as a "zoom out pop"): it starts slow, so the frame never
+   jumps at a phase boundary. */
 .site-loader-media {
   position: absolute;
   left: 0;
@@ -102,19 +105,19 @@ main {
   height: 100%;
   overflow: hidden;
   transition:
-    left 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    top 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    left 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    top 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    width 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    height 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    border-radius 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* The land runs longer than the shrink (500ms vs 350ms), so the
+/* The land runs longer than the shrink (600ms vs 450ms), so the
    frame settles onto the hero frame exactly when the loader
    unmounts. */
 .site-loader--landing .site-loader-media {
-  transition-duration: 500ms;
+  transition-duration: 600ms;
 }
 
 /* The framed inset stage: rounded corners + shadow, so the photo is
@@ -133,54 +136,66 @@ main {
 }
 
 /* The hero image beneath the splash: pre-zoomed a touch (scale
-   1.12) so that during the land it can settle to 1.0 — the hero
-   lands sharp instead of crossfading in. */
+   1.08) so that during the land it can settle to 1.0 — the hero
+   lands sharp instead of crossfading in. Kept subtle (was 1.12) and
+   on the same gentle ease as the wipe, so the settle and the blend
+   move together. */
 .site-loader-img--hero {
-  transform: scale(1.12);
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.08);
+  transition: transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .site-loader--landing .site-loader-img--hero {
   transform: scale(1);
 }
 
-/* The vertical splash photo: Ken Burns push-in while the counter
-   runs, a deeper push-in as the frame shrinks, then a clip-path
-   wipe upward during the land — NOT an opacity fade. The wipe +
-   push-in + hero settle IS the morph (Dec 5, 2026 — Ryan: "not a
-   basic fade"). */
-@keyframes loader-kenburns {
+/* The vertical splash photo: ONE continuous push for the whole
+   sequence — a single 2100ms animation (the full count + settle +
+   shrink + land) on a gentle ease-out, so the zoom is one slow,
+   decelerating push that never restarts or re-eases at a phase
+   boundary. Dec 5, 2026 — Ryan: the old version "just kinda does a
+   zoom out pop then changes." The pop was the old design: a 900ms
+   Ken Burns run that was killed mid-flight at the shrink, then the
+   scale re-targeted twice (1.08 → 1.16 → 1.24) on a fast-start
+   curve, so the zoom jumped at every boundary. Nothing here
+   re-targets the scale any more — the animation owns it from mount
+   to unmount, and the landing rules below only touch clip-path,
+   opacity and the mask. */
+@keyframes loader-push {
   from {
     transform: scale(1);
   }
   to {
-    transform: scale(1.08);
+    transform: scale(1.13);
   }
 }
 
 .site-loader-img--vertical {
   transform: scale(1);
   clip-path: inset(0 0 0% 0);
-  animation: loader-kenburns 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: loader-push 2100ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
   transition:
-    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    clip-path 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* Shrink: stop the Ken Burns run and keep pushing in — diving INTO
-   the photo as the frame shrinks around it. */
-.site-loader--morphing .site-loader-img--vertical {
-  animation: none;
-  transform: scale(1.16);
-}
+/* No scale rule here on purpose: the morphing phases used to stop
+   the Ken Burns run and re-target the scale, which is exactly the
+   pop Ryan saw. The single loader-push animation keeps running
+   through the shrink and the land. */
 
-/* Land: push in further while the photo wipes upward, revealing the
-   hero settling beneath it. Opacity stays 1 throughout — no fade.
-   (Placed after the morphing rule on purpose: same specificity, so
-   the land state wins.) */
+/* Land: a soft blend, not a hard cut. The splash wipes upward
+   (clip-path) layered with a gentle opacity crossfade, and the
+   wipe's leading edge is feathered with a mask (the bottom of the
+   photo dissolves instead of a hard line sweeping up) — so the
+   Mustang splash dissolves into the Lambo hero instead of
+   switching. The scale is NOT touched here: the loader-push
+   animation still owns it, so there is no jump. */
 .site-loader--landing .site-loader-img--vertical {
-  transform: scale(1.24);
   clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 22%);
 }
 
 /* The shade over the loader photo — IDENTICAL to the hero shade

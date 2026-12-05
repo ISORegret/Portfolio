@@ -28,30 +28,32 @@ import { siteConfig } from '../app/data/site'
  *    surround), then lands on the hero's real frame.
  *
  * Behaviour now (Direction B, Dec 5, 2026 — shortened, once per
- * session; cinematic morph, Dec 5, 2026 — Ryan: "not a basic fade"):
+ * session; cinematic morph, Dec 5, 2026 — Ryan: "not a basic fade";
+ * smoothed, Dec 5, 2026 — Ryan: "it just kinda does a zoom out pop
+ * then changes"):
  * 1. A VERTICAL roller of the same blue S650, FULL-SCREEN, behind a
  *    giant wordmark + slow 0–100% counter (~0.8s). The splash photo
- *    slowly pushes in (Ken Burns, scale 1 → 1.08) while the counter
- *    runs, so it is alive, not a still. Dec 5, 2026 — Ryan asked
- *    for the flash screen to be a vertical full-screen photo that
- *    then becomes the hero: the loader photo is the vertical S650
- *    roller (s550-roller-vertical.webp, 1200×1800). Dec 5, 2026 —
- *    Ryan: the splash stays the Mustang but the hero is now a
- *    DIFFERENT car (yellow Lamborghini), so the morph is
- *    deliberately Mustang → Lambo, not the same photo becoming
- *    the hero.
- * 2. At 100%: SETTLE (~0.2s) — the wordmark, counter and the
+ *    pushes in on ONE continuous 2.1s animation (scale 1 → 1.13,
+ *    gentle ease-out) that runs from mount to unmount and never
+ *    restarts or re-eases at a phase boundary — so the zoom is one
+ *    slow push, not a pop. Dec 5, 2026 — Ryan asked for the flash
+ *    screen to be a vertical full-screen photo that then becomes
+ *    the hero: the loader photo is the vertical S650 roller
+ *    (s550-roller-vertical.webp, 1200×1800). Dec 5, 2026 — Ryan:
+ *    the splash stays the Mustang but the hero is now a DIFFERENT
+ *    car (yellow Lamborghini), so the morph is deliberately
+ *    Mustang → Lambo, not the same photo becoming the hero.
+ * 2. At 100%: SETTLE (~0.25s) — the wordmark, counter and the
  *    legibility scrim fade out while the photo is still full-screen.
- *    Then shrink to a framed inset (~0.35s) while the splash photo
- *    keeps pushing in (scale 1.08 → 1.16) — diving INTO the photo
- *    as the frame shrinks. Then land on the hero frame (~0.5s):
- *    the splash photo wipes upward (clip-path, NO opacity fade)
- *    while the hero image beneath settles from scale 1.12 → 1.0,
- *    landing sharp. The hero image underneath is the exact same URL
- *    as the page hero, so when the loader unmounts there is no flash
- *    or jump. ~1.85s total. There is NO plain opacity crossfade
- *    anywhere in the transition — the wipe + push-in + settle IS
- *    the morph.
+ *    Then shrink to a framed inset (~0.45s), then land on the hero
+ *    frame (~0.6s). ~2.1s total. The landing is a soft blend, not
+ *    a hard cut: the splash wipes upward (clip-path) with a
+ *    feathered mask edge AND a gentle opacity crossfade, while the
+ *    hero image beneath settles from scale 1.08 → 1.0 — the
+ *    Mustang splash dissolves into the Lambo hero instead of
+ *    switching. The hero image underneath is the exact same URL
+ *    as the page hero, so when the loader unmounts there is no
+ *    flash or jump.
  * 3. Once per session: after the first play, a sessionStorage flag
  *    skips the loader on later full loads in the same tab — the
  *    entrance is a first-impression moment, not a toll on every
@@ -74,9 +76,9 @@ import { siteConfig } from '../app/data/site'
  * through the landing — the morph itself is colour-stable.
  */
 const COUNT_MS = 800
-const SETTLE_MS = 200
-const SHRINK_MS = 350
-const LAND_MS = 500
+const SETTLE_MS = 250
+const SHRINK_MS = 450
+const LAND_MS = 600
 
 // Once per session: the loader is a first-impression moment, not a
 // toll on every full load in the same tab.
@@ -288,13 +290,15 @@ export default function SiteLoader() {
       }}
     >
       {/* Two stacked photos. On top: the vertical S650 roller,
-          full-screen during the count, pushing in (Ken Burns).
-          Beneath it: the hero image itself, same URL as the page
-          hero. During the land the vertical photo wipes upward
-          (clip-path — no opacity fade) while the hero settles from
-          scale 1.12 to 1.0, so the splash becomes the hero in the
-          same frame (Dec 5, 2026: different car by design —
-          Mustang splash → yellow Lambo hero), no flash on unmount. */}
+          full-screen during the count, pushing in on ONE continuous
+          2.1s animation (see globals.css — it never restarts at a
+          phase boundary, so there is no pop). Beneath it: the hero
+          image itself, same URL as the page hero. During the land
+          the vertical photo wipes upward (clip-path, feathered mask
+          edge) and crossfades (opacity) while the hero settles from
+          scale 1.08 to 1.0, so the splash dissolves into the hero
+          (Dec 5, 2026: different car by design — Mustang splash →
+          yellow Lambo hero), no flash on unmount. */}
       <div
         className={`site-loader-media${phase === 'shrink' ? ' site-loader-media--framed' : ''}`}
         style={
