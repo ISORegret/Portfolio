@@ -38,6 +38,12 @@ import { albumHrefWithFrom } from '../lib/albumBackNavigation'
  * The gap lives on the Reveal wrapper (.car-set-gap in globals.css)
  * — the old `.car-set + .car-set` rule never applied, because each
  * article is wrapped in its own Reveal div. First set gets no top gap.
+ *
+ * CAPTION (Dec 5, 2026 — Ryan: "tighten the gaps between these"):
+ * title → meta → line → photo read as one block, so the gaps inside
+ * the caption are tight (meta mt-2, line mt-2, photo mt-3). The gap
+ * BELOW the photo (photo → next title, .car-set-gap 4rem) is
+ * untouched — that one stays open.
  */
 type FeaturedSet = {
   slug: string
@@ -83,13 +89,13 @@ export default function CarSets() {
               <h3 className="display text-4xl md:text-5xl">
                 <Link href={albumHrefWithFrom(set.slug, '/')}>{project.title}</Link>
               </h3>
-              <p className="car-set-meta mt-3">{meta}</p>
+              <p className="car-set-meta mt-2">{meta}</p>
               {set.line ? (
-                <p className="mt-3 max-w-2xl leading-relaxed text-[rgb(var(--text-muted))]">{set.line}</p>
+                <p className="mt-2 max-w-2xl leading-relaxed text-[rgb(var(--text-muted))]">{set.line}</p>
               ) : null}
               <Link
                 href={albumHrefWithFrom(set.slug, '/')}
-                className="car-set-media group mt-5 block"
+                className="car-set-media group mt-3 block"
                 aria-label={`${project.title} — view the shoot`}
               >
                 <Image

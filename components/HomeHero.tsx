@@ -92,7 +92,7 @@ export default function HomeHero() {
             animate={started ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, ease: EASE }}
           >
-            <p className="eyebrow">Jacksonville car photographer</p>
+            <p className="eyebrow">Jacksonville automotive photographer</p>
             <p className="display display-md mt-3">Your dream deserves better than a parking lot photo.</p>
             <p className="mt-7">
               <Link href={startProjectHref} className="btn btn-gold">
