@@ -707,7 +707,7 @@ const projects: Project[] = [
   },
   {
     slug: 'caffeine-octane-jacksonville',
-    title: 'Caffeine and Octane — Jacksonville',
+    title: 'Spring Lineup',
     category: 'Automotive',
     date: '2026-03-09',
     location: 'Jacksonville',
@@ -1121,7 +1121,7 @@ const projects: Project[] = [
   },
   {
     slug: 'car-show',
-    title: 'Car Show',
+    title: 'Imports Only',
     category: 'Automotive',
     date: '2025-12-15',
     cover: '/gallery/car-show/cover.jpg',
