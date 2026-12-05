@@ -56,6 +56,21 @@ import { siteConfig } from '../app/data/site'
  * tap again during the dissolve to land instantly. Timer-driven,
  * hard cap.
  * Reduced motion: no loader at all, hero appears instantly.
+ * 4. REFRESH FREEZE (Dec 5, 2026 — Ryan: "refresh the page and it
+ *    freezes on the home splash"). Root cause: the old useState
+ *    initializer returned 'done' on the client when the session
+ *    flag was set, but the server ALWAYS renders the splash — so on
+ *    a refresh the first client render (no loader) mismatched the
+ *    server HTML (loader), and React hydrated the rest of the page
+ *    but left the server-rendered splash orphaned in the DOM,
+ *    frozen at 0%, covering the page forever. Reproduced locally
+ *    (jsdom + production build): fresh session plays and completes;
+ *    refresh leaves the SSR splash stuck at 0% while the menu and
+ *    the rest of the page work fine. FIX: the first render is
+ *    ALWAYS 'loading' on both server and client, and the skip
+ *    decision moved to an effect after mount. Belt and braces: a
+ *    CSS failsafe fades the loader out by itself after 5s (see
+ *    globals.css), so the splash can never stick even if JS dies.
  *
  * COLOUR — Ryan, Nov 23: "only dislike in the transition from the
  * loading screen to the front hero is the color change of the
@@ -92,19 +107,15 @@ function loaderParam(): 'force' | 'skip' | null {
 }
 
 export default function SiteLoader() {
-  const [phase, setPhase] = useState<Phase>(() => {
-    if (typeof window === 'undefined') return 'loading'
-    try {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done'
-      const param = loaderParam()
-      if (param === 'skip') return 'done'
-      // Once per session — unless explicitly forced with ?loader=1.
-      if (param !== 'force' && window.sessionStorage.getItem(SEEN_KEY) === '1') return 'done'
-    } catch {
-      return 'loading'
-    }
-    return 'loading'
-  })
+  // First render is ALWAYS 'loading' — on the server AND on the
+  // client. The old code returned 'done' here on a refresh (session
+  // flag set), which mismatched the server-rendered splash: React
+  // hydrated the rest of the page but left the server-rendered
+  // splash orphaned in the DOM, frozen at 0%, covering the page
+  // forever (Dec 5, 2026 — Ryan: "refresh the page and it freezes
+  // on the home splash"). The skip decision now happens in an
+  // effect after mount (see below), so server and client agree.
+  const [phase, setPhase] = useState<Phase>('loading')
   const [count, setCount] = useState(0)
   const finishedRef = useRef(false)
   const announcedRef = useRef(false)
@@ -198,6 +209,38 @@ export default function SiteLoader() {
       document.body.classList.remove('is-loading')
     }
   }, [phase])
+
+  // REFRESH FREEZE FIX (Dec 5, 2026) — the skip decision lives here,
+  // in an effect after mount, NOT in the initial state (see above).
+  // On a refresh the loader mounts, then instantly unmounts if it
+  // should be skipped — reduced motion, ?loader=0, or the session
+  // flag (unless ?loader=1 forces it). Each check is individually
+  // guarded so one failing API (e.g. matchMedia) can't block the
+  // session skip. Declared before the count effect so it runs first
+  // in the same commit; the count effect's cleanup cancels the rAF
+  // loop if this already finished the loader.
+  useEffect(() => {
+    if (phase !== 'loading') return
+    let skip = false
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true
+    } catch {
+      /* matchMedia unavailable — fall through to the other checks */
+    }
+    const param = loaderParam()
+    if (param === 'skip') skip = true
+    if (param !== 'force') {
+      try {
+        if (window.sessionStorage.getItem(SEEN_KEY) === '1') skip = true
+      } catch {
+        /* storage unavailable — the loader just plays again */
+      }
+    }
+    if (skip) {
+      announceDone()
+      setPhase('done')
+    }
+  }, [phase, announceDone])
 
   useEffect(() => {
     if (phase !== 'loading') return
