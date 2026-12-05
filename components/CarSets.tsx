@@ -100,7 +100,7 @@ export default function CarSets() {
           </Reveal>
         )
       })}
-      <p className="mt-12">
+      <p className="mt-8">
         <Link href="/gallery" className="text-link">
           All work
         </Link>

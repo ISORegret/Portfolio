@@ -593,7 +593,11 @@ select:-webkit-autofill {
 
 .band {
   position: relative;
-  padding: 4.25rem 0 4.75rem;
+  /* Dec 5, 2026 — Ryan's screenshot: two adjacent bands stacked
+     9–12rem of padding around one-line links, so the page read as
+     dead black voids. Tighter on mobile and desktop; breathing
+     room, not a void. */
+  padding: 3rem 0 3.5rem;
   background: #0a0a0b;
   border-top: 1px solid rgba(237, 234, 222, 0.16);
 }
@@ -616,7 +620,7 @@ select:-webkit-autofill {
 
 @media (min-width: 768px) {
   .band {
-    padding: 6rem 0 6.5rem;
+    padding: 4.75rem 0 5rem;
   }
 }
 
@@ -1973,8 +1977,11 @@ form.book button:disabled {
 /* ---- Dec 5, 2026 rebuild: sikkshoots-style car sets ---- */
 /* One big photo, serif title, one short line, type · date · frames.
    One set at a time, full width on a phone. */
+/* Dec 5, 2026 — Ryan's screenshot: 3.5rem between a set's photo
+   and the next set's title read as a dead gap on a phone. 2.5rem
+   still separates the sets clearly without the void. */
 .car-set + .car-set {
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
 }
 
 .car-set-media {

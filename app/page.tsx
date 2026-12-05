@@ -23,10 +23,25 @@ export const metadata: Metadata = {
  * Dec 5, 2026 rebuild — sikkshoots layout, Amy Shore sets, dream
  * voice (Ryan's own lines). Homepage order: short hero, one line,
  * Start a project → 3–5 car sets, one at a time (big photo, serif
- * title, one short line, type · date · frames) → compact rates →
- * guide link → close line → FAQ. Pictures first. No labelled
- * "sections", no numbered services, no "How it works" block, no
- * homepage form — booking lives on its own /contact page.
+ * title, one short line, type · date · frames) → All work, the
+ * rates line, and the guide link, all in the same band → close
+ * line → FAQ. Pictures first. No labelled "sections", no numbered
+ * services, no "How it works" block, no homepage form — booking
+ * lives on its own /contact page.
+ *
+ * Rates (Dec 5, 2026 — Ryan): the homepage carries NO package
+ * block at all, not even Essential $150. The rates area is just
+ * the one line "Shoots from $150. See rates →" to /pricing. The
+ * full "Let's break it down" copy lives on /pricing only.
+ *
+ * Spacing (Dec 5, 2026 — Ryan's screenshot): the old rates band
+ * and guide band stacked two bands' worth of padding (9–12rem of
+ * black) around one-line links, so the page read as dead voids.
+ * The rates + guide lines now sit in the work band with the sets,
+ * and band padding is tighter sitewide. The close + FAQ band is
+ * also NOT wrapped in Reveal — its content is server-rendered and
+ * must never sit invisible at opacity 0 while scrolling fast, or
+ * the bottom half of the page looks blank.
  *
  * The old Direction B homepage (numbered services, How it works,
  * Shoots wall, Films band, full rates, homepage form) is gone.
@@ -74,67 +89,32 @@ export default function Page() {
           <div className="mt-10">
             <CarSets />
           </div>
-        </div>
-      </section>
-
-      <section className="band band-ink" aria-label="Rates">
-        <div className="shell">
-          <Reveal>
-            <ul className="quiet-list max-w-3xl">
-              {siteConfig.packages.map((pkg) => (
-                <li key={pkg.name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
-                  <span>
-                    <span className="font-display text-3xl font-medium">{pkg.name}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-[rgb(var(--text-muted))]">
-                      {pkg.bullets[0]}
-                      {pkg.bullets[1] ? ` · ${pkg.bullets[1]}` : ''}
-                    </span>
-                  </span>
-                  <span className="font-display text-3xl font-medium">
-                    {pkg.price}
-                    <span className="ml-2 text-sm text-[rgb(var(--text-muted))]">{pkg.priceNote}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6">
-              <Link href="/pricing" className="text-link">
-                Shoots from $150. See rates →
-              </Link>
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="band band-charcoal" aria-label="How a shoot works">
-        <div className="shell">
-          <Reveal>
-            <p className="measure text-lg leading-relaxed">
-              New to this?{' '}
-              <Link href={guideHref} className="text-link">
-                Here&rsquo;s how a shoot works
-              </Link>
-            </p>
-          </Reveal>
+          <p className="mt-6">
+            <Link href="/pricing" className="text-link">
+              Shoots from $150. See rates →
+            </Link>
+          </p>
+          <p className="measure mt-6 text-lg leading-relaxed">
+            New to this?{' '}
+            <Link href={guideHref} className="text-link">
+              Here&rsquo;s how a shoot works
+            </Link>
+          </p>
         </div>
       </section>
 
       <section className="band band-ink" aria-label="Start a project">
         <div className="shell">
-          <Reveal>
-            <p className="display display-md max-w-3xl">
-              It&rsquo;s been your dream for a while. Let&rsquo;s show it off.
-            </p>
-            <p className="mt-7">
-              <Link href={startProjectHref} className="btn btn-gold">
-                Start a project
-              </Link>
-            </p>
-          </Reveal>
+          <p className="display display-md max-w-3xl">
+            It&rsquo;s been your dream for a while. Let&rsquo;s show it off.
+          </p>
+          <p className="mt-7">
+            <Link href={startProjectHref} className="btn btn-gold">
+              Start a project
+            </Link>
+          </p>
           <div className="mt-14 max-w-3xl">
-            <Reveal delay={0.08}>
-              <FaqAccordion items={[...faqs]} />
-            </Reveal>
+            <FaqAccordion items={[...faqs]} />
           </div>
         </div>
       </section>
