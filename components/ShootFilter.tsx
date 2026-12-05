@@ -46,9 +46,9 @@ export default function ShootFilter({ tiles, films = [] }: { tiles: MockTile[]; 
     <div>
       <div className="m-sec-head">
         <div>
-          <span className="caps">Stills — Selected work</span>
+          <span className="caps">Selected work</span>
           <h2 id="shoots-heading" className="display display-md mt-3">
-            Shoots
+            Selected work
           </h2>
         </div>
         <div className="filters" role="group" aria-label="Filter shoots">
@@ -80,10 +80,10 @@ export default function ShootFilter({ tiles, films = [] }: { tiles: MockTile[]; 
               key={tile.title}
               className={`tile ${tile.span}`}
               data-cat={tile.cats.join(' ')}
-              initial={reduce ? false : { opacity: 0, y: 18 }}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '80px 0px -40px 0px' }}
-              transition={{ duration: 0.7, delay: (index % 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
             >
               <img src={tile.img} alt={tile.alt} loading="lazy" />
               {tile.n ? <span className="num">{tile.n}</span> : null}

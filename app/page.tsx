@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import FilmGallery from '../components/FilmGallery'
 import HomeHero from '../components/HomeHero'
+import HomeServices from '../components/HomeServices'
 import PricingPackages from '../components/PricingPackages'
 import Reveal from '../components/Reveal'
 import ShootFilter, { type MockTile } from '../components/ShootFilter'
@@ -27,13 +28,22 @@ export const metadata: Metadata = {
 }
 
 /**
- * The design mock's exact Shoots wall — 7 numbered tiles, 12-col grid
- * (wide 7, narrow 5, third 4), STILLS/FILM tag pills, caption + gold
- * category line, working All / Automotive / Real Estate / Events / Film
- * filters — but the tiles are Ryan's REAL albums, not the mock's stand-ins.
+ * Direction B (Dec 5, 2026) — Speed of Photography structure.
+ * Homepage order: short hero (niche + location, Book below the
+ * image) → numbered services, each ending in its own Book button →
+ * How it works (Plan → Shoot → Edit → Deliver) → Selected work
+ * (the 7 real albums + films) → Films → Rates (stacked on mobile)
+ * → booking form → FAQ. The old statement band and the "What I
+ * shoot" paragraph section are gone — their words live in the hero
+ * intro and the numbered services now.
+ *
+ * The Shoots wall itself is unchanged: 7 numbered tiles, 12-col
+ * grid (wide 7, narrow 5, third 4), STILLS/FILM tag pills, caption
+ * + gold category line, working All / Automotive / Real Estate /
+ * Events / Film filters — Ryan's REAL albums, not stand-ins.
  * Covers/titles come from app/data/projects.ts so they stay in sync.
- * Order: newest first. No real-estate albums exist in the repo, so the
- * Real Estate filter shows the empty state (see ShootFilter).
+ * Order: newest first. No real-estate albums exist in the repo, so
+ * the Real Estate filter shows the empty state (see ShootFilter).
  */
 const wallSpec = [
   { slug: 'cruise-2026', caption: 'MSC Grandiosa · Nov 2026', cats: ['events'], span: 'wide' },
@@ -100,42 +110,7 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(faqs)) }} />
       <HomeHero />
 
-      <section className="band band-ink statement-band" aria-label="Introduction">
-        <div className="shell">
-          <Reveal>
-            <p className="statement">Built to be seen.</p>
-            <p className="measure mt-5 text-[rgb(var(--text-muted))]">
-              Cars, listings and nights worth remembering — shot in Jacksonville and across the First Coast.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="band band-charcoal" aria-labelledby="services-heading">
-        <div className="shell">
-          <Reveal>
-            <p className="eyebrow">Services</p>
-            <h2 id="services-heading" className="display display-md mt-3">
-              What I shoot
-            </h2>
-            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              <Link href="/automotive" className="text-link">
-                Automotive photography
-              </Link>{' '}
-              — commissioned car shoots, meets and shows, rollers and short films across Jacksonville and the First
-              Coast. Wondering what it costs? See{' '}
-              <Link href="/car-photoshoot-cost" className="text-link">
-                what a car photoshoot costs
-              </Link>{' '}
-              or the full{' '}
-              <Link href="/pricing" className="text-link">
-                pricing and packages
-              </Link>
-              .
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <HomeServices />
 
       <section id="shoots" className="band band-charcoal" aria-labelledby="shoots-heading">
         <div className="shell">
