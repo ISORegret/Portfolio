@@ -2,15 +2,17 @@
 
 import { useState } from 'react'
 import { CheckCircle2, Loader2 } from 'lucide-react'
-import { Field, Input, Textarea } from './ui'
+import { Field, Input, Select, Textarea } from './ui'
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mldwlpkk'
 
 /**
  * Dec 5, 2026 rebuild — the sikkshoots /contact form, in Ryan's
- * words. Five fields, car first: the form asks about the dream car,
+ * words. Six fields, car first: the form asks about the dream car,
  * not the transaction. Same Formspree endpoint as the old contact
- * form. No budget question — the rates page already answers that.
+ * form. Only the $150 starting price is published (Dec 5 pricing
+ * change) — everything else is quoted, so the "What are you looking
+ * for?" field lists the shoot type, not a price.
  */
 export default function ProjectForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -72,6 +74,14 @@ export default function ProjectForm() {
       </Field>
       <Field label="Preferred date" hint="Optional">
         <Input name="date" type="date" disabled={locked} />
+      </Field>
+      <Field label="What are you looking for?">
+        <Select name="looking_for" required disabled={locked} defaultValue="Short session ($150)">
+          <option>Short session ($150)</option>
+          <option>Half-day</option>
+          <option>Film</option>
+          <option>Something bigger</option>
+        </Select>
       </Field>
       <Field label="Message">
         <Textarea

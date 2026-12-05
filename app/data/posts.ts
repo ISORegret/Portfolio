@@ -56,15 +56,15 @@ If you’re shooting cars, find the golden hour. If the event doesn’t give it 
 
 ## What does a shoot cost?
 
-**TL;DR:** Essential is $150, Signature is $650, Cinematic is $2,500.
+**TL;DR:** Shoots start at $150. Everything else is quoted.
 
-Essential is $150 — a short session up to 1 hour with 15 edited photos. Signature is $650 — a half day up to 4 hours with 40 edited photos and a 60-second highlight film. Cinematic is $2,500 — full-day coverage with a complete edited gallery, a feature film, and social cuts. Travel outside Jacksonville is quoted up front.
+Shoots start at $150 — a short session up to 1 hour with 15 edited photos. Everything else, I quote: half-day shoots, short films, rolling shots, build reveals, shop and dealer work, events. Every one of those is different, so I’d rather give you a real number than a package that doesn’t fit. Travel outside Jacksonville is quoted up front.
 
 ## How do rollers work?
 
 **TL;DR:** You drive, I shoot from the chase car.
 
-One car, one camera, one driver holding a steady 35 mph — we get 3–4 usable passes. Rollers are part of the motion work: Signature includes a 60-second highlight film, and Cinematic includes a feature film and social cuts.
+One car, one camera, one driver holding a steady 35 mph — we get 3–4 usable passes. Rollers, reveals, and short films are part of the motion work and are quoted for your shoot.
 
 ## What should I bring?
 
@@ -80,15 +80,15 @@ Dames Point, downtown Jacksonville, Jacksonville Beach, local boat-ramp and sunr
 
 ## How long until I get my photos?
 
-**TL;DR:** Galleries in 5 days, films in 10 days.
+**TL;DR:** Photos in 1–5 days.
 
-Edited galleries are typically delivered within 5 days, and films within 10 days, as a high-resolution Pixieset gallery. Raw files are not included.
+Photos are typically delivered within 1–5 days, as a high-resolution Pixieset gallery. Raw files are not included.
 
 ## What if it rains?
 
-**TL;DR:** We reschedule free if severe weather makes it impossible.
+**TL;DR:** Weather permitting, we are still on — the location can move somewhere covered.
 
-Shoots go ahead rain or shine where it is safe to do so. If severe weather makes the shoot impossible, the date is rescheduled free of charge.
+Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.
 
 Missed anything? DM me on Instagram or email me and I’ll answer it and add it here.`,
   },

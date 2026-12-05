@@ -42,11 +42,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'How fast is turnaround?',
-    a: 'Edited galleries are typically delivered within 5 days, and films within 10 days.',
+    a: 'Photos are delivered within 1–5 days.',
   },
   {
     q: 'What if it rains on event day?',
-    a: 'Shoots go ahead rain or shine where it’s safe to do so — I work around the weather and chase the light. If severe weather makes the shoot impossible, we reschedule your date free of charge.',
+    a: 'Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.',
   },
   {
     q: 'Do you travel outside Jacksonville?',

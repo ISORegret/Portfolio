@@ -13,7 +13,7 @@ import { CheckCircle2, Loader2 } from 'lucide-react'
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mldwlpkk'
 
 const shootTypes = ['Automotive', 'Real estate', 'Event', 'Film / video', 'Other'] as const
-const budgetRanges = ['$150 – $400', '$400 – $900', '$900 – $1,600', '$1,600 – $2,500', 'Not sure yet'] as const
+const budgetRanges = ['$150 – $400', '$400 – $900', '$900 – $1,600', 'Not sure yet'] as const
 
 export default function SpecBuilder() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')

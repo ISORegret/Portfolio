@@ -5,9 +5,9 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { siteConfig } from '../app/data/site'
 
 /**
- * Published rates, exactly as in the design mock:
- * Essential $150 from / Signature $650 from (featured, gold border) /
- * Cinematic $2,500 from. Three across.
+ * Published rates, Dec 5, 2026 pricing change: only the $150
+ * starting price is published — everything else is quoted.
+ * Renders one card for the single published offer.
  */
 export default function PricingPackages() {
   const reduce = useReducedMotion()

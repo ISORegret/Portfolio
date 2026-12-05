@@ -20,7 +20,8 @@ export const metadata: Metadata = {
  * Dec 5, 2026 rebuild — booking on its own page, sikkshoots
  * model. Headline is Ryan's own line. The form asks about the
  * dream first: name, email, the car / project, preferred date,
- * message. No budget question — the rates page answers that.
+ * what you're looking for, message. Only the $150 starting price
+ * is published (Dec 5 pricing change) — everything else is quoted.
  *
  * "Tell me about the car." stays as written (Dec 5, ~6:40am):
  * the form field is "The car / project", which already covers
