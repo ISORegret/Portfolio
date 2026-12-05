@@ -9,8 +9,10 @@ import { albumHrefWithFrom } from '../lib/albumBackNavigation'
  * the work is 3–5 car sets, one at a time. One big photo, a serif
  * title, one short line, and the sikkshoots block — type · date ·
  * frames — repeated the same way every time. No tiles, no filters,
- * no labelled "sections". Titles are the albums' existing titles;
- * Ryan has not named them yet, so nothing here invents a name.
+ * no labelled "sections". Titles are Ryan's names for the albums
+ * (Dec 5, 2026 — applied to projects.ts); two albums still carry
+ * their old titles because Ryan held their suggested names back
+ * ("Spring Lineup", "December Lineup" — he doesn't recognise them).
  *
  * Types follow the existing site copy: the blue Mustang is the
  * roller set, the Macan is statics, the rest are meet coverage.
