@@ -61,7 +61,12 @@ main {
 .site-loader {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  /* Dec 5, 2026 — Ryan: the gold bar at the bottom of the splash was
+     still there after the progress bar came out. The loader sits
+     above EVERYTHING now (z-999, was 90) — no fixed element on the
+     page can paint over it — and the sticky gold bottom bar is
+     hidden outright while the loader is mounted (body.is-loading). */
+  z-index: 999;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -85,7 +90,10 @@ main {
 
 /* The S650: full-screen during the count, then left/top/width/height
    animate — first to a framed inset (the visible shrink), then to
-   the hero frame measured at runtime (FLIP morph). */
+   the hero frame measured at runtime (FLIP morph). The frame
+   transition runs 350ms (the shrink) and 500ms (the land) — exactly
+   the phase timers in SiteLoader, so the frame has finished moving
+   the moment the loader unmounts. No mid-flight jump. */
 .site-loader-media {
   position: absolute;
   left: 0;
@@ -94,12 +102,19 @@ main {
   height: 100%;
   overflow: hidden;
   transition:
-    left 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    top 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    left 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The land runs longer than the shrink (500ms vs 350ms), so the
+   frame settles onto the hero frame exactly when the loader
+   unmounts. */
+.site-loader--landing .site-loader-media {
+  transition-duration: 500ms;
 }
 
 /* The framed inset stage: rounded corners + shadow, so the photo is
@@ -117,15 +132,55 @@ main {
   object-fit: cover;
 }
 
-/* The vertical loader photo sits on top of the hero image and
-   fades out during the land (~200ms, same as LAND_MS), so the
-   flash screen becomes the hero instead of swapping to it. */
-.site-loader-img--vertical {
-  transition: opacity 200ms ease;
+/* The hero image beneath the splash: pre-zoomed a touch (scale
+   1.12) so that during the land it can settle to 1.0 — the hero
+   lands sharp instead of crossfading in. */
+.site-loader-img--hero {
+  transform: scale(1.12);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.site-loader--landing .site-loader-img--hero {
+  transform: scale(1);
+}
+
+/* The vertical splash photo: Ken Burns push-in while the counter
+   runs, a deeper push-in as the frame shrinks, then a clip-path
+   wipe upward during the land — NOT an opacity fade. The wipe +
+   push-in + hero settle IS the morph (Dec 5, 2026 — Ryan: "not a
+   basic fade"). */
+@keyframes loader-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.site-loader-img--vertical {
+  transform: scale(1);
+  clip-path: inset(0 0 0% 0);
+  animation: loader-kenburns 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shrink: stop the Ken Burns run and keep pushing in — diving INTO
+   the photo as the frame shrinks around it. */
+.site-loader--morphing .site-loader-img--vertical {
+  animation: none;
+  transform: scale(1.16);
+}
+
+/* Land: push in further while the photo wipes upward, revealing the
+   hero settling beneath it. Opacity stays 1 throughout — no fade.
+   (Placed after the morphing rule on purpose: same specificity, so
+   the land state wins.) */
 .site-loader--landing .site-loader-img--vertical {
-  opacity: 0;
+  transform: scale(1.24);
+  clip-path: inset(0 0 100% 0);
 }
 
 /* The shade over the loader photo — IDENTICAL to the hero shade
@@ -1349,6 +1404,18 @@ button.album-tile {
 .mobile-bottom-bar a.is-book {
   background: rgb(var(--accent));
   color: rgb(var(--ink));
+}
+
+/* While the loader/splash is mounted, the sticky gold bar is out of
+   the layout entirely — it cannot sit at the bottom of the splash
+   from any route (Dec 5, 2026 — Ryan: gold bar still there after
+   the progress bar was removed). The loader toggles body.is-loading
+   (see SiteLoader); the bar returns the moment the loader unmounts.
+   When the loader is skipped (session flag / ?loader=0) the class
+   is never added, so the bar shows immediately — correct, since no
+   splash is playing then. */
+body.is-loading .mobile-bottom-bar {
+  display: none;
 }
 
 @media (min-width: 900px) {

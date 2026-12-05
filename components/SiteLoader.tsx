@@ -28,25 +28,30 @@ import { siteConfig } from '../app/data/site'
  *    surround), then lands on the hero's real frame.
  *
  * Behaviour now (Direction B, Dec 5, 2026 — shortened, once per
- * session):
+ * session; cinematic morph, Dec 5, 2026 — Ryan: "not a basic fade"):
  * 1. A VERTICAL roller of the same blue S650, FULL-SCREEN, behind a
- *    giant wordmark + slow 0–100% counter (~0.8s). Dec 5, 2026 —
- *    Ryan asked for the flash screen to be a vertical full-screen
- *    photo that then becomes the hero: the loader photo is the
- *    vertical S650 roller (s550-roller-vertical.webp, 1200×1800).
- *    It crossfades into the hero image as the loader lands on the
- *    hero frame. Dec 5, 2026 — Ryan: the splash stays the Mustang
- *    but the hero is now a DIFFERENT car (yellow Lamborghini), so
- *    the crossfade is deliberately Mustang → Lambo, not the same
- *    photo becoming the hero.
+ *    giant wordmark + slow 0–100% counter (~0.8s). The splash photo
+ *    slowly pushes in (Ken Burns, scale 1 → 1.08) while the counter
+ *    runs, so it is alive, not a still. Dec 5, 2026 — Ryan asked
+ *    for the flash screen to be a vertical full-screen photo that
+ *    then becomes the hero: the loader photo is the vertical S650
+ *    roller (s550-roller-vertical.webp, 1200×1800). Dec 5, 2026 —
+ *    Ryan: the splash stays the Mustang but the hero is now a
+ *    DIFFERENT car (yellow Lamborghini), so the morph is
+ *    deliberately Mustang → Lambo, not the same photo becoming
+ *    the hero.
  * 2. At 100%: SETTLE (~0.2s) — the wordmark, counter and the
- *    legibility scrim fade out while the photo is still full-screen
- *    and static. Then shrink to a framed inset (~0.3s), then land
- *    on the hero frame (~0.2s). During the land the vertical photo
- *    fades out over the same ~0.2s, revealing the hero image
- *    stacked directly beneath it in the same frame — and the hero
- *    image underneath is the exact same URL as the page hero, so
- *    when the loader unmounts there is no flash or jump. ~1.5s total.
+ *    legibility scrim fade out while the photo is still full-screen.
+ *    Then shrink to a framed inset (~0.35s) while the splash photo
+ *    keeps pushing in (scale 1.08 → 1.16) — diving INTO the photo
+ *    as the frame shrinks. Then land on the hero frame (~0.5s):
+ *    the splash photo wipes upward (clip-path, NO opacity fade)
+ *    while the hero image beneath settles from scale 1.12 → 1.0,
+ *    landing sharp. The hero image underneath is the exact same URL
+ *    as the page hero, so when the loader unmounts there is no flash
+ *    or jump. ~1.85s total. There is NO plain opacity crossfade
+ *    anywhere in the transition — the wipe + push-in + settle IS
+ *    the morph.
  * 3. Once per session: after the first play, a sessionStorage flag
  *    skips the loader on later full loads in the same tab — the
  *    entrance is a first-impression moment, not a toll on every
@@ -70,8 +75,8 @@ import { siteConfig } from '../app/data/site'
  */
 const COUNT_MS = 800
 const SETTLE_MS = 200
-const SHRINK_MS = 300
-const LAND_MS = 200
+const SHRINK_MS = 350
+const LAND_MS = 500
 
 // Once per session: the loader is a first-impression moment, not a
 // toll on every full load in the same tab.
@@ -220,11 +225,23 @@ export default function SiteLoader() {
     setPhase('done')
   }, [announceDone])
 
-  // Lock scroll while the loader / morph is on screen.
+  // Lock scroll while the loader / morph is on screen — and hide the
+  // sticky gold bottom bar for the same window, so no gold element
+  // can sit at the bottom of the splash (Dec 5, 2026 — Ryan: the bar
+  // was still there after the progress bar came out. The loader is
+  // z-999 and opaque, so the bar cannot show through the loader
+  // itself; hiding it outright while the loader is mounted closes
+  // every remaining route. The bar returns the moment the loader
+  // unmounts. When the loader is skipped (session flag / ?loader=0),
+  // phase starts 'done', the class is never added, and the bar
+  // shows immediately — correct, since no splash is playing then.
   useEffect(() => {
-    document.body.style.overflow = phase === 'done' ? '' : 'hidden'
+    const loading = phase !== 'done'
+    document.body.style.overflow = loading ? 'hidden' : ''
+    document.body.classList.toggle('is-loading', loading)
     return () => {
       document.body.style.overflow = ''
+      document.body.classList.remove('is-loading')
     }
   }, [phase])
 
@@ -271,10 +288,12 @@ export default function SiteLoader() {
       }}
     >
       {/* Two stacked photos. On top: the vertical S650 roller,
-          full-screen during the count. Beneath it: the hero image
-          itself, same URL as the page hero. During the land the
-          vertical photo fades out, so the loader photo becomes the
-          hero — same frame (Dec 5, 2026: different car by design —
+          full-screen during the count, pushing in (Ken Burns).
+          Beneath it: the hero image itself, same URL as the page
+          hero. During the land the vertical photo wipes upward
+          (clip-path — no opacity fade) while the hero settles from
+          scale 1.12 to 1.0, so the splash becomes the hero in the
+          same frame (Dec 5, 2026: different car by design —
           Mustang splash → yellow Lambo hero), no flash on unmount. */}
       <div
         className={`site-loader-media${phase === 'shrink' ? ' site-loader-media--framed' : ''}`}
@@ -288,7 +307,7 @@ export default function SiteLoader() {
         {/* Plain <img>s: the hero URL is the same as the hero's
             priority image, so the browser serves it from cache and
             the landing frame matches. */}
-        <img src={siteConfig.hero.imageSrc} alt="" className="site-loader-img" />
+        <img src={siteConfig.hero.imageSrc} alt="" className="site-loader-img site-loader-img--hero" />
         <img
           src="/gallery/blue-mustang/s550-roller-vertical.webp"
           alt=""
@@ -314,10 +333,14 @@ export default function SiteLoader() {
       <button type="button" className="site-loader-skip" aria-label="Skip loading animation">
         Skip
       </button>
-      {/* Dec 5, 2026 — Ryan: the gold progress bar at the bottom of
-          the splash is gone. It read as a gold bar across the bottom
-          of the flash screen, and the counter already shows the
-          progress. Nothing gold sits at the bottom of the loader now. */}
+      {/* Dec 5, 2026 — Ryan: the gold bar at the bottom of the splash
+          is STILL there after the progress bar was removed. Hardened,
+          not just patched: the loader is z-999 (above everything),
+          opaque dark from the first frame, and the sticky gold bottom
+          bar is hidden for the whole time the loader is mounted
+          (body.is-loading — see the scroll-lock effect). No gold
+          element can sit at the bottom of the splash now, from any
+          route. The bar returns once the loader unmounts. */}
     </div>
   )
 }
