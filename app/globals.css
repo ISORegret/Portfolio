@@ -1296,8 +1296,10 @@ button.album-tile {
   color: rgb(var(--accent));
 }
 
-/* Sticky mobile bottom bar: Work / Pricing / Book a shoot, thumb
-   reachable, always visible. Desktop never sees it. */
+/* Sticky mobile bottom bar: a single gold Start a project button,
+   thumb reachable, always visible. Desktop never sees it. Work and
+   Pricing live in the header nav only (Dec 5, 2026 — they
+   duplicated the header, so they came out of this bar). */
 .mobile-bottom-bar {
   position: fixed;
   left: 0;
