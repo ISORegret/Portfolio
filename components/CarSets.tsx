@@ -32,6 +32,12 @@ import { albumHrefWithFrom } from '../lib/albumBackNavigation'
  * blurb is a real sentence (the meet blurbs are just date captions,
  * so those sets carry no line — the type · date · frames block
  * already says when and where).
+ *
+ * GAP (Dec 5, 2026 — Ryan's screenshots): a set's title sat tight
+ * under the previous set's photo and read as that photo's caption.
+ * The gap lives on the Reveal wrapper (.car-set-gap in globals.css)
+ * — the old `.car-set + .car-set` rule never applied, because each
+ * article is wrapped in its own Reveal div. First set gets no top gap.
  */
 type FeaturedSet = {
   slug: string
@@ -72,7 +78,7 @@ export default function CarSets() {
         const frames = project.images?.length ?? 0
         const meta = `${set.type} · ${formatMonthYear(project.date)} · ${frames} frames`
         return (
-          <Reveal key={set.slug} delay={index === 0 ? 0 : 0.05}>
+          <Reveal key={set.slug} delay={index === 0 ? 0 : 0.05} className={index === 0 ? undefined : 'car-set-gap'}>
             <article className="car-set">
               <h3 className="display text-4xl md:text-5xl">
                 <Link href={albumHrefWithFrom(set.slug, '/')}>{project.title}</Link>

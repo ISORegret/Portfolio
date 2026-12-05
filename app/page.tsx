@@ -89,12 +89,15 @@ export default function Page() {
           <div className="mt-10">
             <CarSets />
           </div>
-          <p className="mt-6">
+          {/* Dec 5, 2026 — Ryan's screenshots: the two bottom links
+              sat far apart and read as unrelated. mt-3 / mt-2 keeps
+              them a tight pair, one right under the other. */}
+          <p className="mt-3">
             <Link href="/pricing" className="text-link">
               Shoots from $150. See rates →
             </Link>
           </p>
-          <p className="measure mt-6 text-lg leading-relaxed">
+          <p className="measure mt-2 text-lg leading-relaxed">
             New to this?{' '}
             <Link href={guideHref} className="text-link">
               Here&rsquo;s how a shoot works

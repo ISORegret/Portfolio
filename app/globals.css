@@ -1977,11 +1977,18 @@ form.book button:disabled {
 /* ---- Dec 5, 2026 rebuild: sikkshoots-style car sets ---- */
 /* One big photo, serif title, one short line, type · date · frames.
    One set at a time, full width on a phone. */
-/* Dec 5, 2026 — Ryan's screenshot: 3.5rem between a set's photo
-   and the next set's title read as a dead gap on a phone. 2.5rem
-   still separates the sets clearly without the void. */
-.car-set + .car-set {
-  margin-top: 2.5rem;
+/* Dec 5, 2026 — Ryan's screenshots: a set's title sits tight
+   under the previous set's photo and reads as that photo's
+   caption ("Summer, Extended" under the red Z, "Chrome by the
+   Water" under the blue 911). The old `.car-set + .car-set`
+   rule never applied — each article is wrapped in its own
+   Reveal div, so the articles are not adjacent siblings and
+   the photo-to-title gap was ~0. The gap now lives on the
+   Reveal wrapper: 4rem between a photo and the next set's
+   title, on all 5 sets. Set-to-set spacing is unchanged
+   otherwise — this only opens the photo → title gap. */
+.car-set-gap {
+  margin-top: 4rem;
 }
 
 .car-set-media {
