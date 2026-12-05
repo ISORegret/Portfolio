@@ -14,6 +14,7 @@ const ALLOWED = new Set([
   '/#rates',
   '/#spec',
   '/#contact',
+  '/contact',
   '/#about',
   '/collections/automotive',
   '/collections/real-estate',
@@ -31,6 +32,7 @@ const LABELS: Record<string, string> = {
   '/#rates': 'rates',
   '/#spec': 'contact',
   '/#contact': 'contact',
+  '/contact': 'contact',
   '/#about': 'about',
   '/collections/automotive': 'automotive',
   '/collections/real-estate': 'real estate',
@@ -59,7 +61,7 @@ export function resolveAlbumBack(fromParam: string | string[] | undefined): Albu
   }
 
   if (decoded === '/#films') return { href: '/films', label: 'films' }
-  if (decoded === '/#contact' || decoded === '/#spec') return { href: '/#contact', label: 'contact' }
+  if (decoded === '/#contact' || decoded === '/#spec') return { href: '/contact', label: 'contact' }
 
   return {
     href: decoded,

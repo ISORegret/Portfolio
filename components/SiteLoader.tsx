@@ -11,8 +11,12 @@ import { siteConfig } from '../app/data/site'
  * 1. The loader only played ONCE PER SESSION (a sessionStorage flag).
  *    Ryan had already watched the v1 loader in the same tab, so on
  *    the v2 preview the loader returned null — no S650, no shrink.
- *    FIX: no session gate any more. The loader plays on EVERY full
- *    page load. `?loader=0` skips it, `?loader=1` forces it.
+ *    FIX (Nov 23): no session gate any more. The loader plays on
+ *    EVERY full page load. `?loader=0` skips it, `?loader=1` forces it.
+ *    Dec 5, 2026 (Direction B): the gate is back on purpose, now
+ *    that the loader is ~1.5s and the first play is the only one
+ *    that matters — a short entrance once per session, not a toll
+ *    on every load. `?loader=1` still forces it for testing.
  * 2. The v2 push landed 16:26:24Z and Ryan watched ~16:29Z while
  *    Vercel still said "deploying" — the preview was still serving
  *    the old v1 code. (Not a code bug; confirm the deployment is
@@ -23,16 +27,34 @@ import { siteConfig } from '../app/data/site'
  *    visibly shrinks into a framed inset (rounded corners, dark
  *    surround), then lands on the hero's real frame.
  *
- * Behaviour now:
- * 1. S650 FULL-SCREEN behind a giant wordmark + slow 0–100% counter (~2.1s).
- * 2. At 100%: SETTLE (~0.4s) — the wordmark, counter and the
- *    legibility scrim fade out while the photo is still full-screen
- *    and static. Then shrink to a framed inset (~0.7s), then land
- *    on the hero frame (~0.6s). Same photo in the same frame
- *    underneath, so the landing has no flash or jump. ~3.8s total.
- * 3. No hero on this page: falls back to the curtain lift.
- * Tap anywhere to skip the count (the settle + shrink still play);
- * tap again during the morph to land instantly. Timer-driven, hard cap.
+ * Behaviour now (Dec 5, 2026 — simplified, once per session;
+ * Ryan: the morph "reads like a swipe up" and "I don't get the
+ * zoom out and bounce back in of the mustang"):
+ * 1. A VERTICAL roller of the same blue S650, FULL-SCREEN, behind a
+ *    giant wordmark + slow 0–100% counter (~0.6s). The splash photo
+ *    is a STILL — no Ken Burns push, no scale change, nothing on
+ *    the splash moves at any point. Dec 5, 2026 — Ryan asked for
+ *    the flash screen to be a vertical full-screen photo that then
+ *    becomes the hero: the loader photo is the vertical S650 roller
+ *    (s550-roller-vertical.webp, 1200×1800). Dec 5, 2026 — Ryan:
+ *    the splash stays the Mustang but the hero is now a DIFFERENT
+ *    car (yellow Lamborghini), so the dissolve goes Mustang → Lambo.
+ * 2. At 100%: SETTLE (~0.2s) — the wordmark, counter and the
+ *    legibility scrim fade out while the photo is still full-screen.
+ *    Then DISSOLVE (~1.2s): the whole loader fades out on one slow,
+ *    clean opacity crossfade — no wipe, no clip-path, no frame
+ *    shrink, no zoom, no pop, no cut — revealing the page hero
+ *    underneath. The hero image itself settles very gently
+ *    (scale 1.04 → 1.0, see HomeHero) as it arrives. ~2s total.
+ *    The hero image underneath the splash is the exact same URL
+ *    as the page hero, so there is no flash or jump.
+ * 3. Once per session: after the first play, a sessionStorage flag
+ *    skips the loader on later full loads in the same tab — the
+ *    entrance is a first-impression moment, not a toll on every
+ *    page. `?loader=1` forces it, `?loader=0` skips it.
+ * Tap anywhere to skip the count (the settle + dissolve still play);
+ * tap again during the dissolve to land instantly. Timer-driven,
+ * hard cap.
  * Reduced motion: no loader at all, hero appears instantly.
  *
  * COLOUR — Ryan, Nov 23: "only dislike in the transition from the
@@ -41,19 +63,22 @@ import { siteConfig } from '../app/data/site'
  * shade and faded to nothing mid-morph, so the picture brightened
  * as it landed. Fixed two ways: (a) the loader shade is now the
  * EXACT hero shade (same Easton gradients) and never fades during
- * the morph, so at the landing the hero's own shade takes over
- * pixel-for-pixel; (b) the extra darkening the wordmark needs lives
- * in a separate scrim that fades out during the settle, BEFORE the
- * morph starts. The photo is colour-identical from the first frame
- * through the landing — the morph itself is colour-stable.
+ * the dissolve, so as the loader fades the hero's own shade takes
+ * over pixel-for-pixel; (b) the extra darkening the wordmark needs
+ * lives in a separate scrim that fades out during the settle,
+ * BEFORE the dissolve starts. The photo is colour-identical from
+ * the first frame through the landing — the dissolve itself is
+ * colour-stable.
  */
-const COUNT_MS = 2100
-const SETTLE_MS = 400
-const SHRINK_MS = 700
-const LAND_MS = 600
+const COUNT_MS = 600
+const SETTLE_MS = 200
+const LAND_MS = 1200 // the dissolve itself: one slow opacity crossfade
 
-type Rect = { left: number; top: number; width: number; height: number }
-type Phase = 'loading' | 'settle' | 'shrink' | 'land' | 'done'
+// Once per session: the loader is a first-impression moment, not a
+// toll on every full load in the same tab.
+const SEEN_KEY = 'iso-loader-seen'
+
+type Phase = 'loading' | 'settle' | 'land' | 'done'
 
 function loaderParam(): 'force' | 'skip' | null {
   try {
@@ -71,18 +96,19 @@ export default function SiteLoader() {
     if (typeof window === 'undefined') return 'loading'
     try {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done'
-      if (loaderParam() === 'skip') return 'done'
+      const param = loaderParam()
+      if (param === 'skip') return 'done'
+      // Once per session — unless explicitly forced with ?loader=1.
+      if (param !== 'force' && window.sessionStorage.getItem(SEEN_KEY) === '1') return 'done'
     } catch {
       return 'loading'
     }
     return 'loading'
   })
   const [count, setCount] = useState(0)
-  const [target, setTarget] = useState<Rect | null>(null)
   const finishedRef = useRef(false)
   const announcedRef = useRef(false)
-  const shrinkStartedRef = useRef(false)
-  const heroRectRef = useRef<Rect | null>(null)
+  const dissolveStartedRef = useRef(false)
   const timersRef = useRef<number[]>([])
 
   const later = useCallback((fn: () => void, ms: number) => {
@@ -90,7 +116,7 @@ export default function SiteLoader() {
     timersRef.current.push(id)
   }, [])
 
-  // Clear any pending morph timers if the component unmounts mid-flight.
+  // Clear any pending dissolve timers if the component unmounts mid-flight.
   useEffect(() => {
     const timers = timersRef.current
     return () => {
@@ -101,6 +127,11 @@ export default function SiteLoader() {
   const announceDone = useCallback(() => {
     if (announcedRef.current) return
     announcedRef.current = true
+    try {
+      window.sessionStorage.setItem(SEEN_KEY, '1')
+    } catch {
+      /* private mode — the loader just plays again next load */
+    }
     window.dispatchEvent(new Event('iso-loader-complete'))
   }, [])
 
@@ -110,76 +141,37 @@ export default function SiteLoader() {
     if (phase === 'done') announceDone()
   }, [phase, announceDone])
 
-  // Two-stage finish, shared by the counter, the safety cap and
-  // tap-to-skip: first SETTLE — the wordmark, counter and scrim fade
-  // out while the photo is still full-screen and static, so the
-  // photo reaches hero colour BEFORE anything moves — then shrink
-  // into a framed inset, then land on the hero.
-  const startShrink = useCallback(
-    (heroRect: Rect | null) => {
-      // Guard: the settle timer and a tap during the settle can both
-      // ask for the shrink — only the first one runs.
-      if (shrinkStartedRef.current) return
-      shrinkStartedRef.current = true
-      if (!heroRect) {
-        // No hero to land on: curtain-lift the whole loader instead.
-        setTarget(null)
-        setPhase('land')
-        later(() => {
-          announceDone()
-          setPhase('done')
-        }, LAND_MS)
-        return
-      }
-      const vw = window.innerWidth
-      const vh = window.innerHeight
-      // Stage 1 target: a clearly smaller framed inset — this is the
-      // shrink Ryan asked for. Deliberately much smaller than the hero
-      // frame (which is ~full viewport), so it reads unmistakably.
-      const inset: Rect = {
-        left: Math.round(vw * 0.05),
-        top: Math.round(vh * 0.14),
-        width: Math.round(vw * 0.9),
-        height: Math.round(vh * 0.68),
-      }
-      setTarget(inset)
-      setPhase('shrink')
-      later(() => {
-        setTarget(heroRect)
-        setPhase('land')
-      }, SHRINK_MS)
-      later(() => {
-        announceDone()
-        setPhase('done')
-      }, SHRINK_MS + LAND_MS)
-    },
-    [announceDone, later],
-  )
+  // Finish, shared by the counter, the safety cap and tap-to-skip:
+  // first SETTLE — the wordmark, counter and scrim fade out while
+  // the photo is still full-screen and static — then DISSOLVE: the
+  // whole loader fades out on one slow opacity crossfade, revealing
+  // the page hero underneath. Nothing moves, nothing wipes, nothing
+  // zooms. The hero's gentle settle starts with the dissolve (see
+  // announceDone below), so it arrives as the splash fades.
+  const startDissolve = useCallback(() => {
+    // Guard: the settle timer and a tap during the settle can both
+    // ask for the dissolve — only the first one runs.
+    if (dissolveStartedRef.current) return
+    dissolveStartedRef.current = true
+    setPhase('land')
+    // Tell the hero now, so its gentle 1.04 → 1.0 settle runs while
+    // the splash is dissolving — the hero arrives as the splash fades.
+    announceDone()
+    later(() => {
+      setPhase('done')
+    }, LAND_MS)
+  }, [announceDone, later])
 
   const finish = useCallback(() => {
     if (finishedRef.current) return
     finishedRef.current = true
     setCount(100)
-    // Stage 2 target: the hero's real frame, measured at runtime —
-    // header height, svh, min-height and viewport all included.
-    // Measured NOW, before the settle, so the target can't drift.
-    let heroRect: Rect | null = null
-    const hero = document.querySelector('.hero-main')
-    if (hero) {
-      const r = hero.getBoundingClientRect()
-      if (r.width > 0 && r.height > 0) {
-        heroRect = { left: r.left, top: r.top, width: r.width, height: r.height }
-      }
-    }
     // Settle first: text + scrim fade while the photo is static.
-    // The morph itself is then colour-stable — the photo is already
-    // at hero colour before it starts shrinking.
-    heroRectRef.current = heroRect
     setPhase('settle')
-    later(() => startShrink(heroRect), SETTLE_MS)
-  }, [later, startShrink])
+    later(() => startDissolve(), SETTLE_MS)
+  }, [later, startDissolve])
 
-  // Tap during the morph: land instantly instead of waiting it out.
+  // Tap during the dissolve: land instantly instead of waiting it out.
   const landNow = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id))
     timersRef.current = []
@@ -187,11 +179,23 @@ export default function SiteLoader() {
     setPhase('done')
   }, [announceDone])
 
-  // Lock scroll while the loader / morph is on screen.
+  // Lock scroll while the loader / dissolve is on screen — and hide the
+  // sticky gold bottom bar for the same window, so no gold element
+  // can sit at the bottom of the splash (Dec 5, 2026 — Ryan: the bar
+  // was still there after the progress bar came out. The loader is
+  // z-999 and opaque, so the bar cannot show through the loader
+  // itself; hiding it outright while the loader is mounted closes
+  // every remaining route. The bar returns the moment the loader
+  // unmounts. When the loader is skipped (session flag / ?loader=0),
+  // phase starts 'done', the class is never added, and the bar
+  // shows immediately — correct, since no splash is playing then.
   useEffect(() => {
-    document.body.style.overflow = phase === 'done' ? '' : 'hidden'
+    const loading = phase !== 'done'
+    document.body.style.overflow = loading ? 'hidden' : ''
+    document.body.classList.toggle('is-loading', loading)
     return () => {
       document.body.style.overflow = ''
+      document.body.classList.remove('is-loading')
     }
   }, [phase])
 
@@ -210,7 +214,7 @@ export default function SiteLoader() {
     }
     raf = requestAnimationFrame(tick)
     // Hard cap: the loader can never block the site, even if rAF stalls.
-    const safety = window.setTimeout(finish, COUNT_MS + SETTLE_MS + SHRINK_MS + LAND_MS + 900)
+    const safety = window.setTimeout(finish, COUNT_MS + SETTLE_MS + LAND_MS + 900)
     return () => {
       cancelAnimationFrame(raf)
       window.clearTimeout(safety)
@@ -219,43 +223,46 @@ export default function SiteLoader() {
 
   if (phase === 'done') return null
 
-  const morphing = phase === 'shrink' || phase === 'land'
-  // No hero to land on: curtain-lift the whole loader instead.
-  const curtain = morphing && !target
+  const dissolving = phase === 'land'
 
   return (
     <div
-      className={`site-loader${phase === 'settle' ? ' site-loader--settling' : ''}${morphing ? ' site-loader--morphing' : ''}${curtain ? ' site-loader--leaving' : ''}`}
+      className={`site-loader${phase === 'settle' ? ' site-loader--settling' : ''}${dissolving ? ' site-loader--dissolving' : ''}${phase === 'land' ? ' site-loader--landing' : ''}`}
       role="status"
       aria-label="Loading ISO Regret Media"
       onClick={() => {
-        // Tap once to skip the count (the settle + shrink still play,
-        // so the landing feels intentional); tap during the settle to
-        // jump straight to the shrink; tap again mid-morph to land now.
+        // Tap once to skip the count (the settle + dissolve still
+        // play, so the landing feels intentional); tap during the
+        // settle to jump straight to the dissolve; tap again
+        // mid-dissolve to land now.
         if (phase === 'loading') finish()
-        else if (phase === 'settle') startShrink(heroRectRef.current)
-        else if (morphing) landNow()
+        else if (phase === 'settle') startDissolve()
+        else if (dissolving) landNow()
       }}
     >
-      {/* The S650, full-screen during the count, shrinking into a
-          framed inset, then landing on the hero frame. */}
-      <div
-        className={`site-loader-media${phase === 'shrink' ? ' site-loader-media--framed' : ''}`}
-        style={
-          morphing && target
-            ? { left: target.left, top: target.top, width: target.width, height: target.height }
-            : undefined
-        }
-        aria-hidden
-      >
-        {/* Plain <img>: same URL as the hero's priority image, so the
-            browser serves it from cache and the landing frame matches. */}
-        <img src={siteConfig.hero.imageSrc} alt="" className="site-loader-img" />
+      {/* Two stacked photos. On top: the vertical S650 roller,
+          full-screen, holding STILL for the whole sequence — no
+          zoom, no push, no wipe. Beneath it: the hero image
+          itself, same URL as the page hero. During the land the
+          WHOLE loader fades out on one slow opacity crossfade,
+          revealing the page hero underneath (Dec 5, 2026:
+          different car by design — Mustang splash → yellow Lambo
+          hero), no flash on unmount. */}
+      <div className="site-loader-media" aria-hidden>
+        {/* Plain <img>s: the hero URL is the same as the hero's
+            priority image, so the browser serves it from cache. */}
+        <img src={siteConfig.hero.imageSrc} alt="" className="site-loader-img site-loader-img--hero" />
+        <img
+          src="/gallery/blue-mustang/s550-roller-vertical.webp"
+          alt=""
+          className="site-loader-img site-loader-img--vertical"
+        />
       </div>
       <div className="site-loader-shade" aria-hidden />
       {/* Legibility scrim for the wordmark only — fades out during the
-          settle, before the morph, so the photo's colour never moves
-          while it shrinks. See the COLOUR note at the top of this file. */}
+          settle, before the dissolve, so the photo's colour never
+          moves while it fades. See the COLOUR note at the top of
+          this file. */}
       <div className="site-loader-scrim" aria-hidden />
       <div className="site-loader-inner">
         <p className="site-loader-kicker">Stills + Motion</p>
@@ -271,7 +278,14 @@ export default function SiteLoader() {
       <button type="button" className="site-loader-skip" aria-label="Skip loading animation">
         Skip
       </button>
-      <span className="site-loader-bar" style={{ width: `${count}%` }} aria-hidden />
+      {/* Dec 5, 2026 — Ryan: the gold bar at the bottom of the splash
+          is STILL there after the progress bar was removed. Hardened,
+          not just patched: the loader is z-999 (above everything),
+          opaque dark from the first frame, and the sticky gold bottom
+          bar is hidden for the whole time the loader is mounted
+          (body.is-loading — see the scroll-lock effect). No gold
+          element can sit at the bottom of the splash now, from any
+          route. The bar returns once the loader unmounts. */}
     </div>
   )
 }

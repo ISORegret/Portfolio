@@ -36,7 +36,7 @@ export default function BackToTop() {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
       }}
-      className="text-btn fixed bottom-6 right-5 z-30 border border-[color:var(--line-strong)] bg-[#14100d] px-4 shadow-lg md:right-8"
+      className="text-btn fixed bottom-[calc(72px+env(safe-area-inset-bottom))] right-5 z-30 border border-[color:var(--line-strong)] bg-[#14100d] px-4 shadow-lg md:bottom-6 md:right-8"
     >
       Top
     </button>

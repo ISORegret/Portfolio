@@ -22,9 +22,9 @@ const links = [
     external: true,
   },
   {
-    label: 'Book an automotive shoot',
+    label: 'Start a project',
     detail: 'Jacksonville + Northeast Florida',
-    href: '/#contact',
+    href: '/contact',
     external: false,
   },
 ]

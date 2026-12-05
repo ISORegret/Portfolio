@@ -2,6 +2,7 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
+import MobileBottomBar from '../components/MobileBottomBar'
 import SiteLoader from '../components/SiteLoader'
 import { SITE_URL, siteConfig, seoKeywords } from './data/site'
 import { OG_IMAGE_ALT, OG_IMAGE_PATH, OG_IMAGE_URL, siteLocalBusinessJsonLd } from '../lib/seo'
@@ -59,6 +60,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href={googleFontsStylesheet} rel="stylesheet" />
+        {/* The loader's vertical photo — preload so it is there on
+            the first paint instead of popping in mid-count. */}
+        <link rel="preload" as="image" href="/gallery/blue-mustang/s550-roller-vertical.webp" />
       </head>
       <body className="min-h-screen bg-bg font-sans text-[rgb(var(--text))] antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -72,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         {children}
         <SiteFooter />
+        <MobileBottomBar />
       </body>
     </html>
   )

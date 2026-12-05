@@ -35,9 +35,15 @@ export const siteConfig = {
   colorStory:
     'True-to-life color for listings, punch and atmosphere for cars and events, and mood when the story calls for it—graded for wherever your images live.',
   hero: {
-    /** Poster still. Shown on its own when video is off or motion is reduced. */
-    imageSrc: '/gallery/blue-mustang/blue-mustang-roller.jpg',
-    imageAlt: 'S650 Mustang GT Premium roller — ISO.Regret',
+    /**
+     * Poster still. Shown on its own when video is off or motion is reduced.
+     * Dec 5, 2026 — Ryan: splash (loader) stays the blue S650 Mustang,
+     * hero is a DIFFERENT car — the yellow Lamborghini from the
+     * Waterfront Auto Show (Chrome by the Water cover). The loader
+     * crossfades Mustang splash → Lambo hero by design.
+     */
+    imageSrc: '/gallery/waterfront-auto-show-2026/cover.jpg',
+    imageAlt: 'Yellow Lamborghini at the Waterfront Auto Show — ISO.Regret',
     /**
      * Muted full-bleed loop. H.264, 1080p, faststart, no audio.
      * Set to '' to use the poster only. Homepage hero is a still roller
@@ -61,8 +67,9 @@ export const siteConfig = {
   /** Optional “as seen in” — name + link; leave empty to hide */
   press: [] as { name: string; href: string }[],
   /**
-   * Published rates, exactly as in the approved design mock
-   * (Nov 23, 2026 — these three tiers replace the old four packages).
+   * Published rates, Dec 5, 2026 (Ryan): only the $150 starting
+   * price is published — everything else is quoted. The old
+   * higher tiers were removed sitewide; they must not come back.
    */
   packages: [
     {
@@ -73,38 +80,11 @@ export const siteConfig = {
         'Short session, up to 1 hour',
         '15 edited photos',
         'Online gallery delivery',
-        'Suits listings, meets & single-car shoots',
+        'Suits listings, meets & single-car sessions',
       ],
-      cta: 'Book Essential',
-      href: '/#contact',
-      featured: false,
-    },
-    {
-      name: 'Signature',
-      price: '$650',
-      priceNote: 'from',
-      bullets: [
-        'Half day, up to 4 hours',
-        '40 edited photos',
-        '60-second highlight film',
-        'Suits full listings & event coverage',
-      ],
-      cta: 'Book Signature',
-      href: '/#contact',
+      cta: 'Start a project',
+      href: '/contact',
       featured: true,
-    },
-    {
-      name: 'Cinematic',
-      price: '$2,500',
-      priceNote: 'from',
-      bullets: [
-        'Full-day coverage',
-        'Complete edited gallery',
-        'Feature film + social cuts',
-      ],
-      cta: 'Book Cinematic',
-      href: '/#contact',
-      featured: false,
     },
   ],
 } as const;

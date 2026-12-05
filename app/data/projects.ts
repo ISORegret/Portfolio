@@ -61,7 +61,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
 const projects: Project[] = [
   {
     slug: 'cruise-2026',
-    title: 'Cruise 2026',
+    title: 'Showtime at Sea',
     category: 'Street',
     date: '2026-11-14',
     cover: '/gallery/cruise-2026/DSC07127.webp',
@@ -324,7 +324,7 @@ const projects: Project[] = [
   },
   {
     slug: 'endless-summer-showcase-2026-09-26',
-    title: 'Endless Summer Showcase',
+    title: 'Summer, Extended',
     category: 'Automotive',
     date: '2026-09-26',
     location: 'Downtown Jacksonville',
@@ -425,7 +425,7 @@ const projects: Project[] = [
 
   {
     slug: 'caffeine-octane-jacksonville-2026-09-12',
-    title: 'Caffeine & Octane — Jacksonville · 09.12.26',
+    title: 'Cold Brew, Warm Engines',
     category: 'Automotive',
     date: '2026-09-12',
     location: 'Jacksonville',
@@ -482,7 +482,7 @@ const projects: Project[] = [
   },
   {
     slug: 'blue-mustang',
-    title: 'S650 Mustang GT Premium',
+    title: 'Under the Streetlight',
     category: 'Automotive',
     date: '2026-09-23',
     cover: '/gallery/blue-mustang/blue-mustang-crosswalk.jpg',
@@ -526,7 +526,7 @@ const projects: Project[] = [
   },
   {
     slug: 'green-macan',
-    title: '2018 Macan GTS',
+    title: 'Chasing the Last Light',
     category: 'Automotive',
     date: '2026-09-22',
     cover: '/gallery/green-macan/green-macan.jpg',
@@ -590,7 +590,7 @@ const projects: Project[] = [
   },
   {
     slug: 'waterfront-auto-show-2026',
-    title: 'Waterfront Auto Show 2026 — St. Marys, GA',
+    title: 'Chrome by the Water',
     category: 'Automotive',
     date: '2026-04-15',
     location: 'St. Marys, GA',
@@ -707,7 +707,7 @@ const projects: Project[] = [
   },
   {
     slug: 'caffeine-octane-jacksonville',
-    title: 'Caffeine and Octane — Jacksonville',
+    title: 'Spring Lineup',
     category: 'Automotive',
     date: '2026-03-09',
     location: 'Jacksonville',
@@ -749,7 +749,7 @@ const projects: Project[] = [
   },
   {
     slug: 'boat-ramp-jacksonville',
-    title: 'Boat Ramp — Jacksonville',
+    title: 'Down by the Ramp',
     category: 'Automotive',
     date: '2026-02-10',
     location: 'Jacksonville',
@@ -803,7 +803,7 @@ const projects: Project[] = [
   },
   {
     slug: 'Morning Motor Events',
-    title: 'Morning Motor Events',
+    title: 'Before the Sun',
     category: 'Automotive',
     date: '2025-08-23',
     cover: '/gallery/morning-motor-events/Cover.jpg',
@@ -824,7 +824,7 @@ const projects: Project[] = [
   },
   {
     slug: 'Opening of the Beaches',
-    title: 'Opening of the Beaches',
+    title: 'Beach Season Opens',
     category: 'Automotive',
     date: '2025-09-01',
     location: 'Downtown Jacksonville Beach',
@@ -884,7 +884,7 @@ const projects: Project[] = [
   },
   {
     slug: 'Candid Randoms',
-    title: 'Candid Moments',
+    title: 'Neon Strangers',
     category: 'Street',
     date: '2025-08-10',
     cover: '/gallery/candid-randoms/cover.jpg',
@@ -937,7 +937,7 @@ const projects: Project[] = [
   },
   {
     slug: 'damespoint',
-    title: 'Dames Point',
+    title: 'Blue Hour at the Bridge',
     category: 'Automotive',
     date: '2025-10-01',
     location: 'Dames Point',
@@ -994,7 +994,7 @@ const projects: Project[] = [
   },
   {
     slug: 'wingsanwheels',
-    title: 'Wings and Wheels',
+    title: 'Props and Pistons',
     category: 'Automotive',
     date: '2025-09-15',
     cover: '/gallery/wingsanwheels/cover.jpg',
@@ -1038,7 +1038,7 @@ const projects: Project[] = [
   },
   {
     slug: 'turkeyrodrun',
-    title: 'Turkey Rod Run',
+    title: 'Thanksgiving Iron',
     category: 'Automotive',
     date: '2025-11-28',
     cover: '/gallery/turkeyrodrun/cover.jpg',
@@ -1121,7 +1121,7 @@ const projects: Project[] = [
   },
   {
     slug: 'car-show',
-    title: 'Car Show',
+    title: 'Imports Only',
     category: 'Automotive',
     date: '2025-12-15',
     cover: '/gallery/car-show/cover.jpg',
@@ -1172,7 +1172,7 @@ const projects: Project[] = [
   },
   {
     slug: 'architecture',
-    title: 'Architecture',
+    title: 'Glass and Lines',
     category: 'Street',
     date: '2025-12-20',
     cover: '/gallery/Architecture/cover.jpg',
@@ -1206,7 +1206,7 @@ const projects: Project[] = [
   },
   {
     slug: 'justin-blennis',
-    title: 'Justin Blennis',
+    title: 'Justin and the V',
     category: 'Street',
     date: '2025-12-01',
     cover: '/gallery/justin-blennis/cover.jpg',

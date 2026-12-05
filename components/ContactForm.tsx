@@ -11,7 +11,6 @@ const shootTypes = ['Automotive', 'Real estate', 'Event', 'Video', 'People & pla
 const budgets = [
   'Roughly $150–$500+',
   'Roughly $400–$1,000+',
-  'Roughly $800–$2,500+',
   'Real estate — roughly $150–$500+ per listing',
   'Not sure yet',
 ]

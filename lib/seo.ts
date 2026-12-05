@@ -47,7 +47,7 @@ export function siteLocalBusinessJsonLd() {
     },
     areaServed: [...BUSINESS.areaServed],
     sameAs: [...BUSINESS.sameAs],
-    priceRange: '$150–$2,500',
+    priceRange: '$150+',
   }
 }
 
@@ -88,6 +88,7 @@ export function faqPageJsonLd(faqs: readonly Faq[]) {
   }
 }
 
+/** Dec 5, 2026 pricing change: only the $150 starting price is published — everything else is quoted. */
 export function offerCatalogJsonLd() {
   const seller = businessEntityRef()
   return {
@@ -100,23 +101,7 @@ export function offerCatalogJsonLd() {
         name: 'Essential',
         price: '150',
         priceCurrency: 'USD',
-        description: 'Short session, up to 1 hour. 15 edited photos. Online gallery delivery.',
-        seller,
-      },
-      {
-        '@type': 'Offer',
-        name: 'Signature',
-        price: '650',
-        priceCurrency: 'USD',
-        description: 'Half day, up to 4 hours. 40 edited photos and a 60-second highlight film.',
-        seller,
-      },
-      {
-        '@type': 'Offer',
-        name: 'Cinematic',
-        price: '2500',
-        priceCurrency: 'USD',
-        description: 'Full-day coverage. Complete edited gallery, feature film and social cuts.',
+        description: 'Short session, up to 1 hour. 15 edited photos. Online gallery delivery. Everything else is quoted.',
         seller,
       },
     ],

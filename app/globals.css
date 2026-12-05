@@ -41,46 +41,67 @@ main {
 /* ---------- Loading + transition animations (Nov 23) ---------- */
 
 /* Bottega53-style loader: S650 full-screen + giant wordmark + slow
-   0–100% counter, then the photo morphs into the hero frame.
-   Timer-driven in SiteLoader.tsx: ~2.1s count, a ~0.4s settle (the
-   wordmark + its legibility scrim fade out while the photo is still
-   full-screen), then a two-stage morph — shrink to a framed inset
-   (~0.7s), land on the hero frame (~0.6s), ~3.8s total. Plays on
-   EVERY full page load (the old once-per-session gate hid it from
-   Ryan on a revisit).
+   0–100% counter, then the whole loader dissolves into the hero on
+   one slow opacity crossfade. Timer-driven in SiteLoader.tsx:
+   ~0.6s count, a ~0.2s settle (the wordmark + its legibility scrim
+   fade out while the photo is still full-screen), then a ~1.2s
+   dissolve, ~2s total. Plays once per session (see SiteLoader).
+   Dec 5, 2026 — Ryan: the morph "reads like a swipe up" and the
+   zoom "bounces back in", so the morph is gone: no wipe, no frame
+   shrink, no zoom — the splash photo holds still and fades.
 
    COLOUR — Ryan, Nov 23: "only dislike in the transition from the
    loading screen to the front hero is the color change of the
    picture." The loader used a much darker shade than the hero, and
    it faded to nothing mid-morph, so the picture visibly brightened
    as it landed. Fixed: the loader shade is now the EXACT hero shade
-   (same gradients, never faded during the morph), and the extra
+   (same gradients, never faded during the dissolve), and the extra
    darkening the wordmark needs lives in a separate scrim that fades
-   out during the settle — before the morph starts. The photo itself
-   is colour-identical from the first frame to the landing. */
+   out during the settle — before the dissolve starts. The photo
+   itself is colour-identical from the first frame to the landing. */
 .site-loader {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  /* Dec 5, 2026 — Ryan: the gold bar at the bottom of the splash was
+     still there after the progress bar came out. The loader sits
+     above EVERYTHING now (z-999, was 90) — no fixed element on the
+     page can paint over it — and the sticky gold bottom bar is
+     hidden outright while the loader is mounted (body.is-loading). */
+  z-index: 999;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  /* No solid background during the count — the S650 photo (below)
-     is the backdrop. It goes dark during the morph so the shrink
-     reads against a clean surround instead of the hero behind it. */
-  background: transparent;
+  /* Solid dark from the first frame (Dec 5, 2026 — Ryan: a gold
+     bar showed at the bottom of the splash). The loader used to be
+     transparent during the count, so before the photo loaded — or
+     wherever the photo doesn't cover — the page behind it showed
+     through, including the gold mobile bottom bar. Opaque now, so
+     the splash is clean edge-to-edge from frame one; the photo
+     covers it the moment it loads, and the morph's dark surround
+     is the same #0a0a0b. */
+  background: #0a0a0b;
   color: rgb(var(--text));
   cursor: pointer;
-  transition:
-    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms ease;
+  /* The dissolve: the whole loader fades out on ONE slow opacity
+     crossfade (Dec 5, 2026 — Ryan: the morph "reads like a swipe
+     up", the zoom "bounces back in". No wipe, no shrink, no zoom,
+     no pop, no cut — the splash holds still and fades, the hero
+     is revealed underneath). */
+  transition: opacity 1200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* The S650: full-screen during the count, then left/top/width/height
-   animate — first to a framed inset (the visible shrink), then to
-   the hero frame measured at runtime (FLIP morph). */
+/* Dissolve: the loader fades to transparent, revealing the page
+   hero underneath. The hero's own gentle settle (1.04 → 1.0, see
+   HomeHero) starts with the dissolve. */
+.site-loader--landing {
+  opacity: 0;
+}
+
+/* The media frame is static full-screen now — it never moves, so
+   there is no left/top/width/height transition any more. The only
+   motion in the whole loader is the container's opacity fade. */
 .site-loader-media {
   position: absolute;
   left: 0;
@@ -88,20 +109,6 @@ main {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  transition:
-    left 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    top 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 650ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* The framed inset stage: rounded corners + shadow, so the photo is
-   unmistakably smaller than full-screen before it lands on the hero. */
-.site-loader-media--framed {
-  border-radius: 16px;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
 }
 
 .site-loader-img {
@@ -112,10 +119,28 @@ main {
   object-fit: cover;
 }
 
+/* The hero image beneath the splash: static, no scale, no
+   transition. It is only there so the browser has the hero URL
+   cached; the visible arrival is the page hero settling gently
+   (1.04 → 1.0, see HomeHero) as the loader fades. */
+.site-loader-img--hero {
+  transform: none;
+}
+
+/* The vertical splash photo: a STILL. No Ken Burns push, no scale
+   animation, no clip-path wipe, no mask — Dec 5, 2026, Ryan: the
+   zoom-out-and-bounce-back "doesn't make sense" and the upward
+   wipe "reads like a swipe up". The photo holds still for the
+   whole sequence and leaves with the loader's opacity fade. */
+.site-loader-img--vertical {
+  transform: none;
+}
+
 /* The shade over the loader photo — IDENTICAL to the hero shade
    (.hero-shade, Easton Chang whisper gradients), and it is NEVER
-   faded during the morph: at the landing the hero's own shade takes
-   over pixel-for-pixel, so the picture cannot change colour. */
+   faded during the dissolve: as the loader fades the hero's own
+   shade takes over pixel-for-pixel, so the picture cannot change
+   colour. */
 .site-loader-shade {
   position: absolute;
   inset: 0;
@@ -126,9 +151,9 @@ main {
 
 /* Extra darkening the big wordmark needs to read over the photo.
    Lives apart from the shade so it can fade out during the settle —
-   BEFORE the morph starts — while the photo is still full-screen
-   and static. By the time the photo shrinks, it is already at hero
-   colour and stays that way through the landing. */
+   BEFORE the dissolve starts — while the photo is still full-screen
+   and static. By the time the loader fades, the photo is already
+   at hero colour and stays that way through the landing. */
 .site-loader-scrim {
   position: absolute;
   inset: 0;
@@ -138,20 +163,14 @@ main {
 }
 
 .site-loader--settling .site-loader-scrim,
-.site-loader--morphing .site-loader-scrim {
+.site-loader--dissolving .site-loader-scrim {
   opacity: 0;
 }
 
-.site-loader--morphing {
-  pointer-events: none;
-  /* Dark surround while the photo shrinks — the shrink only reads
-     if the space around the inset isn't the same photo underneath. */
-  background: #0a0a0b;
-}
-
-.site-loader--leaving {
-  transform: translateY(-100%);
-}
+/* While the loader is dissolving, taps must still reach it so a tap
+   can land instantly (landNow) — no pointer-events: none here. The
+   loader background is already #0a0a0b, so no extra surround rule
+   is needed. */
 
 .site-loader-inner {
   position: relative;
@@ -160,17 +179,12 @@ main {
   transition: opacity 300ms ease;
 }
 
-.site-loader--leaving .site-loader-inner,
-.site-loader--leaving .site-loader-count,
-.site-loader--leaving .site-loader-skip,
 .site-loader--settling .site-loader-inner,
 .site-loader--settling .site-loader-count,
 .site-loader--settling .site-loader-skip,
-.site-loader--settling .site-loader-bar,
-.site-loader--morphing .site-loader-inner,
-.site-loader--morphing .site-loader-count,
-.site-loader--morphing .site-loader-skip,
-.site-loader--morphing .site-loader-bar {
+.site-loader--dissolving .site-loader-inner,
+.site-loader--dissolving .site-loader-count,
+.site-loader--dissolving .site-loader-skip {
   opacity: 0;
 }
 
@@ -241,15 +255,9 @@ main {
   color: rgb(var(--text));
 }
 
-.site-loader-bar {
-  position: absolute;
-  z-index: 10;
-  left: 0;
-  bottom: 0;
-  height: 2px;
-  background: rgb(var(--accent));
-  transition: opacity 300ms ease;
-}
+/* Dec 5, 2026 — Ryan: the gold progress bar at the bottom of the
+   splash is gone (see SiteLoader.tsx). No gold element sits at the
+   bottom of the loader any more. */
 
 #films,
 #rates,
@@ -390,14 +398,25 @@ select:-webkit-autofill {
 /* Easton Chang header: while the homepage hero fills the first
    screen, the header floats transparently over the image — wordmark
    top-left, one row of small-caps links top-right, no bar, no border.
-   It turns solid the moment the page scrolls (see SiteHeader). */
+   It turns solid the moment the page scrolls (see SiteHeader).
+   Dec 5, 2026 — Ryan: the header was hard to read over the bright
+   yellow Lambo hero, light text on a light photo. A dark top
+   gradient now sits behind the header while it floats over the
+   hero — strongest at the top, fading to nothing at the header's
+   bottom edge — so the links stay readable over any hero image
+   without the header looking like a solid bar. */
 .site-header--over-hero {
-  background: transparent;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.35) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
   border-bottom-color: transparent;
 }
 
 .site-header--over-hero .nav-link {
-  color: rgba(237, 234, 222, 0.85);
+  color: #f5efe4;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
 }
 
@@ -407,7 +426,7 @@ select:-webkit-autofill {
 }
 
 .site-header--over-hero .menu-toggle {
-  color: rgba(237, 234, 222, 0.9);
+  color: #f5efe4;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
 }
 
@@ -512,9 +531,19 @@ select:-webkit-autofill {
   color: rgb(var(--accent));
 }
 
-.site-nav,
-.site-book {
+.site-nav {
   display: none;
+}
+
+/* Direction B: the header Book button is always visible, including
+   on mobile — booking must never hide inside the menu. Compact on
+   small screens so wordmark + Book + Menu still fit. */
+.site-book {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 8px 12px;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
 }
 
 .site-menu-button {
@@ -531,6 +560,9 @@ select:-webkit-autofill {
 
   .site-book {
     display: inline-flex;
+    padding: 9px 16px;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
   }
 
   .site-menu-button {
@@ -569,7 +601,11 @@ select:-webkit-autofill {
 
 .band {
   position: relative;
-  padding: 4.25rem 0 4.75rem;
+  /* Dec 5, 2026 — Ryan's screenshot: two adjacent bands stacked
+     9–12rem of padding around one-line links, so the page read as
+     dead black voids. Tighter on mobile and desktop; breathing
+     room, not a void. */
+  padding: 3rem 0 3.5rem;
   background: #0a0a0b;
   border-top: 1px solid rgba(237, 234, 222, 0.16);
 }
@@ -592,7 +628,7 @@ select:-webkit-autofill {
 
 @media (min-width: 768px) {
   .band {
-    padding: 6rem 0 6.5rem;
+    padding: 4.75rem 0 5rem;
   }
 }
 
@@ -652,20 +688,35 @@ select:-webkit-autofill {
 }
 
 .home-hero {
-  /* Easton Chang: the hero IS the first screen — full viewport height,
-     pulled up under the transparent header so the image runs edge to edge. */
-  height: 100svh;
-  min-height: 640px;
+  /* Direction B (Dec 5, 2026): the hero image is a short opener, not
+     the whole first screen — ~76% of the viewport on a phone, so the
+     next section peeks in from the bottom. The headline + Book button
+     live BELOW the image (in .hero-intro), never stamped across its
+     centre. Desktop keeps the full-screen Easton hero via the
+     900px media query below. */
   margin-top: calc(-1 * var(--header-h));
   background: #000;
 }
 
 .hero-main {
   position: relative;
-  height: 100%;
-  min-height: 640px;
+  height: 76svh;
+  min-height: 520px;
   overflow: hidden;
   background: #000;
+}
+
+/* Mobile crop: the S650 roller is shot with the car near centre, so
+   hold the centre of the frame on a portrait phone instead of
+   letting the browser drift the crop. */
+.hero-main img {
+  object-position: 50% 50%;
+}
+
+/* Headline + niche line + Book button below the hero image. */
+.hero-intro {
+  padding-top: 2.75rem;
+  padding-bottom: 3rem;
 }
 
 .hero-main img,
@@ -1149,13 +1200,9 @@ button.album-tile {
 }
 
 @media (min-width: 900px) {
-  .home-hero {
+  .hero-main {
     height: 100svh;
     min-height: 640px;
-  }
-
-  .hero-main {
-    height: 100%;
   }
 }
 
@@ -1169,7 +1216,7 @@ button.album-tile {
     transform: scale(1.06);
   }
   /* Easton Chang: the hero image sits still — no hover zoom on it, so
-     the loader morph landing is never disturbed. */
+     the loader dissolve is never disturbed. */
 }
 
 @media (min-width: 700px) {
@@ -1238,6 +1285,95 @@ button.album-tile {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Direction B (Dec 5, 2026): numbered services, how-it-works,
+   and the sticky mobile bottom bar ---- */
+
+.service-row {
+  border-top: 1px solid var(--line);
+  padding: 2.25rem 0;
+}
+
+.service-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.service-num {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: rgb(var(--accent));
+}
+
+/* Sticky mobile bottom bar: a single gold Start a project button,
+   thumb reachable, always visible. Desktop never sees it. Work and
+   Pricing live in the header nav only (Dec 5, 2026 — they
+   duplicated the header, so they came out of this bar). */
+.mobile-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  min-height: 56px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(10, 10, 11, 0.96);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.mobile-bottom-bar a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--text));
+  text-decoration: none;
+}
+
+.mobile-bottom-bar a + a {
+  border-left: 1px solid var(--line);
+}
+
+.mobile-bottom-bar a.is-book {
+  background: rgb(var(--accent));
+  color: rgb(var(--ink));
+}
+
+/* While the loader/splash is mounted, the sticky gold bar is out of
+   the layout entirely — it cannot sit at the bottom of the splash
+   from any route (Dec 5, 2026 — Ryan: gold bar still there after
+   the progress bar was removed). The loader toggles body.is-loading
+   (see SiteLoader); the bar returns the moment the loader unmounts.
+   When the loader is skipped (session flag / ?loader=0) the class
+   is never added, so the bar shows immediately — correct, since no
+   splash is playing then. */
+body.is-loading .mobile-bottom-bar {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .mobile-bottom-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  /* Keep the footer (and the Back to top button's resting spot)
+     from sliding under the fixed bottom bar. */
+  body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
   }
 }
 
@@ -1856,4 +1992,40 @@ form.book button:disabled {
   form.book {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---- Dec 5, 2026 rebuild: sikkshoots-style car sets ---- */
+/* One big photo, serif title, one short line, type · date · frames.
+   One set at a time, full width on a phone. */
+/* Dec 5, 2026 — Ryan's screenshots: a set's title sits tight
+   under the previous set's photo and reads as that photo's
+   caption ("Summer, Extended" under the red Z, "Chrome by the
+   Water" under the blue 911). The old `.car-set + .car-set`
+   rule never applied — each article is wrapped in its own
+   Reveal div, so the articles are not adjacent siblings and
+   the photo-to-title gap was ~0. The gap now lives on the
+   Reveal wrapper: 4rem between a photo and the next set's
+   title, on all 5 sets. Set-to-set spacing is unchanged
+   otherwise — this only opens the photo → title gap. */
+.car-set-gap {
+  margin-top: 4rem;
+}
+
+.car-set-media {
+  display: block;
+  overflow: hidden;
+}
+
+.car-set-media img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+}
+
+.car-set-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--text-muted));
 }
