@@ -41,23 +41,24 @@ main {
 /* ---------- Loading + transition animations (Nov 23) ---------- */
 
 /* Bottega53-style loader: S650 full-screen + giant wordmark + slow
-   0–100% counter, then the photo morphs into the hero frame.
-   Timer-driven in SiteLoader.tsx: ~2.1s count, a ~0.4s settle (the
-   wordmark + its legibility scrim fade out while the photo is still
-   full-screen), then a two-stage morph — shrink to a framed inset
-   (~0.7s), land on the hero frame (~0.6s), ~3.8s total. Plays on
-   EVERY full page load (the old once-per-session gate hid it from
-   Ryan on a revisit).
+   0–100% counter, then the whole loader dissolves into the hero on
+   one slow opacity crossfade. Timer-driven in SiteLoader.tsx:
+   ~0.6s count, a ~0.2s settle (the wordmark + its legibility scrim
+   fade out while the photo is still full-screen), then a ~1.2s
+   dissolve, ~2s total. Plays once per session (see SiteLoader).
+   Dec 5, 2026 — Ryan: the morph "reads like a swipe up" and the
+   zoom "bounces back in", so the morph is gone: no wipe, no frame
+   shrink, no zoom — the splash photo holds still and fades.
 
    COLOUR — Ryan, Nov 23: "only dislike in the transition from the
    loading screen to the front hero is the color change of the
    picture." The loader used a much darker shade than the hero, and
    it faded to nothing mid-morph, so the picture visibly brightened
    as it landed. Fixed: the loader shade is now the EXACT hero shade
-   (same gradients, never faded during the morph), and the extra
+   (same gradients, never faded during the dissolve), and the extra
    darkening the wordmark needs lives in a separate scrim that fades
-   out during the settle — before the morph starts. The photo itself
-   is colour-identical from the first frame to the landing. */
+   out during the settle — before the dissolve starts. The photo
+   itself is colour-identical from the first frame to the landing. */
 .site-loader {
   position: fixed;
   inset: 0;
@@ -83,20 +84,24 @@ main {
   background: #0a0a0b;
   color: rgb(var(--text));
   cursor: pointer;
-  transition:
-    transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    background-color 300ms ease;
+  /* The dissolve: the whole loader fades out on ONE slow opacity
+     crossfade (Dec 5, 2026 — Ryan: the morph "reads like a swipe
+     up", the zoom "bounces back in". No wipe, no shrink, no zoom,
+     no pop, no cut — the splash holds still and fades, the hero
+     is revealed underneath). */
+  transition: opacity 1200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* The S650: full-screen during the count, then left/top/width/height
-   animate — first to a framed inset (the visible shrink), then to
-   the hero frame measured at runtime (FLIP morph). The frame
-   transition runs 450ms (the shrink) and 600ms (the land) — exactly
-   the phase timers in SiteLoader, so the frame has finished moving
-   the moment the loader unmounts. No mid-flight jump. The easing is
-   a gentle ease-out (Dec 5, 2026 — Ryan: the old fast-start curve
-   read as a "zoom out pop"): it starts slow, so the frame never
-   jumps at a phase boundary. */
+/* Dissolve: the loader fades to transparent, revealing the page
+   hero underneath. The hero's own gentle settle (1.04 → 1.0, see
+   HomeHero) starts with the dissolve. */
+.site-loader--landing {
+  opacity: 0;
+}
+
+/* The media frame is static full-screen now — it never moves, so
+   there is no left/top/width/height transition any more. The only
+   motion in the whole loader is the container's opacity fade. */
 .site-loader-media {
   position: absolute;
   left: 0;
@@ -104,27 +109,6 @@ main {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  transition:
-    left 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    top 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    width 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    height 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    border-radius 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    box-shadow 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-/* The land runs longer than the shrink (600ms vs 450ms), so the
-   frame settles onto the hero frame exactly when the loader
-   unmounts. */
-.site-loader--landing .site-loader-media {
-  transition-duration: 600ms;
-}
-
-/* The framed inset stage: rounded corners + shadow, so the photo is
-   unmistakably smaller than full-screen before it lands on the hero. */
-.site-loader-media--framed {
-  border-radius: 16px;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
 }
 
 .site-loader-img {
@@ -135,73 +119,28 @@ main {
   object-fit: cover;
 }
 
-/* The hero image beneath the splash: pre-zoomed a touch (scale
-   1.08) so that during the land it can settle to 1.0 — the hero
-   lands sharp instead of crossfading in. Kept subtle (was 1.12) and
-   on the same gentle ease as the wipe, so the settle and the blend
-   move together. */
+/* The hero image beneath the splash: static, no scale, no
+   transition. It is only there so the browser has the hero URL
+   cached; the visible arrival is the page hero settling gently
+   (1.04 → 1.0, see HomeHero) as the loader fades. */
 .site-loader-img--hero {
-  transform: scale(1.08);
-  transition: transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: none;
 }
 
-.site-loader--landing .site-loader-img--hero {
-  transform: scale(1);
-}
-
-/* The vertical splash photo: ONE continuous push for the whole
-   sequence — a single 2100ms animation (the full count + settle +
-   shrink + land) on a gentle ease-out, so the zoom is one slow,
-   decelerating push that never restarts or re-eases at a phase
-   boundary. Dec 5, 2026 — Ryan: the old version "just kinda does a
-   zoom out pop then changes." The pop was the old design: a 900ms
-   Ken Burns run that was killed mid-flight at the shrink, then the
-   scale re-targeted twice (1.08 → 1.16 → 1.24) on a fast-start
-   curve, so the zoom jumped at every boundary. Nothing here
-   re-targets the scale any more — the animation owns it from mount
-   to unmount, and the landing rules below only touch clip-path,
-   opacity and the mask. */
-@keyframes loader-push {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.13);
-  }
-}
-
+/* The vertical splash photo: a STILL. No Ken Burns push, no scale
+   animation, no clip-path wipe, no mask — Dec 5, 2026, Ryan: the
+   zoom-out-and-bounce-back "doesn't make sense" and the upward
+   wipe "reads like a swipe up". The photo holds still for the
+   whole sequence and leaves with the loader's opacity fade. */
 .site-loader-img--vertical {
-  transform: scale(1);
-  clip-path: inset(0 0 0% 0);
-  animation: loader-push 2100ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  transition:
-    clip-path 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    opacity 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-/* No scale rule here on purpose: the morphing phases used to stop
-   the Ken Burns run and re-target the scale, which is exactly the
-   pop Ryan saw. The single loader-push animation keeps running
-   through the shrink and the land. */
-
-/* Land: a soft blend, not a hard cut. The splash wipes upward
-   (clip-path) layered with a gentle opacity crossfade, and the
-   wipe's leading edge is feathered with a mask (the bottom of the
-   photo dissolves instead of a hard line sweeping up) — so the
-   Mustang splash dissolves into the Lambo hero instead of
-   switching. The scale is NOT touched here: the loader-push
-   animation still owns it, so there is no jump. */
-.site-loader--landing .site-loader-img--vertical {
-  clip-path: inset(0 0 100% 0);
-  opacity: 0;
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%);
-  mask-image: linear-gradient(to top, transparent 0%, #000 22%);
+  transform: none;
 }
 
 /* The shade over the loader photo — IDENTICAL to the hero shade
    (.hero-shade, Easton Chang whisper gradients), and it is NEVER
-   faded during the morph: at the landing the hero's own shade takes
-   over pixel-for-pixel, so the picture cannot change colour. */
+   faded during the dissolve: as the loader fades the hero's own
+   shade takes over pixel-for-pixel, so the picture cannot change
+   colour. */
 .site-loader-shade {
   position: absolute;
   inset: 0;
@@ -212,9 +151,9 @@ main {
 
 /* Extra darkening the big wordmark needs to read over the photo.
    Lives apart from the shade so it can fade out during the settle —
-   BEFORE the morph starts — while the photo is still full-screen
-   and static. By the time the photo shrinks, it is already at hero
-   colour and stays that way through the landing. */
+   BEFORE the dissolve starts — while the photo is still full-screen
+   and static. By the time the loader fades, the photo is already
+   at hero colour and stays that way through the landing. */
 .site-loader-scrim {
   position: absolute;
   inset: 0;
@@ -224,20 +163,14 @@ main {
 }
 
 .site-loader--settling .site-loader-scrim,
-.site-loader--morphing .site-loader-scrim {
+.site-loader--dissolving .site-loader-scrim {
   opacity: 0;
 }
 
-.site-loader--morphing {
-  pointer-events: none;
-  /* Dark surround while the photo shrinks — the shrink only reads
-     if the space around the inset isn't the same photo underneath. */
-  background: #0a0a0b;
-}
-
-.site-loader--leaving {
-  transform: translateY(-100%);
-}
+/* While the loader is dissolving, taps must still reach it so a tap
+   can land instantly (landNow) — no pointer-events: none here. The
+   loader background is already #0a0a0b, so no extra surround rule
+   is needed. */
 
 .site-loader-inner {
   position: relative;
@@ -246,15 +179,12 @@ main {
   transition: opacity 300ms ease;
 }
 
-.site-loader--leaving .site-loader-inner,
-.site-loader--leaving .site-loader-count,
-.site-loader--leaving .site-loader-skip,
 .site-loader--settling .site-loader-inner,
 .site-loader--settling .site-loader-count,
 .site-loader--settling .site-loader-skip,
-.site-loader--morphing .site-loader-inner,
-.site-loader--morphing .site-loader-count,
-.site-loader--morphing .site-loader-skip {
+.site-loader--dissolving .site-loader-inner,
+.site-loader--dissolving .site-loader-count,
+.site-loader--dissolving .site-loader-skip {
   opacity: 0;
 }
 
@@ -1286,7 +1216,7 @@ button.album-tile {
     transform: scale(1.06);
   }
   /* Easton Chang: the hero image sits still — no hover zoom on it, so
-     the loader morph landing is never disturbed. */
+     the loader dissolve is never disturbed. */
 }
 
 @media (min-width: 700px) {
