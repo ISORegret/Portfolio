@@ -47,6 +47,51 @@ Sony body, 24–70 for most of it, and a CPL to kill reflections on glass and pa
 
 If you’re shooting cars, find the golden hour. If the event doesn’t give it to you, create a separate “sunrise run” or “blue hour” add-on. Your portfolio will thank you.`,
   },
+  {
+    slug: 'how-to-get-your-dream-car-photographed-in-jacksonville',
+    title: 'How to get your dream car photographed in Jacksonville',
+    excerpt: 'People DM me the same questions, so here are the honest answers.',
+    date: '2026-12-05',
+    body: `People DM me the same questions, so here are the honest answers. This is just how I do things.
+
+## What does a shoot cost?
+
+**TL;DR:** Essential is $150, Signature is $650, Cinematic is $2,500.
+
+Essential is $150 — a short session up to 1 hour with 15 edited photos. Signature is $650 — a half day up to 4 hours with 40 edited photos and a 60-second highlight film. Cinematic is $2,500 — full-day coverage with a complete edited gallery, a feature film, and social cuts. Travel outside Jacksonville is quoted up front.
+
+## How do rollers work?
+
+**TL;DR:** You drive, I shoot from the chase car.
+
+One car, one camera, one driver holding a steady 35 mph — we get 3–4 usable passes. Rollers are part of the motion work: Signature includes a 60-second highlight film, and Cinematic includes a feature film and social cuts.
+
+## What should I bring?
+
+**TL;DR:** Bring it clean.
+
+A wash plus a wipe of glass and wheels is enough to start. If rollers are planned, come with a comfortable amount of fuel. Location and light do the rest — you don’t need a studio.
+
+## Where in Jacksonville do we shoot?
+
+**TL;DR:** Wherever the light is right for your ride.
+
+Dames Point, downtown Jacksonville, Jacksonville Beach, local boat-ramp and sunrise meets, and Caffeine & Octane Jacksonville. Location is chosen for the ride and the light. If you have a spot in mind, tell me — travel across the First Coast is quoted up front.
+
+## How long until I get my photos?
+
+**TL;DR:** Galleries in 5 days, films in 10 days.
+
+Edited galleries are typically delivered within 5 days, and films within 10 days, as a high-resolution Pixieset gallery. Raw files are not included.
+
+## What if it rains?
+
+**TL;DR:** We reschedule free if severe weather makes it impossible.
+
+Shoots go ahead rain or shine where it is safe to do so. If severe weather makes the shoot impossible, the date is rescheduled free of charge.
+
+Missed anything? DM me on Instagram or email me and I’ll answer it and add it here.`,
+  },
 ]
 
 export function getPostBySlug(slug: string): Post | undefined {

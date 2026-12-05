@@ -3,18 +3,19 @@ import Link from 'next/link'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import FaqAccordion from '../../components/FaqAccordion'
 import Reveal from '../../components/Reveal'
-import { faqPageJsonLd, mergeSocialMetadata, offerCatalogJsonLd, SITE_URL } from '../../lib/seo'
-
-const costUrl = `${SITE_URL}/car-photoshoot-cost`
-const ogTitle = 'What a Car Photoshoot Costs in Jacksonville | ISO.Regret'
-const description =
-  'Car photoshoot pricing in Jacksonville, FL: packages from $150 for a short session, $650 half-day with film, $2,500 full-day cinematic. Galleries in 5 days. Book a shoot.'
+import { SITE_URL, faqPageJsonLd, offerCatalogJsonLd } from '../../lib/seo'
 
 export const metadata: Metadata = {
   title: 'What a Car Photoshoot Costs in Jacksonville',
-  description,
-  alternates: { canonical: costUrl },
-  ...mergeSocialMetadata({ title: ogTitle, description, url: costUrl }),
+  description:
+    'Car photoshoot pricing in Jacksonville, FL: packages from $150 for a short session, $650 half-day with film, $2,500 full-day cinematic. Galleries in 5 days. Start a project.',
+  alternates: { canonical: `${SITE_URL}/car-photoshoot-cost` },
+  openGraph: {
+    title: 'What a Car Photoshoot Costs in Jacksonville | ISO.Regret',
+    description:
+      'Car photoshoot pricing in Jacksonville, FL: packages from $150 for a short session, $650 half-day with film, $2,500 full-day cinematic. Galleries in 5 days.',
+    url: `${SITE_URL}/car-photoshoot-cost`,
+  },
 }
 
 const faqs = [
@@ -66,8 +67,14 @@ export default function CarPhotoshootCostPage() {
             after the booking form is a real answer, not a back-and-forth.
           </p>
           <p className="mt-6">
-            <Link href="/#contact" className="btn btn-gold">
-              Book a shoot
+            <Link href="/contact" className="btn btn-gold">
+              Start a project
+            </Link>
+          </p>
+          <p className="mt-4">
+            New to this?{' '}
+            <Link href="/blog/how-to-get-your-dream-car-photographed-in-jacksonville" className="text-link">
+              Here&rsquo;s how a shoot works
             </Link>
           </p>
         </Reveal>
@@ -123,9 +130,9 @@ export default function CarPhotoshootCostPage() {
             </h2>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
               Time on site and film are what move the price. A short single-car session is Essential. A half day with
-              a 60-second film is Signature. A full day with a feature film and social cuts is Cinematic. The booking
-              form asks for shoot type, date, location, and budget, so the first reply can be a real quote — and
-              travel outside Jacksonville is quoted up front.
+              a 60-second film is Signature. A full day with a feature film and social cuts is Cinematic. The form
+              asks for your name, your email, the car, your preferred date, and what you have in mind, so the first
+              reply can be a real quote — and travel outside Jacksonville is quoted up front.
             </p>
             <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
               What does not change the price: the delivery. Every package delivers the same way — an edited gallery,
@@ -155,8 +162,8 @@ export default function CarPhotoshootCostPage() {
               .
             </p>
             <p className="mt-6">
-              <Link href="/#contact" className="btn btn-gold">
-                Book a shoot
+              <Link href="/contact" className="btn btn-gold">
+                Start a project
               </Link>
             </p>
           </Reveal>

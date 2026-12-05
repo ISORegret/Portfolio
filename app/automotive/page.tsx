@@ -9,7 +9,7 @@ import { faqPageJsonLd, mergeSocialMetadata, offerCatalogJsonLd, serviceJsonLd, 
 const automotiveUrl = `${SITE_URL}/automotive`
 const ogTitle = 'Jacksonville Automotive Photographer | ISO.Regret'
 const description =
-  'ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, meets, and rollers. Packages from $150. Galleries in 5 days. Book a shoot.'
+  'ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, meets, and rollers. Packages from $150. Galleries in 5 days. Start a project.'
 
 export const metadata: Metadata = {
   title: 'Jacksonville Automotive Photographer',
@@ -124,8 +124,8 @@ export default function AutomotivePage() {
             Stills and film, built around light, motion, and the details that make a car worth remembering.
           </p>
           <p className="mt-6">
-            <Link href="/#contact" className="btn btn-gold">
-              Book a shoot
+            <Link href="/contact" className="btn btn-gold">
+              Start a project
             </Link>
           </p>
         </Reveal>
@@ -272,8 +272,8 @@ export default function AutomotivePage() {
               .
             </p>
             <p className="mt-6">
-              <Link href="/#contact" className="btn btn-gold">
-                Book a shoot
+              <Link href="/contact" className="btn btn-gold">
+                Start a project
               </Link>
             </p>
           </Reveal>
@@ -332,7 +332,7 @@ export default function AutomotivePage() {
               How to book a shoot
             </h2>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              The booking form asks for shoot type, date, location, budget, and what you are shooting, so the first
+              The form asks for your name, your email, the car, your preferred date, and what you have in mind, so the first
               reply can be a real answer. Or email me directly at{' '}
               <a href="mailto:Brickel.Ryan@icloud.com" className="text-link">
                 Brickel.Ryan@icloud.com
@@ -340,8 +340,8 @@ export default function AutomotivePage() {
               . Instagram is where new work shows up — not the booking path.
             </p>
             <p className="mt-6">
-              <Link href="/#contact" className="btn btn-gold">
-                Book a shoot
+              <Link href="/contact" className="btn btn-gold">
+                Start a project
               </Link>
             </p>
           </Reveal>

@@ -1,0 +1,97 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import Reveal from './Reveal'
+import { projects } from '../app/data/projects'
+import { albumHrefWithFrom } from '../lib/albumBackNavigation'
+
+/**
+ * Dec 5, 2026 rebuild — sikkshoots layout, Amy Shore sets:
+ * the work is 3–5 car sets, one at a time. One big photo, a serif
+ * title, one short line, and the sikkshoots block — type · date ·
+ * frames — repeated the same way every time. No tiles, no filters,
+ * no labelled "sections". Titles are the albums' existing titles;
+ * Ryan has not named them yet, so nothing here invents a name.
+ *
+ * Types follow the existing site copy: the blue Mustang is the
+ * roller set, the Macan is statics, the rest are meet coverage.
+ * Frame counts are the albums' real on-site image counts.
+ * Short lines are the albums' existing blurbs, used only where the
+ * blurb is a real sentence (the meet blurbs are just date captions,
+ * so those sets carry no line — the type · date · frames block
+ * already says when and where).
+ */
+type FeaturedSet = {
+  slug: string
+  type: 'Roller' | 'Static' | 'Meet'
+  line?: string
+}
+
+const featuredSets: FeaturedSet[] = [
+  {
+    slug: 'blue-mustang',
+    type: 'Roller',
+    line: 'Motion, street light, and a Mustang that owns the frame.',
+  },
+  {
+    slug: 'green-macan',
+    type: 'Static',
+    line: 'A Porsche Macan in the last light of the day.',
+  },
+  { slug: 'caffeine-octane-jacksonville-2026-09-12', type: 'Meet' },
+  { slug: 'endless-summer-showcase-2026-09-26', type: 'Meet' },
+  {
+    slug: 'waterfront-auto-show-2026',
+    type: 'Meet',
+    line: 'Waterfront show in St. Marys, Georgia.',
+  },
+]
+
+function formatMonthYear(date: string): string {
+  return new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+}
+
+export default function CarSets() {
+  return (
+    <div>
+      {featuredSets.map((set, index) => {
+        const project = projects.find((p) => p.slug === set.slug)
+        if (!project) throw new Error(`Featured set missing from projects.ts: ${set.slug}`)
+        const frames = project.images?.length ?? 0
+        const meta = `${set.type} · ${formatMonthYear(project.date)} · ${frames} frames`
+        return (
+          <Reveal key={set.slug} delay={index === 0 ? 0 : 0.05}>
+            <article className="car-set">
+              <Link
+                href={albumHrefWithFrom(set.slug, '/')}
+                className="car-set-media group block"
+                aria-label={`${project.title} — view the shoot`}
+              >
+                <Image
+                  src={project.cover}
+                  alt={`${project.title} — photographed by ISO.Regret`}
+                  width={1600}
+                  height={900}
+                  sizes="100vw"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  className="transition duration-700 group-hover:scale-[1.02]"
+                />
+              </Link>
+              <h3 className="display mt-5 text-4xl md:text-5xl">
+                <Link href={albumHrefWithFrom(set.slug, '/')}>{project.title}</Link>
+              </h3>
+              <p className="car-set-meta mt-3">{meta}</p>
+              {set.line ? (
+                <p className="mt-3 max-w-2xl leading-relaxed text-[rgb(var(--text-muted))]">{set.line}</p>
+              ) : null}
+            </article>
+          </Reveal>
+        )
+      })}
+      <p className="mt-12">
+        <Link href="/gallery" className="text-link">
+          All work
+        </Link>
+      </p>
+    </div>
+  )
+}

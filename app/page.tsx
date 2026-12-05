@@ -1,19 +1,12 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import FilmGallery from '../components/FilmGallery'
-import HomeHero from '../components/HomeHero'
-import PricingPackages from '../components/PricingPackages'
-import Reveal from '../components/Reveal'
-import ShootFilter, { type MockTile } from '../components/ShootFilter'
+import CarSets from '../components/CarSets'
 import FaqAccordion from '../components/FaqAccordion'
-import SpecBuilder from '../components/SpecBuilder'
-import { buildArchive } from '../lib/files'
-import { albumHrefWithFrom } from '../lib/albumBackNavigation'
+import HomeHero from '../components/HomeHero'
+import Reveal from '../components/Reveal'
+import { startProjectHref } from '../lib/nav'
 import { faqPageJsonLd, mergeSocialMetadata, SITE_URL } from '../lib/seo'
 import { siteConfig } from '../app/data/site'
-
-import { projects } from '../app/data/projects'
 
 const homeTitle = `${siteConfig.brandName} | Jacksonville photographer · automotive, real estate & events`
 
@@ -27,40 +20,25 @@ export const metadata: Metadata = {
 }
 
 /**
- * The design mock's exact Shoots wall — 7 numbered tiles, 12-col grid
- * (wide 7, narrow 5, third 4), STILLS/FILM tag pills, caption + gold
- * category line, working All / Automotive / Real Estate / Events / Film
- * filters — but the tiles are Ryan's REAL albums, not the mock's stand-ins.
- * Covers/titles come from app/data/projects.ts so they stay in sync.
- * Order: newest first. No real-estate albums exist in the repo, so the
- * Real Estate filter shows the empty state (see ShootFilter).
+ * Dec 5, 2026 rebuild — sikkshoots layout, Amy Shore sets, dream
+ * voice (Ryan's own lines). Homepage order: short hero, one line,
+ * Start a project → 3–5 car sets, one at a time (big photo, serif
+ * title, one short line, type · date · frames) → compact rates →
+ * guide link → close line → FAQ. Pictures first. No labelled
+ * "sections", no numbered services, no "How it works" block, no
+ * homepage form — booking lives on its own /contact page.
+ *
+ * The old Direction B homepage (numbered services, How it works,
+ * Shoots wall, Films band, full rates, homepage form) is gone.
+ * Its components (HomeServices, ShootFilter, SpecBuilder) are now
+ * unused; they stay in the repo because this push route cannot
+ * delete files — delete them in a follow-up if wanted.
+ *
+ * Voice rule (Dec 5, ~6:40am, Ryan): the new headline/hero/close
+ * copy says "it" / "your dream", never "car" — some clients have a
+ * motorcycle, a truck, or something else. SEO pages keep their
+ * car-photography terms for Google.
  */
-const wallSpec = [
-  { slug: 'cruise-2026', caption: 'MSC Grandiosa · Nov 2026', cats: ['events'], span: 'wide' },
-  { slug: 'endless-summer-showcase-2026-09-26', caption: 'Downtown Jacksonville', cats: ['automotive'], span: 'narrow' },
-  { slug: 'blue-mustang', caption: 'Jacksonville', cats: ['automotive'], span: 'third' },
-  { slug: 'green-macan', caption: 'Jacksonville', cats: ['automotive'], span: 'third' },
-  { slug: 'caffeine-octane-jacksonville-2026-09-12', caption: 'Jacksonville · Sep 2026', cats: ['automotive', 'events'], span: 'third' },
-  { slug: 'waterfront-auto-show-2026', caption: 'St. Marys, GA', cats: ['automotive', 'events'], span: 'narrow' },
-  { slug: 'caffeine-octane-jacksonville', caption: 'Jacksonville', cats: ['automotive', 'events'], span: 'wide' },
-] as const
-
-const realTiles: MockTile[] = wallSpec.map((spec, index) => {
-  const project = projects.find((p) => p.slug === spec.slug)
-  if (!project) throw new Error(`Wall album missing from projects.ts: ${spec.slug}`)
-  return {
-    n: String(index + 1).padStart(2, '0'),
-    title: project.title,
-    caption: spec.caption,
-    cats: [...spec.cats],
-    span: spec.span,
-    img: project.cover,
-    alt: `${project.title} — photographed by ISO.Regret`,
-    tag: 'Stills',
-    href: albumHrefWithFrom(spec.slug, '/'),
-  }
-})
-
 const faqs = [
   {
     q: 'How fast is turnaround?',
@@ -80,150 +58,80 @@ const faqs = [
   },
 ] as const
 
-export default function Page() {
-  const films = buildArchive().filter((file) => file.kind === 'film' && file.src && file.poster)
-  const filmTiles: MockTile[] = films.map((film) => ({
-    n: '',
-    title: film.title,
-    caption: 'Film',
-    cats: ['film'],
-    span: 'third',
-    img: film.poster ?? film.cover,
-    alt: `${film.title} — film by ISO.Regret`,
-    tag: 'Film',
-    film: true,
-    href: `/films#${film.slug}`,
-  }))
+const guideHref = '/blog/how-to-get-your-dream-car-photographed-in-jacksonville'
 
+export default function Page() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(faqs)) }} />
       <HomeHero />
 
-      <section className="band band-ink statement-band" aria-label="Introduction">
+      <section id="shoots" className="band band-charcoal" aria-label="Selected work">
         <div className="shell">
           <Reveal>
-            <p className="statement">Built to be seen.</p>
-            <p className="measure mt-5 text-[rgb(var(--text-muted))]">
-              Cars, listings and nights worth remembering — shot in Jacksonville and across the First Coast.
-            </p>
+            <p className="eyebrow">Selected work</p>
           </Reveal>
+          <div className="mt-10">
+            <CarSets />
+          </div>
         </div>
       </section>
 
-      <section className="band band-charcoal" aria-labelledby="services-heading">
+      <section className="band band-ink" aria-label="Rates">
         <div className="shell">
           <Reveal>
-            <p className="eyebrow">Services</p>
-            <h2 id="services-heading" className="display display-md mt-3">
-              What I shoot
-            </h2>
-            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              <Link href="/automotive" className="text-link">
-                Automotive photography
-              </Link>{' '}
-              — commissioned car shoots, meets and shows, rollers and short films across Jacksonville and the First
-              Coast. Wondering what it costs? See{' '}
-              <Link href="/car-photoshoot-cost" className="text-link">
-                what a car photoshoot costs
-              </Link>{' '}
-              or the full{' '}
+            <ul className="quiet-list max-w-3xl">
+              {siteConfig.packages.map((pkg) => (
+                <li key={pkg.name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
+                  <span>
+                    <span className="font-display text-3xl font-medium">{pkg.name}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-[rgb(var(--text-muted))]">
+                      {pkg.bullets[0]}
+                      {pkg.bullets[1] ? ` · ${pkg.bullets[1]}` : ''}
+                    </span>
+                  </span>
+                  <span className="font-display text-3xl font-medium">
+                    {pkg.price}
+                    <span className="ml-2 text-sm text-[rgb(var(--text-muted))]">{pkg.priceNote}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6">
               <Link href="/pricing" className="text-link">
-                pricing and packages
+                Shoots from $150. See rates →
               </Link>
-              .
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section id="shoots" className="band band-charcoal" aria-labelledby="shoots-heading">
+      <section className="band band-charcoal" aria-label="How a shoot works">
         <div className="shell">
           <Reveal>
-            <ShootFilter tiles={realTiles} films={filmTiles} />
+            <p className="measure text-lg leading-relaxed">
+              New to this?{' '}
+              <Link href={guideHref} className="text-link">
+                Here&rsquo;s how a shoot works
+              </Link>
+            </p>
           </Reveal>
         </div>
       </section>
 
-      <section id="films" className="band band-ink" aria-labelledby="films-heading">
+      <section className="band band-ink" aria-label="Start a project">
         <div className="shell">
           <Reveal>
-            <p className="eyebrow">Motion</p>
-            <h2 id="films-heading" className="display display-md mt-3">
-              Films
-            </h2>
+            <p className="display display-md max-w-3xl">
+              It&rsquo;s been your dream for a while. Let&rsquo;s show it off.
+            </p>
+            <p className="mt-7">
+              <Link href={startProjectHref} className="btn btn-gold">
+                Start a project
+              </Link>
+            </p>
           </Reveal>
-          <Reveal delay={0.1}>
-            <figure className="film-band mt-10 md:mt-14">
-            <Image
-              src="/mock/coastal-911.webp"
-              alt="Porsche 911 Turbo on a coastal road at dusk, film still"
-              width={1600}
-              height={686}
-              sizes="100vw"
-              className="film-band-media"
-            />
-            <figcaption className="film-band-caption">
-              <p className="eyebrow">Showreel</p>
-              <p className="film-band-title">Rollers, reveals &amp; recap films</p>
-              <a
-                href="https://www.instagram.com/iso.regret/"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-line film-band-cta"
-              >
-                <span aria-hidden>▶</span> Watch on Instagram
-              </a>
-            </figcaption>
-          </figure>
-          </Reveal>
-          <div className="mt-10 md:mt-14">
-            <FilmGallery
-              films={films.map((film) => ({
-                slug: film.slug,
-                title: film.title,
-                src: film.src ?? '',
-                poster: film.poster ?? film.cover,
-                fileNumber: film.fileNumber,
-              }))}
-            />
-          </div>
-          <p className="mt-8">
-            <Link href="/films" className="text-link">
-              All films
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      <PricingPackages />
-
-      <section id="contact" className="band band-charcoal">
-        <span id="spec" />
-        <div className="shell">
-          <div className="m-sec-head">
-            <div>
-              <span className="caps">Booking</span>
-              <h2 className="display display-md mt-3">Start a shoot</h2>
-            </div>
-          </div>
-          <Reveal>
-            <div className="book-grid">
-            <div className="book-info">
-              <p>
-                Tell me what you’re shooting and when. The form asks for the details that decide a quote — shoot type, date,
-                location and budget — so the first reply can be a real answer, not a back-and-forth.
-              </p>
-              <p>Rather just email?</p>
-              <a className="mail" href="mailto:Brickel.Ryan@icloud.com">
-                Brickel.Ryan@icloud.com
-              </a>
-              <p style={{ marginTop: 16 }}>Based in Jacksonville, FL — shooting across the First Coast.</p>
-            </div>
-            <SpecBuilder />
-          </div>
-          </Reveal>
-          <div className="mt-9 max-w-3xl">
+          <div className="mt-14 max-w-3xl">
             <Reveal delay={0.08}>
               <FaqAccordion items={[...faqs]} />
             </Reveal>

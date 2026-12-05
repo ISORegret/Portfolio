@@ -11,8 +11,12 @@ import { siteConfig } from '../app/data/site'
  * 1. The loader only played ONCE PER SESSION (a sessionStorage flag).
  *    Ryan had already watched the v1 loader in the same tab, so on
  *    the v2 preview the loader returned null — no S650, no shrink.
- *    FIX: no session gate any more. The loader plays on EVERY full
- *    page load. `?loader=0` skips it, `?loader=1` forces it.
+ *    FIX (Nov 23): no session gate any more. The loader plays on
+ *    EVERY full page load. `?loader=0` skips it, `?loader=1` forces it.
+ *    Dec 5, 2026 (Direction B): the gate is back on purpose, now
+ *    that the loader is ~1.5s and the first play is the only one
+ *    that matters — a short entrance once per session, not a toll
+ *    on every load. `?loader=1` still forces it for testing.
  * 2. The v2 push landed 16:26:24Z and Ryan watched ~16:29Z while
  *    Vercel still said "deploying" — the preview was still serving
  *    the old v1 code. (Not a code bug; confirm the deployment is
@@ -23,14 +27,19 @@ import { siteConfig } from '../app/data/site'
  *    visibly shrinks into a framed inset (rounded corners, dark
  *    surround), then lands on the hero's real frame.
  *
- * Behaviour now:
- * 1. S650 FULL-SCREEN behind a giant wordmark + slow 0–100% counter (~2.1s).
- * 2. At 100%: SETTLE (~0.4s) — the wordmark, counter and the
+ * Behaviour now (Direction B, Dec 5, 2026 — shortened, once per
+ * session):
+ * 1. S650 FULL-SCREEN behind a giant wordmark + slow 0–100% counter (~0.8s).
+ * 2. At 100%: SETTLE (~0.2s) — the wordmark, counter and the
  *    legibility scrim fade out while the photo is still full-screen
- *    and static. Then shrink to a framed inset (~0.7s), then land
- *    on the hero frame (~0.6s). Same photo in the same frame
- *    underneath, so the landing has no flash or jump. ~3.8s total.
- * 3. No hero on this page: falls back to the curtain lift.
+ *    and static. Then shrink to a framed inset (~0.3s), then land
+ *    on the hero frame (~0.2s). Same photo in the same frame
+ *    underneath, so the landing has no flash or jump. ~1.5s total.
+ * 3. Once per session: after the first play, a sessionStorage flag
+ *    skips the loader on later full loads in the same tab — the
+ *    entrance is a first-impression moment, not a toll on every
+ *    page. `?loader=1` forces it, `?loader=0` skips it.
+ * No hero on this page: falls back to the curtain lift.
  * Tap anywhere to skip the count (the settle + shrink still play);
  * tap again during the morph to land instantly. Timer-driven, hard cap.
  * Reduced motion: no loader at all, hero appears instantly.
@@ -47,10 +56,14 @@ import { siteConfig } from '../app/data/site'
  * morph starts. The photo is colour-identical from the first frame
  * through the landing — the morph itself is colour-stable.
  */
-const COUNT_MS = 2100
-const SETTLE_MS = 400
-const SHRINK_MS = 700
-const LAND_MS = 600
+const COUNT_MS = 800
+const SETTLE_MS = 200
+const SHRINK_MS = 300
+const LAND_MS = 200
+
+// Once per session: the loader is a first-impression moment, not a
+// toll on every full load in the same tab.
+const SEEN_KEY = 'iso-loader-seen'
 
 type Rect = { left: number; top: number; width: number; height: number }
 type Phase = 'loading' | 'settle' | 'shrink' | 'land' | 'done'
@@ -71,7 +84,10 @@ export default function SiteLoader() {
     if (typeof window === 'undefined') return 'loading'
     try {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done'
-      if (loaderParam() === 'skip') return 'done'
+      const param = loaderParam()
+      if (param === 'skip') return 'done'
+      // Once per session — unless explicitly forced with ?loader=1.
+      if (param !== 'force' && window.sessionStorage.getItem(SEEN_KEY) === '1') return 'done'
     } catch {
       return 'loading'
     }
@@ -101,6 +117,11 @@ export default function SiteLoader() {
   const announceDone = useCallback(() => {
     if (announcedRef.current) return
     announcedRef.current = true
+    try {
+      window.sessionStorage.setItem(SEEN_KEY, '1')
+    } catch {
+      /* private mode — the loader just plays again next load */
+    }
     window.dispatchEvent(new Event('iso-loader-complete'))
   }, [])
 

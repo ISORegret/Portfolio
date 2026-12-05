@@ -4,18 +4,19 @@ import Breadcrumbs from '../../components/Breadcrumbs'
 import FaqAccordion from '../../components/FaqAccordion'
 import PricingPackages from '../../components/PricingPackages'
 import Reveal from '../../components/Reveal'
-import { faqPageJsonLd, mergeSocialMetadata, offerCatalogJsonLd, SITE_URL } from '../../lib/seo'
-
-const pricingUrl = `${SITE_URL}/pricing`
-const ogTitle = 'Photography Pricing and Packages in Jacksonville | ISO.Regret'
-const description =
-  'ISO.Regret photography packages in Jacksonville, FL: Essential from $150, Signature from $650, Cinematic from $2,500. Galleries in 5 days, films in 10. Book a shoot.'
+import { SITE_URL, faqPageJsonLd, offerCatalogJsonLd } from '../../lib/seo'
 
 export const metadata: Metadata = {
   title: 'Photography Pricing and Packages in Jacksonville',
-  description,
-  alternates: { canonical: pricingUrl },
-  ...mergeSocialMetadata({ title: ogTitle, description, url: pricingUrl }),
+  description:
+    'ISO.Regret photography packages in Jacksonville, FL: Essential from $150, Signature from $650, Cinematic from $2,500. Galleries in 5 days, films in 10. Start a project.',
+  alternates: { canonical: `${SITE_URL}/pricing` },
+  openGraph: {
+    title: 'Photography Pricing and Packages in Jacksonville | ISO.Regret',
+    description:
+      'ISO.Regret photography packages in Jacksonville, FL: Essential from $150, Signature from $650, Cinematic from $2,500. Galleries in 5 days, films in 10.',
+    url: `${SITE_URL}/pricing`,
+  },
 }
 
 const faqs = [
@@ -86,8 +87,8 @@ export default function PricingPage() {
               Island, and Daytona — is quoted up front.
             </p>
             <p className="mt-6">
-              <Link href="/#contact" className="btn btn-gold">
-                Book a shoot
+              <Link href="/contact" className="btn btn-gold">
+                Start a project
               </Link>
             </p>
           </Reveal>
