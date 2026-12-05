@@ -9,7 +9,7 @@ import { faqPageJsonLd, mergeSocialMetadata, offerCatalogJsonLd, serviceJsonLd, 
 const automotiveUrl = `${SITE_URL}/automotive`
 const ogTitle = 'Jacksonville Automotive Photographer | ISO.Regret'
 const description =
-  'ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, meets, and rollers. Packages from $150. Galleries in 5 days. Book a shoot.'
+  'ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, meets, and rollers. Shoots start at $150. Photos in 1–5 days. Start a project.'
 
 export const metadata: Metadata = {
   title: 'Jacksonville Automotive Photographer',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'How much does a car photoshoot cost in Jacksonville?',
-    a: 'Packages start at $150 for a short session with 15 edited photos. A half-day with 40 edited photos and a 60-second highlight film starts at $650. Full-day cinematic coverage with a feature film and social cuts starts at $2,500. Travel outside Jacksonville is quoted up front.',
+    a: 'Shoots start at $150 for a short session around Jacksonville with 15 edited photos. Everything else — half-day shoots, short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one of those is different. Travel outside Jacksonville is quoted up front.',
   },
   {
     q: 'How should I prepare my car?',
@@ -37,15 +37,15 @@ const faqs = [
   },
   {
     q: 'Do you shoot rollers, or only still photos?',
-    a: 'Both. Every package includes edited stills. Rollers, reveals, and recap films are part of the motion work; the Signature package includes a 60-second highlight film, and the Cinematic package includes a feature film and social cuts.',
+    a: 'Both. Every shoot includes edited stills. Rollers, reveals, and recap films are part of the motion work and are quoted for your shoot.',
   },
   {
-    q: 'How long until I get my photos and film?',
-    a: 'Edited galleries are typically delivered within 5 days, and films within 10 days, as a high-resolution Pixieset gallery. Raw files are not included.',
+    q: 'How long until I get my photos?',
+    a: 'Photos are delivered within 1–5 days, as a high-resolution Pixieset gallery. Raw files are not included.',
   },
   {
     q: 'What if it rains on the shoot day?',
-    a: 'Shoots go ahead rain or shine where it is safe to do so. If severe weather makes the shoot impossible, the date is rescheduled free of charge.',
+    a: 'Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.',
   },
   {
     q: 'Do you travel outside Jacksonville?',
@@ -120,12 +120,12 @@ export default function AutomotivePage() {
         <Reveal delay={0.08}>
           <p className="measure mt-8 text-lg leading-relaxed">
             ISO.Regret is a Jacksonville automotive photographer for commissioned car shoots, car meets, and rollers,
-            working across the First Coast. Packages start at $150. Edited galleries typically go out within 5 days.
+            working across the First Coast. Shoots start at $150. Photos are delivered within 1–5 days.
             Stills and film, built around light, motion, and the details that make a car worth remembering.
           </p>
           <p className="mt-6">
-            <Link href="/#contact" className="btn btn-gold">
-              Book a shoot
+            <Link href="/contact" className="btn btn-gold">
+              Start a project
             </Link>
           </p>
         </Reveal>
@@ -155,7 +155,7 @@ export default function AutomotivePage() {
                 <Link href="/gallery/damespoint" className="text-link">
                   Dames Point
                 </Link>{' '}
-                shoot, are that work. Essential is the natural fit for a short single-car session: up to 1 hour, 15
+                shoot, are that work. A short session is the natural fit for a single-car shoot: up to 1 hour, 15
                 edited photos.
               </p>
             </Reveal>
@@ -174,16 +174,16 @@ export default function AutomotivePage() {
                 <Link href="/gallery/waterfront-auto-show-2026" className="text-link">
                   Waterfront Auto Show 2026
                 </Link>{' '}
-                in St. Marys, GA, Morning Motor Events, Wings and Wheels, and Turkey Rod Run. Signature is the natural
-                fit for event coverage: half day, 40 stills, and a 60-second film.
+                in St. Marys, GA, Morning Motor Events, Wings and Wheels, and Turkey Rod Run. Event coverage is
+                quoted — half-day shoots, films, and full coverage, priced for the event.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
               <h3 className="font-display text-2xl">Stills, rollers, and short films</h3>
               <p className="mt-3 leading-relaxed text-[rgb(var(--text-muted))]">
-                Stills are in every package. Motion — rollers, reveals, and recap films — is the other half of the
-                work, and the showreel on the homepage is where it lives. Signature includes a 60-second highlight
-                film; Cinematic includes a feature film and social cuts. See the full set on the{' '}
+                Stills are in every shoot. Motion — rollers, reveals, and recap films — is the other half of the
+                work, and the showreel on the homepage is where it lives. Motion work is quoted for your shoot. See
+                the full set on the{' '}
                 <Link href="/films" className="text-link">
                   Films
                 </Link>{' '}
@@ -215,49 +215,22 @@ export default function AutomotivePage() {
           </Reveal>
         </section>
 
-        <section aria-labelledby="packages" className="mt-16">
+        <section aria-labelledby="pricing" className="mt-16">
           <Reveal>
-            <p className="eyebrow">Packages</p>
-            <h2 id="packages" className="display display-md mt-3">
-              Packages and what’s included
+            <p className="eyebrow">Pricing</p>
+            <h2 id="pricing" className="display display-md mt-3">
+              Pricing
             </h2>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="mt-8 overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-[color:var(--line)] text-[rgb(var(--text-muted))]">
-                    <th className="py-3 pr-4 font-medium">Package</th>
-                    <th className="py-3 pr-4 font-medium">From</th>
-                    <th className="py-3 pr-4 font-medium">Time</th>
-                    <th className="py-3 font-medium">What’s included</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b border-[color:var(--line)]">
-                    <td className="py-3 pr-4 font-display text-lg">Essential</td>
-                    <td className="py-3 pr-4">$150</td>
-                    <td className="py-3 pr-4">Short session, up to 1 hour</td>
-                    <td className="py-3">15 edited photos, online gallery — listings, meets, and single-car shoots</td>
-                  </tr>
-                  <tr className="border-b border-[color:var(--line)]">
-                    <td className="py-3 pr-4 font-display text-lg">Signature</td>
-                    <td className="py-3 pr-4">$650</td>
-                    <td className="py-3 pr-4">Half day, up to 4 hours</td>
-                    <td className="py-3">40 edited photos and a 60-second highlight film — full listings and event coverage</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 font-display text-lg">Cinematic</td>
-                    <td className="py-3 pr-4">$2,500</td>
-                    <td className="py-3 pr-4">Full-day coverage</td>
-                    <td className="py-3">Complete edited gallery, feature film, and social cuts</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              Edited galleries are typically delivered within 5 days; films within 10 days. Delivery is the edited
-              gallery only, high resolution, via Pixieset. Raw files are not included. See the full breakdown on the{' '}
+              Shoots start at $150 for a short session with 15 edited photos. Everything else — half-day shoots,
+              short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one
+              of those is different.
+            </p>
+            <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
+              Photos are delivered within 1–5 days. Delivery is the edited gallery only, high resolution, via
+              Pixieset. Raw files are not included. See the full breakdown on the{' '}
               <Link href="/pricing" className="text-link">
                 pricing page
               </Link>{' '}
@@ -272,8 +245,8 @@ export default function AutomotivePage() {
               .
             </p>
             <p className="mt-6">
-              <Link href="/#contact" className="btn btn-gold">
-                Book a shoot
+              <Link href="/contact" className="btn btn-gold">
+                Start a project
               </Link>
             </p>
           </Reveal>
@@ -332,16 +305,16 @@ export default function AutomotivePage() {
               How to book a shoot
             </h2>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              The booking form asks for shoot type, date, location, budget, and what you are shooting, so the first
-              reply can be a real answer. Or email me directly at{' '}
+              The form asks for your name, your email, the car, your preferred date, and what you&rsquo;re looking
+              for, so the first reply can be a real answer. Or email me directly at{' '}
               <a href="mailto:Brickel.Ryan@icloud.com" className="text-link">
                 Brickel.Ryan@icloud.com
               </a>
               . Instagram is where new work shows up — not the booking path.
             </p>
             <p className="mt-6">
-              <Link href="/#contact" className="btn btn-gold">
-                Book a shoot
+              <Link href="/contact" className="btn btn-gold">
+                Start a project
               </Link>
             </p>
           </Reveal>

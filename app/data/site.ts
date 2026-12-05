@@ -61,8 +61,9 @@ export const siteConfig = {
   /** Optional “as seen in” — name + link; leave empty to hide */
   press: [] as { name: string; href: string }[],
   /**
-   * Published rates, exactly as in the approved design mock
-   * (Nov 23, 2026 — these three tiers replace the old four packages).
+   * Published rates, Dec 5, 2026 (Ryan): only the $150 starting
+   * price is published — everything else is quoted. The old
+   * higher tiers were removed sitewide; they must not come back.
    */
   packages: [
     {
@@ -75,36 +76,9 @@ export const siteConfig = {
         'Online gallery delivery',
         'Suits listings, meets & single-car shoots',
       ],
-      cta: 'Book Essential',
-      href: '/#contact',
-      featured: false,
-    },
-    {
-      name: 'Signature',
-      price: '$650',
-      priceNote: 'from',
-      bullets: [
-        'Half day, up to 4 hours',
-        '40 edited photos',
-        '60-second highlight film',
-        'Suits full listings & event coverage',
-      ],
-      cta: 'Book Signature',
-      href: '/#contact',
+      cta: 'Start a project',
+      href: '/contact',
       featured: true,
-    },
-    {
-      name: 'Cinematic',
-      price: '$2,500',
-      priceNote: 'from',
-      bullets: [
-        'Full-day coverage',
-        'Complete edited gallery',
-        'Feature film + social cuts',
-      ],
-      cta: 'Book Cinematic',
-      href: '/#contact',
-      featured: false,
     },
   ],
 } as const;

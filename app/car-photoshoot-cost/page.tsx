@@ -3,36 +3,37 @@ import Link from 'next/link'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import FaqAccordion from '../../components/FaqAccordion'
 import Reveal from '../../components/Reveal'
-import { faqPageJsonLd, mergeSocialMetadata, offerCatalogJsonLd, SITE_URL } from '../../lib/seo'
-
-const costUrl = `${SITE_URL}/car-photoshoot-cost`
-const ogTitle = 'What a Car Photoshoot Costs in Jacksonville | ISO.Regret'
-const description =
-  'Car photoshoot pricing in Jacksonville, FL: packages from $150 for a short session, $650 half-day with film, $2,500 full-day cinematic. Galleries in 5 days. Book a shoot.'
+import { SITE_URL, faqPageJsonLd, offerCatalogJsonLd } from '../../lib/seo'
 
 export const metadata: Metadata = {
   title: 'What a Car Photoshoot Costs in Jacksonville',
-  description,
-  alternates: { canonical: costUrl },
-  ...mergeSocialMetadata({ title: ogTitle, description, url: costUrl }),
+  description:
+    'Car photoshoot cost in Jacksonville, FL: shoots start at $150 for a short session with 15 edited photos. Everything else is quoted. Photos in 1–5 days. Start a project.',
+  alternates: { canonical: `${SITE_URL}/car-photoshoot-cost` },
+  openGraph: {
+    title: 'What a Car Photoshoot Costs in Jacksonville | ISO.Regret',
+    description:
+      'Car photoshoot cost in Jacksonville, FL: shoots start at $150 for a short session with 15 edited photos. Everything else is quoted. Photos in 1–5 days.',
+    url: `${SITE_URL}/car-photoshoot-cost`,
+  },
 }
 
 const faqs = [
   {
     q: 'How much does a car photoshoot cost in Jacksonville?',
-    a: 'Packages start at $150 for a short session with 15 edited photos. A half-day with 40 edited photos and a 60-second highlight film starts at $650. Full-day cinematic coverage with a feature film and social cuts starts at $2,500. Travel outside Jacksonville is quoted up front.',
+    a: 'Shoots start at $150 for a short session around Jacksonville with 15 edited photos. Everything else — half-day shoots, short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one of those is different. Travel outside Jacksonville is quoted up front.',
   },
   {
     q: 'What is included in the price?',
-    a: 'Every package includes edited stills and an online gallery. Essential ($150 from) is a short session up to 1 hour with 15 edited photos. Signature ($650 from) is a half day up to 4 hours with 40 edited photos and a 60-second highlight film. Cinematic ($2,500 from) is full-day coverage with a complete edited gallery, a feature film, and social cuts.',
+    a: 'The $150 short session includes 15 edited photos and an online gallery. Everything else is quoted for your shoot — half-day shoots, short films, rolling shots, build reveals, shop and dealer work, events.',
   },
   {
-    q: 'How long until I get my photos and film?',
-    a: 'Edited galleries are typically delivered within 5 days, and films within 10 days, as a high-resolution Pixieset gallery. Raw files are not included.',
+    q: 'How long until I get my photos?',
+    a: 'Photos are delivered within 1–5 days, as a high-resolution Pixieset gallery. Raw files are not included.',
   },
   {
     q: 'What if it rains on the shoot day?',
-    a: 'Shoots go ahead rain or shine where it is safe to do so. If severe weather makes the shoot impossible, the date is rescheduled free of charge.',
+    a: 'Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.',
   },
   {
     q: 'Do you charge extra for travel outside Jacksonville?',
@@ -55,63 +56,43 @@ export default function CarPhotoshootCostPage() {
 
         <Reveal>
           <p className="eyebrow">Pricing · Jacksonville, FL</p>
-          <h1 className="display display-xl mt-3">What a Car Photoshoot Costs in Jacksonville</h1>
+          <h1 className="display display-xl mt-3">Let&rsquo;s break it down.</h1>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <p className="measure mt-8 text-lg leading-relaxed">
-            A car photoshoot in Jacksonville starts at $150 for a short session with 15 edited photos. A half-day
-            with 40 edited photos and a 60-second highlight film starts at $650. Full-day cinematic coverage with a
-            feature film and social cuts starts at $2,500. Those are the published starting prices — the quote you get
-            after the booking form is a real answer, not a back-and-forth.
+          <p className="measure mt-8 text-lg leading-relaxed">Shoots start at $150.</p>
+          <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
+            That gets you a short session around Jacksonville (surrounding areas are a little more due to travel) and
+            15 photos, all edited by me. It&rsquo;s the easiest way to get your car shot the way you want.
+          </p>
+          <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
+            Everything else, I quote. Half-day shoots, short films, rolling shots, build reveals, shop and dealer
+            work, events. Every one of those is different, so I&rsquo;d rather give you a real number than a package
+            that doesn&rsquo;t fit.
           </p>
           <p className="mt-6">
-            <Link href="/#contact" className="btn btn-gold">
-              Book a shoot
+            <Link href="/contact" className="btn btn-gold">
+              Start a project
+            </Link>
+          </p>
+          <p className="mt-4">
+            New to this?{' '}
+            <Link href="/blog/how-to-get-your-dream-car-photographed-in-jacksonville" className="text-link">
+              Here&rsquo;s how a shoot works
             </Link>
           </p>
         </Reveal>
 
-        <section aria-labelledby="packages" className="mt-16">
+        <section aria-labelledby="how-a-quote-works" className="mt-16">
           <Reveal>
-            <p className="eyebrow">Packages</p>
-            <h2 id="packages" className="display display-md mt-3">
-              The three packages, side by side
+            <p className="eyebrow">Quotes</p>
+            <h2 id="how-a-quote-works" className="display display-md mt-3">
+              How a quote works
             </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <div className="mt-8 overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-[color:var(--line)] text-[rgb(var(--text-muted))]">
-                    <th className="py-3 pr-4 font-medium">Package</th>
-                    <th className="py-3 pr-4 font-medium">From</th>
-                    <th className="py-3 pr-4 font-medium">Time</th>
-                    <th className="py-3 font-medium">What’s included</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b border-[color:var(--line)]">
-                    <td className="py-3 pr-4 font-display text-lg">Essential</td>
-                    <td className="py-3 pr-4">$150</td>
-                    <td className="py-3 pr-4">Short session, up to 1 hour</td>
-                    <td className="py-3">15 edited photos, online gallery — listings, meets, and single-car shoots</td>
-                  </tr>
-                  <tr className="border-b border-[color:var(--line)]">
-                    <td className="py-3 pr-4 font-display text-lg">Signature</td>
-                    <td className="py-3 pr-4">$650</td>
-                    <td className="py-3 pr-4">Half day, up to 4 hours</td>
-                    <td className="py-3">40 edited photos and a 60-second highlight film — full listings and event coverage</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 font-display text-lg">Cinematic</td>
-                    <td className="py-3 pr-4">$2,500</td>
-                    <td className="py-3 pr-4">Full-day coverage</td>
-                    <td className="py-3">Complete edited gallery, feature film, and social cuts</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
+              Tell me about the subject, what your vision is and when. I&rsquo;ll get back to you with a price within
+              24 hours.
+            </p>
           </Reveal>
         </section>
 
@@ -122,41 +103,79 @@ export default function CarPhotoshootCostPage() {
               What decides the cost
             </h2>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              Time on site and film are what move the price. A short single-car session is Essential. A half day with
-              a 60-second film is Signature. A full day with a feature film and social cuts is Cinematic. The booking
-              form asks for shoot type, date, location, and budget, so the first reply can be a real quote — and
-              travel outside Jacksonville is quoted up front.
+              Time on site and film are what move the price. A short single-car session is $150. A half day, a
+              feature-level shoot, a meet or a show — those are quoted for the day, because no two are the same. The
+              form asks for your name, your email, the car, your preferred date, and what you&rsquo;re looking for, so
+              the first reply can be a real quote — and travel outside Jacksonville is quoted up front.
             </p>
             <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
-              What does not change the price: the delivery. Every package delivers the same way — an edited gallery,
-              high resolution, via Pixieset, typically within 5 days, films within 10 days. Raw files are not included
-              in any package.
+              What does not change: the delivery. Every shoot delivers the same way — an edited gallery, high
+              resolution, via Pixieset, photos within 1–5 days. Raw files are not included.
             </p>
           </Reveal>
         </section>
 
-        <section aria-labelledby="which-package" className="mt-16">
+        <section aria-labelledby="quick-answers" className="mt-16">
+          <Reveal>
+            <p className="eyebrow">Quick answers</p>
+            <h2 id="quick-answers" className="display display-md mt-3">
+              Quick answers
+            </h2>
+            <div className="mt-8 max-w-3xl space-y-6">
+              <div>
+                <h3 className="font-display text-2xl">Where do you shoot?</h3>
+                <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">
+                  Anywhere around Jacksonville and surrounding areas.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl">What if it rains?</h3>
+                <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">
+                  Weather permitting we are still on! Location can be moved to a covered location.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl">How long until I get photos?</h3>
+                <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">1–5 days.</p>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl">Do I need to prep the car?</h3>
+                <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">
+                  A clean car shoots best. I&rsquo;ll send a short checklist before the shoot.
+                </p>
+              </div>
+            </div>
+            <p className="mt-8">
+              <Link href="/contact" className="btn btn-gold">
+                Start a project
+              </Link>
+            </p>
+          </Reveal>
+        </section>
+
+        <section aria-labelledby="which-shoot" className="mt-16">
           <Reveal>
             <p className="eyebrow">Choosing</p>
-            <h2 id="which-package" className="display display-md mt-3">
-              Which package fits your shoot
+            <h2 id="which-shoot" className="display display-md mt-3">
+              Which shoot fits yours
             </h2>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              Selling a car or shooting one car for social? Essential covers it. Covering a meet or a show, or a full
-              listing that needs film? Signature — it is the package built for event coverage. A feature-level shoot
-              with a film to match? Cinematic. The full service page walks through each kind of shoot:{' '}
+              Selling a car or shooting one car for social? The $150 short session covers it. Covering a meet or a
+              show, or a full listing that needs film? That&rsquo;s a quote — tell me about the day and I&rsquo;ll give
+              you a real number. A feature-level shoot with a film to match? Same — start a project and we&rsquo;ll
+              price it for what it is. The full service page walks through each kind of shoot:{' '}
               <Link href="/automotive" className="text-link">
                 Jacksonville automotive photographer
               </Link>
-              . All three packages are also on the{' '}
+              . The{' '}
               <Link href="/pricing" className="text-link">
                 pricing page
-              </Link>
-              .
+              </Link>{' '}
+              has the same breakdown.
             </p>
             <p className="mt-6">
-              <Link href="/#contact" className="btn btn-gold">
-                Book a shoot
+              <Link href="/contact" className="btn btn-gold">
+                Start a project
               </Link>
             </p>
           </Reveal>

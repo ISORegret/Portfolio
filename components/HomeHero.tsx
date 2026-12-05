@@ -2,27 +2,24 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { siteConfig } from '../app/data/site'
+import { startProjectHref } from '../lib/nav'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
 /**
- * Combined loader + Easton Chang hero:
- * - Easton Chang first viewport: one full-screen S650 Mustang roller,
- *   no text clutter beyond the header wordmark — the image is the page.
- *   The brand h1 is visually hidden (SEO / accessibility); the header
- *   wordmark ("ISO REGRET / STILLS + MOTION") carries the brand, and
- *   the only other chrome on the image is a quiet "Scroll" cue.
- *   Everything below (Stills wall, Motion, Rates, FAQ) stays, reached
- *   by scrolling.
- * - Loader entrance: the SiteLoader morphs the full-screen S650 into
- *   this hero's frame — that IS the entrance, so the hero image stays
- *   at scale 1 (no second Ken Burns zoom) and the Scroll cue simply
- *   fades up once the loader lands ('iso-loader-complete', fallback
- *   ~5s). The loader plays on every full page load (no
- *   once-per-session gate — that gate is what hid the loader from
- *   Ryan on a revisit), so the hero always waits for it.
+ * Dec 5, 2026 rebuild (sikkshoots layout, dream-car voice):
+ * - The hero image is a SHORT opener (~76svh on a phone, full-screen
+ *   on desktop), so the next set peeks in from the bottom.
+ * - One line of copy, in Ryan's own words, and the Start a project
+ *   button live BELOW the image (.hero-intro), never stamped across
+ *   its centre — the car is the subject, nothing covers it.
+ * - Loader entrance: the SiteLoader morphs the S650 into this hero's
+ *   frame — that IS the entrance, so the hero image stays at scale 1
+ *   (no second Ken Burns zoom) and the Scroll cue simply fades up
+ *   once the loader lands ('iso-loader-complete', fallback ~2s).
  *   Reduced motion: instant.
  */
 export default function HomeHero() {
@@ -35,11 +32,12 @@ export default function HomeHero() {
       setStarted(true)
       return
     }
-    // The loader always plays on a full page load now, so always wait
-    // for it to land; the fallback covers a loader that never fires.
+    // The loader always plays on a full page load now (once per
+    // session — see SiteLoader), so always wait for it to land; the
+    // fallback covers a loader that never fires.
     const onDone = () => setStarted(true)
     window.addEventListener('iso-loader-complete', onDone)
-    const fallback = window.setTimeout(() => setStarted(true), 5000)
+    const fallback = window.setTimeout(() => setStarted(true), 2000)
     return () => {
       window.removeEventListener('iso-loader-complete', onDone)
       window.clearTimeout(fallback)
@@ -76,13 +74,31 @@ export default function HomeHero() {
         <motion.a
           href="#shoots"
           className="hero-scroll-cue"
-          aria-label="Scroll to selected work"
+          aria-label="Scroll to the work"
           initial={instant ? false : { opacity: 0 }}
           animate={started ? { opacity: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.35, ease: EASE }}
         >
           <span>Scroll</span>
         </motion.a>
+      </div>
+
+      <div className="hero-intro band band-ink">
+        <div className="shell">
+          <motion.div
+            initial={instant ? false : { opacity: 0, y: 12 }}
+            animate={started ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <p className="eyebrow">Jacksonville car photographer</p>
+            <p className="display display-md mt-3">Your dream deserves better than a parking lot photo.</p>
+            <p className="mt-7">
+              <Link href={startProjectHref} className="btn btn-gold">
+                Start a project
+              </Link>
+            </p>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

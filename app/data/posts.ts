@@ -47,6 +47,51 @@ Sony body, 24–70 for most of it, and a CPL to kill reflections on glass and pa
 
 If you’re shooting cars, find the golden hour. If the event doesn’t give it to you, create a separate “sunrise run” or “blue hour” add-on. Your portfolio will thank you.`,
   },
+  {
+    slug: 'how-to-get-your-dream-car-photographed-in-jacksonville',
+    title: 'How to get your dream car photographed in Jacksonville',
+    excerpt: 'People DM me the same questions, so here are the honest answers.',
+    date: '2026-12-05',
+    body: `People DM me the same questions, so here are the honest answers. This is just how I do things.
+
+## What does a shoot cost?
+
+**TL;DR:** Shoots start at $150. Everything else is quoted.
+
+Shoots start at $150 — a short session up to 1 hour with 15 edited photos. Everything else, I quote: half-day shoots, short films, rolling shots, build reveals, shop and dealer work, events. Every one of those is different, so I’d rather give you a real number than a package that doesn’t fit. Travel outside Jacksonville is quoted up front.
+
+## How do rollers work?
+
+**TL;DR:** You drive, I shoot from the chase car.
+
+One car, one camera, one driver holding a steady 35 mph — we get 3–4 usable passes. Rollers, reveals, and short films are part of the motion work and are quoted for your shoot.
+
+## What should I bring?
+
+**TL;DR:** Bring it clean.
+
+A wash plus a wipe of glass and wheels is enough to start. If rollers are planned, come with a comfortable amount of fuel. Location and light do the rest — you don’t need a studio.
+
+## Where in Jacksonville do we shoot?
+
+**TL;DR:** Wherever the light is right for your ride.
+
+Dames Point, downtown Jacksonville, Jacksonville Beach, local boat-ramp and sunrise meets, and Caffeine & Octane Jacksonville. Location is chosen for the ride and the light. If you have a spot in mind, tell me — travel across the First Coast is quoted up front.
+
+## How long until I get my photos?
+
+**TL;DR:** Photos in 1–5 days.
+
+Photos are typically delivered within 1–5 days, as a high-resolution Pixieset gallery. Raw files are not included.
+
+## What if it rains?
+
+**TL;DR:** Weather permitting, we are still on — the location can move somewhere covered.
+
+Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.
+
+Missed anything? DM me on Instagram or email me and I’ll answer it and add it here.`,
+  },
 ]
 
 export function getPostBySlug(slug: string): Post | undefined {
