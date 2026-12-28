@@ -103,6 +103,20 @@ export default function Page() {
               Here&rsquo;s how a session works
             </Link>
           </p>
+          {/* Dec 28, 2026 — Ryan: one line for Waterfront Auto Show III
+              (he's shooting it for Culture Driven) with the live
+              registration link, same tight stack as the two lines above. */}
+          <p className="measure mt-2 text-lg leading-relaxed">
+            Waterfront Auto Show III — Sat, April 3, 2027 · St. Mary&rsquo;s Waterfront Park. I&rsquo;ll be there shooting it.{' '}
+            <a
+              href="https://tickets.thefoat.com/CultureDrivenEvents/The+Waterfront+Auto+Show+III/tickets/id-5Ed2zfiZ_cQ0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              Register your ride →
+            </a>
+          </p>
         </div>
       </section>
 
