@@ -173,7 +173,7 @@ export default function AutomotivePage() {
                 </Link>{' '}
                 in downtown Jacksonville,{' '}
                 <Link href="/gallery/waterfront-auto-show-2026" className="text-link">
-                  Waterfront Auto Show 2026
+                  The Waterfront Auto Show 2026
                 </Link>{' '}
                 in St. Marys, GA, Morning Motor Events, Wings and Wheels, and Turkey Rod Run. A half
                 day at a meet or show is ${halfDayPrice}. Films and full-day coverage are quoted for the event.
@@ -258,8 +258,8 @@ export default function AutomotivePage() {
             </h2>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
               Jacksonville work so far includes Dames Point, downtown Jacksonville, Jacksonville Beach, a Jacksonville
-              boat-ramp meet, sunrise meets, and Caffeine &amp; Octane Jacksonville. The portfolio also reaches the
-              Waterfront Auto Show in St. Marys, GA. I regularly travel across the First Coast — St. Augustine, Amelia
+              boat-ramp meet, sunrise meets, and Caffeine &amp; Octane Jacksonville. The portfolio also reaches
+              The Waterfront Auto Show in St. Marys, GA. I regularly travel across the First Coast — St. Augustine, Amelia
               Island, and Daytona — with travel quoted up front. Location is chosen for the car and the light, and
               travel is confirmed in the quote.
             </p>

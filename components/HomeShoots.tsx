@@ -8,7 +8,7 @@ const shoots = [
   { slug: 'blue-mustang', title: 'Under the Streetlight', meta: 'S650 Mustang GT Premium, September 2026', img: 'mustang', pos: '62% 60%', alt: 'Blue Mustang rolling past at speed' },
   { slug: 'green-macan', title: 'Chasing the Last Light', meta: '2018 Porsche Macan GTS, September 2026', img: 'macan', pos: '46% 60%', alt: 'Green Porsche Macan with the sun setting behind it' },
   { slug: 'caffeine-octane-jacksonville-2026-09-12', title: 'Cold Brew, Warm Engines', meta: 'Caffeine & Octane Jacksonville, September 2026', img: 'redz', pos: '45% 60%', alt: 'Red Nissan Z on deep silver wheels at a morning meet' },
-  { slug: 'waterfront-auto-show-2026', title: 'Chrome by the Water', meta: 'Waterfront Auto Show, St. Marys, GA, April 2026', img: 'purple', pos: '62% 55%', alt: 'Purple widebody Subaru at the waterfront' },
+  { slug: 'waterfront-auto-show-2026', title: 'Chrome by the Water', meta: 'The Waterfront Auto Show, St. Marys, GA, April 2026', img: 'purple', pos: '62% 55%', alt: 'Purple widebody Subaru at the waterfront' },
   { slug: 'endless-summer-showcase-2026-09-26', title: 'Summer, Extended', meta: 'Endless Summer Showcase, September 2026', img: 'copper', pos: '14% 60%', alt: 'Copper Audi R8 parked downtown' },
   { slug: 'damespoint', title: 'Blue Hour at the Bridge', meta: 'Dames Point, October 2025', img: 'dames', pos: '54% 50%', alt: 'Red Cadillac under the Dames Point Bridge' },
 ]

@@ -75,7 +75,9 @@ export default function AlbumPage({ params, searchParams }: Props) {
   const project = getProjectBySlug(params.slug)
   if (!project) notFound()
 
-  const images = visibleImageSrcs(project).map((src) => ({ src, ...imageSize(src) }))
+  // Without its own hero, the cover fills the top of the page, so it goes last in the set instead of repeating right below.
+  const [cover, ...rest] = visibleImageSrcs(project)
+  const images = (project.hero ? [cover, ...rest] : [...rest, cover]).map((src) => ({ src, ...imageSize(src) }))
   const { previous, next } = adjacentPhotoAlbums(project.slug)
   const { lead, big } = splitTitle(project.title)
   const back = searchParams?.from ? resolveAlbumBack(searchParams.from) : null

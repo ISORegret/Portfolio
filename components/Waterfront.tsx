@@ -20,7 +20,7 @@ export function WaterfrontStrip({ initialDays }: { initialDays: number }) {
   if (days < 0) return null
   return (
     <a href="#waterfront" className="wf-strip">
-      <span>Waterfront Auto Show III, Saturday, April 3</span>
+      <span>The Waterfront Auto Show III, Saturday, April 3</span>
       <span className="d desk">{days === 0 ? 'Today' : `${days} ${unit(days)}`}</span>
     </a>
   )
@@ -30,12 +30,12 @@ export default function Waterfront({ initialDays }: { initialDays: number }) {
   const days = useDays(initialDays)
   if (days < 0) return null
   return (
-    <section id="waterfront" className="wf" aria-label="Waterfront Auto Show III">
+    <section id="waterfront" className="wf" aria-label="The Waterfront Auto Show III">
       <div className="wf-row">
         <div>
           <p className="s wf-script">I’ll be there shooting</p>
           <h2 className="d">
-            <span className="wf-line1">Waterfront</span>{' '}
+            <span className="wf-line1">The Waterfront</span>{' '}
             <span className="wf-line2">
               Auto Show <span className="wf-three">III</span>
             </span>
@@ -48,7 +48,7 @@ export default function Waterfront({ initialDays }: { initialDays: number }) {
         </div>
         <div className="wf-car">
           <Corners />
-          <Image src="/gallery/site/wfcar.webp" alt="Red and black Acura NSX from the 2026 Waterfront Auto Show" width={1409} height={744} sizes="(max-width: 760px) 100vw, 45vw" />
+          <Image src="/gallery/site/wfcar.webp" alt="Red and black Acura NSX from The Waterfront Auto Show in 2026" width={1409} height={744} sizes="(max-width: 760px) 100vw, 45vw" />
         </div>
       </div>
       <div className="wf-grid">
