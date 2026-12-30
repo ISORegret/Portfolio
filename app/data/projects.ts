@@ -610,10 +610,10 @@ const projects: Project[] = [
     album: 'https://isoregret.pixieset.com/waterfrontautoshow2026stmaryga/',
     // The home page promises "99 photos from 2026", so this album shows all of them.
     galleryLimit: 99,
-    blurb: 'Waterfront show in St. Marys, Georgia.',
+    blurb: 'Waterfront Auto Show in St. Marys, Georgia.',
     seoTitle: 'Waterfront Auto Show 2026 — automotive event photos | ISO.Regret',
     seoDescription:
-      'Event coverage from the St. Marys waterfront auto show — detail, color, and atmosphere for enthusiasts and owners.',
+      'Event coverage from the Waterfront Auto Show in St. Marys — detail, color, and atmosphere for enthusiasts and owners.',
     story:
       'Shot as the sun dropped behind the water: chrome, crowd energy, and wide establishing frames so the set works for social crops and full-width web.',
     images: [
