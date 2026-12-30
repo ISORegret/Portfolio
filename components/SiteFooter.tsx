@@ -1,24 +1,20 @@
 import BackToTop from './BackToTop'
-
-/**
- * Mock footer: exactly three lines.
- * © ISO.Regret Media — Jacksonville, FL · Instagram — @iso.regret · Brickel.Ryan@icloud.com
- *
- * Dec 5, 2026 — Ryan asked for the footer link index to go (the
- * AUTOMOTIVE / CAR PHOTOSHOOT COST / PRICING and FILMS / PHOTOS /
- * CONNECT rows): confusing, not needed. The top nav still links
- * those pages. Only the three lines above stay, plus TOP.
- */
+import { Logo } from './Wordmark'
 
 export default function SiteFooter() {
   return (
     <>
-      <footer className="m-foot">
-        <span>© ISO.Regret Media — Jacksonville, FL</span>
-        <a href="https://www.instagram.com/iso.regret" target="_blank" rel="noreferrer">
-          Instagram — @iso.regret
-        </a>
-        <a href="mailto:Brickel.Ryan@icloud.com">Brickel.Ryan@icloud.com</a>
+      <footer className="site-footer iso-ui">
+        <div>
+          <Logo size={50} />
+          <p>Focus optional. Jacksonville, Florida.</p>
+        </div>
+        <div className="site-footer-links">
+          <a href="https://www.instagram.com/iso.regret" target="_blank" rel="noreferrer">
+            @iso.regret on Instagram
+          </a>
+          <a href="mailto:Brickel.Ryan@icloud.com">Brickel.Ryan@icloud.com</a>
+        </div>
       </footer>
       <BackToTop />
     </>

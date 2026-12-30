@@ -1,21 +1,22 @@
 import Link from 'next/link'
 
-type Props = {
-  href?: string
-  className?: string
-  onClick?: () => void
+type Props = { href?: string; className?: string; onClick?: () => void }
+
+export function Logo({ size }: { size?: number }) {
+  return (
+    <span className="logo" style={size ? { fontSize: size } : undefined}>
+      <span className="d">ISO</span>
+      <span className="s">
+        <span className="red">R</span>egret
+      </span>
+    </span>
+  )
 }
 
-/**
- * Easton Chang wordmark: refined serif "ISO REGRET" in spaced caps
- * with a gold "STILLS + MOTION" sub-line — the brand device, top-left,
- * legible over the full-screen hero. See .wordmark in globals.css.
- */
 export default function Wordmark({ href = '/', className = '', onClick }: Props) {
   return (
-    <Link href={href} onClick={onClick} className={`wordmark ${className}`}>
-      <span className="wm-name">ISO REGRET</span>
-      <span className="wm-sub">Stills + Motion</span>
+    <Link href={href} onClick={onClick} className={`wordmark ${className}`} aria-label="ISO Regret home">
+      <Logo />
     </Link>
   )
 }

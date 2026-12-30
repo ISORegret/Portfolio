@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { siteConfig } from '../app/data/site'
+import { Logo } from './Wordmark'
 
 /**
  * Bottega53-style intro — FIXED Nov 23 after Ryan reported "no full
@@ -309,8 +310,8 @@ export default function SiteLoader() {
       <div className="site-loader-scrim" aria-hidden />
       <div className="site-loader-inner">
         <p className="site-loader-kicker">Stills + Motion</p>
-        <p className="site-loader-wordmark display" aria-hidden>
-          ISO Regret
+        <p className="site-loader-wordmark" aria-hidden>
+          <Logo />
         </p>
         <p className="site-loader-sub">Jacksonville, Florida</p>
       </div>

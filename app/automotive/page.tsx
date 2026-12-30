@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { halfDayPrice, ratesAnswer, rollersPrice } from '../data/sessions'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import FaqAccordion from '../../components/FaqAccordion'
 import Reveal from '../../components/Reveal'
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'How much does a car photoshoot cost in Jacksonville?',
-    a: 'Sessions start at $150 for a short session around Jacksonville with 15 edited photos. Everything else — half-day sessions, short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one of those is different. Travel outside Jacksonville is quoted up front.',
+    a: ratesAnswer,
   },
   {
     q: 'How should I prepare my car?',
@@ -37,7 +38,7 @@ const faqs = [
   },
   {
     q: 'Do you shoot rollers, or only still photos?',
-    a: 'Both. Every shoot includes edited stills. Rollers, reveals, and recap films are part of the motion work and are quoted for your shoot.',
+    a: `Both. Every shoot includes edited stills. A session with rollers is $${rollersPrice}. Reveals and recap films are quoted for your shoot.`,
   },
   {
     q: 'How long until I get my photos?',
@@ -174,16 +175,15 @@ export default function AutomotivePage() {
                 <Link href="/gallery/waterfront-auto-show-2026" className="text-link">
                   Waterfront Auto Show 2026
                 </Link>{' '}
-                in St. Marys, GA, Morning Motor Events, Wings and Wheels, and Turkey Rod Run. Event coverage is
-                quoted — half-day shoots, films, and full coverage, priced for the event.
+                in St. Marys, GA, Morning Motor Events, Wings and Wheels, and Turkey Rod Run. A half
+                day at a meet or show is ${halfDayPrice}. Films and full-day coverage are quoted for the event.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
               <h3 className="font-display text-2xl">Stills, rollers, and short films</h3>
               <p className="mt-3 leading-relaxed text-[rgb(var(--text-muted))]">
-                Stills are in every shoot. Motion — rollers, reveals, and recap films — is the other half of the
-                work, and the showreel on the homepage is where it lives. Motion work is quoted for your shoot. See
-                the full set on the{' '}
+                Stills are in every shoot. Add rollers and the session is ${rollersPrice}. Reveals and recap films
+                are quoted for your shoot. See the full set on the{' '}
                 <Link href="/films" className="text-link">
                   Films
                 </Link>{' '}
@@ -224,9 +224,7 @@ export default function AutomotivePage() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              Sessions start at $150 for a short session with 15 edited photos. Everything else — half-day sessions,
-              short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one
-              of those is different.
+              {ratesAnswer}
             </p>
             <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
               Photos are delivered within 1–5 days. Delivery is the edited gallery only, high resolution, via

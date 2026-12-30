@@ -23,6 +23,12 @@ export type Project = {
    */
   downloadUrl?: string
   blurb?: string
+  /** The car itself, shown as the heading under the cover. */
+  subject?: string
+  /** Wide photo for the top of the album page. Falls back to the cover. */
+  hero?: string
+  /** Transparent cutout of the same frame as `hero`, laid over the title so the car sits in front of it. */
+  heroCar?: string
   /** Longer context for the album page (how/why you shot it) */
   story?: string
   /**
@@ -486,6 +492,10 @@ const projects: Project[] = [
     category: 'Automotive',
     date: '2026-09-23',
     cover: '/gallery/blue-mustang/blue-mustang-crosswalk.jpg',
+    subject: 'S650 Mustang GT Premium',
+    location: 'Jacksonville, Florida',
+    hero: '/gallery/site/galbg.jpg',
+    heroCar: '/gallery/site/galcar.webp',
     downloadAccess: 'none',
     blurb: 'Motion, street light, and a Mustang that owns the frame.',
     seoDescription: 'S650 Ford Mustang GT Premium automotive photography by ISO.Regret in Jacksonville, Florida.',
@@ -530,6 +540,7 @@ const projects: Project[] = [
     category: 'Automotive',
     date: '2026-09-22',
     cover: '/gallery/green-macan/green-macan.jpg',
+    subject: '2018 Porsche Macan GTS',
     downloadAccess: 'none',
     album: 'https://isoregret.pixieset.com/macangts2018/',
     blurb: 'A Porsche Macan in the last light of the day.',
@@ -597,6 +608,8 @@ const projects: Project[] = [
     cover: '/gallery/waterfront-auto-show-2026/cover.jpg',
     downloadAccess: 'none',
     album: 'https://isoregret.pixieset.com/waterfrontautoshow2026stmaryga/',
+    // The home page promises "99 photos from 2026", so this album shows all of them.
+    galleryLimit: 99,
     blurb: 'Waterfront show in St. Marys, Georgia.',
     seoTitle: 'Waterfront Auto Show 2026 — automotive event photos | ISO.Regret',
     seoDescription:

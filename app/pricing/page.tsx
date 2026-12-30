@@ -1,169 +1,141 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import Breadcrumbs from '../../components/Breadcrumbs'
-import FaqAccordion from '../../components/FaqAccordion'
-import PricingPackages from '../../components/PricingPackages'
-import Reveal from '../../components/Reveal'
-import { SITE_URL, faqPageJsonLd, offerCatalogJsonLd } from '../../lib/seo'
+import Questions from '../../components/Questions'
+import QuotedJobs from '../../components/QuotedJobs'
+import { bookHref, startProjectHref } from '../../lib/nav'
+import { faqPageJsonLd, offerCatalogJsonLd, SITE_URL } from '../../lib/seo'
+import { featurePrice, halfDayPrice, ratesAnswer, REEL_PRICE, rollersPrice, SECOND_CAR_PRICE, sessions, startingPrice } from '../data/sessions'
+
+const title = 'Photography Pricing and Packages in Jacksonville'
+const description = `ISO.Regret photography rates in Jacksonville, FL: sessions from $${startingPrice}, with rollers $${rollersPrice}, the full feature $${featurePrice}, half days $${halfDayPrice}. Photos in 1–5 days.`
 
 export const metadata: Metadata = {
-  title: 'Photography Pricing and Packages in Jacksonville',
-  description:
-    'ISO.Regret photography pricing in Jacksonville, FL: shoots start at $150. Everything else is quoted. Photos in 1–5 days. Start a project.',
+  title,
+  description,
   alternates: { canonical: `${SITE_URL}/pricing` },
-  openGraph: {
-    title: 'Photography Pricing and Packages in Jacksonville | ISO.Regret',
-    description:
-      'ISO.Regret photography pricing in Jacksonville, FL: shoots start at $150. Everything else is quoted. Photos in 1–5 days.',
-    url: `${SITE_URL}/pricing`,
-  },
+  openGraph: { title: `${title} | ISO.Regret`, description, url: `${SITE_URL}/pricing` },
 }
 
 const faqs = [
-  {
-    q: 'How much does a photoshoot cost?',
-    a: 'Sessions start at $150 for a short session around Jacksonville with 15 edited photos. Everything else — half-day sessions, short films, rolling shots, build reveals, shop and dealer work, events — is quoted, because every one of those is different. Travel outside Jacksonville is quoted up front.',
-  },
-  {
-    q: 'How long until I get my photos?',
-    a: 'Photos are delivered within 1–5 days, as a high-resolution Pixieset gallery. Raw files are not included.',
-  },
-  {
-    q: 'What if it rains on the session day?',
-    a: 'Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.',
-  },
-  {
-    q: 'Do you travel outside Jacksonville?',
-    a: 'Yes. ISO.Regret regularly shoots across the First Coast — St. Augustine, Amelia Island, and Daytona — with travel quoted up front.',
-  },
-  {
-    q: 'Can I get the raw files?',
-    a: 'No. Delivery is the edited gallery only (Pixieset, high resolution). Raw files are not included.',
-  },
-] as const
+  { q: 'Do I need to prep the car?', a: 'A clean car shoots best. I’ll send a short checklist before the session.' },
+  { q: 'Where do you shoot?', a: 'Anywhere around Jacksonville. I pick the spot for the car and the light.' },
+  { q: 'What if it rains?', a: 'Weather permitting, we’re still on. If it looks like rain, we can move to a covered location.' },
+  { q: 'Can I get the raw files?', a: 'No. You get the edited gallery in high resolution.' },
+]
 
-const jsonLd = [offerCatalogJsonLd(), faqPageJsonLd(faqs)]
+const jsonLd = [offerCatalogJsonLd(), faqPageJsonLd([{ q: 'How much does a photoshoot cost?', a: ratesAnswer }, ...faqs])]
+
+const steps = [
+  { t: 'Tell me about it', p: 'The car, what you’re picturing, and when you want to shoot.' },
+  { t: 'Get your price', p: 'You’ll hear back within 24 hours, with travel included if there is any.' },
+  { t: 'We shoot', p: 'Bring it clean and I’ll handle the rest. Photos land in 1–5 days.' },
+]
 
 export default function PricingPage() {
+  const cards = sessions.filter((session) => session.id !== 'half-day')
   return (
-    <main>
+    <main className="iso">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="band band-ink">
-        <div className="shell pt-12 md:pt-16">
-          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]} />
-          <Reveal>
-            <p className="eyebrow">Pricing · Jacksonville, FL</p>
-            <h1 className="display display-xl mt-3">Let&rsquo;s break it down.</h1>
-            <p className="measure mt-6 text-lg leading-relaxed">
-              Sessions start at $150.
-            </p>
-            <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
-              That gets you a short session around Jacksonville (surrounding areas are a little more due to travel)
-              and 15 photos, all edited by me. It&rsquo;s the easiest way to get your car shot the way you want.
-            </p>
-            <p className="measure mt-4 leading-relaxed text-[rgb(var(--text-muted))]">
-              Everything else, I quote. Half-day sessions, short films, rolling shots, build reveals, shop and dealer
-              work, events. Every one of those is different, so I&rsquo;d rather give you a real number than a package
-              that doesn&rsquo;t fit.
-            </p>
-          </Reveal>
 
-          <Reveal delay={0.08}>
-            <h2 className="display display-md mt-14">How a quote works</h2>
-            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              Tell me about the subject, what your vision is and when. I&rsquo;ll get back to you with a price within
-              24 hours.
-            </p>
-            <p className="mt-6">
-              <Link href="/contact" className="btn btn-gold">
-                Start a project
-              </Link>
-            </p>
-            <p className="mt-4">
-              New to this?{' '}
-              <Link href="/blog/how-to-get-your-dream-car-photographed-in-jacksonville" className="text-link">
-                Here&rsquo;s how a session works
-              </Link>
-            </p>
-          </Reveal>
+      <section className="rates-hero" aria-label="Rates">
+        <Image src="/gallery/site/rhero.jpg" alt="Red Cadillac parked at the water under a burning orange sunset" fill priority sizes="100vw" />
+        <div className="fade" />
+        <h1 className="d">
+          Let’s break it <span className="s">down.</span>
+        </h1>
+      </section>
+      <section className="rates-intro" aria-label="Introduction">
+        <p>Pick a session, or tell me what you have in mind. Every photo is edited by me and in your online gallery in 1–5 days.</p>
+        <Link className="btn" href={startProjectHref}>
+          Start a project
+        </Link>
+      </section>
+
+      <section className="cards" aria-label="Sessions">
+        {cards.map((session) => (
+          <article key={session.id} className={`card card-${session.id}`}>
+            <h2 className="d">{session.name}</h2>
+            <p className="d big-price">${session.price}</p>
+            <ul>
+              {session.includes.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <Link className={`btn${session.id === 'rollers' ? ' dark' : ''}`} href={bookHref(session.id)} aria-label={`Book this one: ${session.name}`}>
+              Book this one
+            </Link>
+          </article>
+        ))}
+      </section>
+      <section className="addons" aria-label="Add-ons">
+        <div>
+          <h2 className="d">Add a reel, ${REEL_PRICE}</h2>
+          <p>A short vertical clip with any session.</p>
         </div>
-      </div>
-
-      <PricingPackages />
-
-      <section aria-labelledby="quick-answers" className="band band-charcoal">
-        <div className="shell">
-          <Reveal>
-            <p className="eyebrow">Quick answers</p>
-            <h2 id="quick-answers" className="display display-md mt-3">
-              Quick answers
-            </h2>
-            <div className="mt-8 max-w-3xl space-y-6">
-              <div>
-                <h3 className="font-display text-2xl">Where do you shoot?</h3>
-                <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">
-                  Anywhere around Jacksonville and surrounding areas.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-display text-2xl">What if it rains?</h3>
-                <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">
-                  Weather permitting we are still on! Location can be moved to a covered location.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-display text-2xl">How long until I get photos?</h3>
-                <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">1–5 days.</p>
-              </div>
-              <div>
-                <h3 className="font-display text-2xl">Do I need to prep the car?</h3>
-                <p className="mt-2 leading-relaxed text-[rgb(var(--text-muted))]">
-                  A clean car shoots best. I&rsquo;ll send a short checklist before the session.
-                </p>
-              </div>
-            </div>
-            <p className="mt-8">
-              <Link href="/contact" className="btn btn-gold">
-                Start a project
-              </Link>
-            </p>
-          </Reveal>
+        <div>
+          <h2 className="d">Add a car, ${SECOND_CAR_PRICE}</h2>
+          <p>Same day, same location.</p>
+        </div>
+        <div>
+          <h2 className="d">Travel, quoted up front</h2>
+          <p>St. Augustine, Amelia Island, Daytona and beyond.</p>
         </div>
       </section>
 
-      <section aria-labelledby="whats-included" className="band band-ink">
-        <div className="shell">
-          <Reveal>
-            <p className="eyebrow">Included in every session</p>
-            <h2 id="whats-included" className="display display-md mt-3">
-              What every session includes
-            </h2>
-            <p className="measure mt-5 leading-relaxed text-[rgb(var(--text-muted))]">
-              Edited stills and an online gallery, delivered high resolution via Pixieset — photos within 1–5 days.
-              Raw files are not included. Weather permitting we are still on; if it looks like rain, the location can
-              be moved to a covered location. Travel across the First Coast — St. Augustine, Amelia Island, and
-              Daytona — is quoted up front.
-            </p>
-            <p className="mt-6">
-              <Link href="/contact" className="btn btn-gold">
-                Start a project
-              </Link>
-            </p>
-          </Reveal>
+      <section className="half" aria-label="Half day">
+        <Image src="/gallery/site/shelby.jpg" alt="Red Shelby GT500 at a downtown Jacksonville car show" fill sizes="100vw" />
+        <div className="fade" />
+        <div className="half-text">
+          <h2 className="d">Half day</h2>
+          <p className="d big-price">${halfDayPrice}</p>
+          <p>Up to 4 hours at a meet or a show. Atmosphere, detail and owner-ready files.</p>
+          <Link className="btn" href={bookHref('half-day')}>
+            Book a half day
+          </Link>
         </div>
       </section>
 
-      <section aria-labelledby="faq" className="band band-ink">
-        <div className="shell">
-          <Reveal>
-            <p className="eyebrow">FAQ</p>
-            <h2 id="faq" className="display display-md mt-3">
-              Frequently asked questions
-            </h2>
-            <div className="mt-8 max-w-3xl">
-              <FaqAccordion items={[...faqs]} />
-            </div>
-          </Reveal>
+      <section className="quoted" aria-labelledby="quoted">
+        <h2 id="quoted" className="d xl">
+          Everything else, <span className="s red nowrap">I quote.</span>
+        </h2>
+        <QuotedJobs />
+      </section>
+
+      <section className="how" aria-labelledby="how">
+        <h2 id="how" className="d xl">
+          How booking works
+        </h2>
+        <ol>
+          {steps.map((step, index) => (
+            <li key={step.t}>
+              <span className="d how-num" aria-hidden>
+                {index + 1}
+              </span>
+              <h3 className="d">{step.t}</h3>
+              <p>{step.p}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Questions items={faqs}>
+        <Link className="lnk" href="/blog/how-to-get-your-dream-car-photographed-in-jacksonville">
+          See how a session works
+        </Link>
+      </Questions>
+
+      <section className="endcap rates-end" aria-labelledby="rates-close">
+        <Image src="/gallery/site/rclose.jpg" alt="Red Cadillac with its headlights on under a purple and red dusk sky" fill sizes="100vw" />
+        <div className="fade" />
+        <div className="endcap-text">
+          <h2 id="rates-close" className="d xl">
+            So, what are <span className="s nowrap">we shooting?</span>
+          </h2>
+          <Link className="btn" href={startProjectHref}>
+            Start a project
+          </Link>
         </div>
       </section>
     </main>

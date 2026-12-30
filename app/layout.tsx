@@ -1,14 +1,13 @@
 import './globals.css'
+import './iso.css'
 import type { Metadata, Viewport } from 'next'
 import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import MobileBottomBar from '../components/MobileBottomBar'
 import SiteLoader from '../components/SiteLoader'
+import { barlow, bigShoulders, mrDafoe } from './fonts'
 import { SITE_URL, siteConfig, seoKeywords } from './data/site'
 import { OG_IMAGE_ALT, OG_IMAGE_PATH, OG_IMAGE_URL, siteLocalBusinessJsonLd } from '../lib/seo'
-
-const googleFontsStylesheet =
-  'https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=swap'
 
 const ogImage = {
   url: OG_IMAGE_URL,
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#090909',
+  themeColor: '#0c0d0f',
   colorScheme: 'dark',
 }
 
@@ -55,11 +54,8 @@ const jsonLd = { ...siteLocalBusinessJsonLd(), description: siteConfig.defaultDe
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${bigShoulders.variable} ${barlow.variable} ${mrDafoe.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href={googleFontsStylesheet} rel="stylesheet" />
         {/* The loader's vertical photo — preload so it is there on
             the first paint instead of popping in mid-count. */}
         <link rel="preload" as="image" href="/gallery/blue-mustang/s550-roller-vertical.webp" />

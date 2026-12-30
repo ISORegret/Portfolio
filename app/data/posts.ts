@@ -1,3 +1,5 @@
+import { ratesAnswer, rollersPrice, startingPrice } from './sessions'
+
 export type Post = {
   slug: string
   title: string
@@ -56,15 +58,15 @@ If you’re shooting cars, find the golden hour. If the event doesn’t give it 
 
 ## What does a shoot cost?
 
-**TL;DR:** Shoots start at $150. Everything else is quoted.
+**TL;DR:** Sessions start at $${startingPrice}. With rollers, $${rollersPrice}.
 
-Shoots start at $150 — a short session up to 1 hour with 15 edited photos. Everything else, I quote: half-day shoots, short films, rolling shots, build reveals, shop and dealer work, events. Every one of those is different, so I’d rather give you a real number than a package that doesn’t fit. Travel outside Jacksonville is quoted up front.
+${ratesAnswer}
 
 ## How do rollers work?
 
 **TL;DR:** You drive, I shoot from the chase car.
 
-One car, one camera, one driver holding a steady 35 mph — we get 3–4 usable passes. Rollers, reveals, and short films are part of the motion work and are quoted for your shoot.
+One car, one camera, one driver holding a steady 35 mph — we get 3–4 usable passes. A session with rollers is $${rollersPrice}. Reveals and short films are quoted for your shoot.
 
 ## What should I bring?
 

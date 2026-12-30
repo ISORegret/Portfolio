@@ -1,15 +1,16 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
 import { getProjectBySlug } from '../../data/projects'
 import AlbumGallery from '../../../components/AlbumGallery'
-import AlbumPager from '../../../components/AlbumPager'
 import { resolveAlbumBack } from '../../../lib/albumBackNavigation'
 import { imageSize } from '../../../lib/imageSize'
 import { withBrand } from '../../../lib/brandedTitle'
+import { startProjectHref } from '../../../lib/nav'
+import { startingPrice } from '../../data/sessions'
 import { SITE_URL } from '../../data/site'
-import { formatLongDate, getFileBySlug, visibleImageSrcs } from '../../../lib/files'
+import { adjacentPhotoAlbums, type ArchiveFile, formatLongDate, visibleImageSrcs } from '../../../lib/files'
 
 type Props = {
   params: { slug: string }
@@ -49,81 +50,99 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 }
 
+/** "Under the Streetlight" sets "Under the" in script over a big "Streetlight". */
+function splitTitle(title: string): { lead: string; big: string } {
+  const words = title.split(' ')
+  const last = words[words.length - 1]
+  if (words.length < 2 || last.length < 4) return { lead: '', big: title }
+  return { lead: words.slice(0, -1).join(' '), big: last }
+}
+
+function MoreShoot({ file, label }: { file: ArchiveFile; label: string }) {
+  return (
+    <Link href={file.href} className="more-shoot">
+      <Image src={file.cover} alt="" fill sizes="(max-width: 960px) 100vw, 50vw" />
+      <span className="fade" />
+      <span className="more-text">
+        <span>{label}</span>
+        <span className="d l">{file.title}</span>
+      </span>
+    </Link>
+  )
+}
+
 export default function AlbumPage({ params, searchParams }: Props) {
   const project = getProjectBySlug(params.slug)
   if (!project) notFound()
 
-  const file = getFileBySlug(project.slug)
-  const back = resolveAlbumBack(searchParams?.from)
   const images = visibleImageSrcs(project).map((src) => ({ src, ...imageSize(src) }))
-  const meta = [project.category, formatLongDate(project.date), project.location].filter(Boolean).join(' · ')
+  const { previous, next } = adjacentPhotoAlbums(project.slug)
+  const { lead, big } = splitTitle(project.title)
+  const back = searchParams?.from ? resolveAlbumBack(searchParams.from) : null
+  const facts = [project.location, formatLongDate(project.date), `${images.length} photos`].filter(Boolean).join('. ')
+  // Sizes the title so it fits across the cover. Anything past 18 letters wraps to a second line.
+  const letters = Math.min(18, Math.max(9, big.length))
 
   return (
-    <main className="pb-16 md:pb-24">
-      <header className="shell pt-6 md:pt-10">
-        <div className="flex flex-wrap items-center justify-between gap-x-6">
-          <Link href={back.href} className="back-link">
-            <ArrowLeft className="h-4 w-4" aria-hidden />
-            Back to {back.label}
+    <main className="iso">
+      <section className={`cover${project.heroCar ? ' cover-top' : ''}`} aria-label="Cover">
+        <Image src={project.hero ?? project.cover} alt={project.heroCar ? '' : project.title} fill priority sizes="100vw" />
+        {project.heroCar ? null : <div className="fade" />}
+        <h1 className="d" style={{ '--letters': letters } as React.CSSProperties}>
+          {lead ? <span className="s">{lead}</span> : null} <span className="cover-big">{big}</span>
+        </h1>
+        {project.heroCar ? <Image src={project.heroCar} alt={project.subject ?? project.title} fill priority sizes="100vw" /> : null}
+      </section>
+
+      <section className="about-shoot" aria-label="About this shoot">
+        <div>
+          {project.subject ? <h2 className="d l">{project.subject}</h2> : null}
+          {project.blurb ? <p className={project.subject ? undefined : 'lead'}>{project.blurb}</p> : null}
+          <p>{facts}.</p>
+          {project.story ? <p className="story">{project.story}</p> : null}
+        </div>
+        <div className="about-links">
+          <Link className="btn" href={startProjectHref}>
+            {project.category === 'Automotive' ? 'Book one like this' : 'Start a project'}
           </Link>
-          <AlbumPager slug={project.slug} fromPath={back.href} compact />
-        </div>
-
-        <p className="eyebrow mt-6">{meta}</p>
-        <h1 className="display mt-3 max-w-4xl text-[clamp(2.7rem,5.4vw,4.6rem)]">{project.title}</h1>
-        {project.blurb ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-[rgb(var(--text-muted))]">{project.blurb}</p> : null}
-
-        {project.album ? (
-          <p className="mt-6 flex flex-col items-start">
-            <span className="eyebrow">Want the full shoot?</span>
-            <a href={project.album} target="_blank" rel="noopener noreferrer" className="text-link">
-              View full gallery
+          {project.album ? (
+            <a className="lnk" href={project.album} target="_blank" rel="noopener noreferrer">
+              View the full gallery
             </a>
-          </p>
-        ) : null}
-
-        {project.downloadUrl ? (
-          <p className="mt-6 flex flex-col items-start">
-            <span className="eyebrow">Full-resolution files</span>
-            <a href={project.downloadUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-              Download full-res on Pixieset
+          ) : null}
+          {project.downloadUrl ? (
+            <a className="lnk" href={project.downloadUrl} target="_blank" rel="noopener noreferrer">
+              Download full resolution
             </a>
-          </p>
-        ) : null}
-      </header>
-
-      <div className="mt-8">
-        <AlbumGallery
-          slug={project.slug}
-          title={project.title}
-          images={images}
-          downloadAccess={project.downloadAccess ?? 'none'}
-          downloadCode={project.downloadCode}
-        />
-      </div>
-
-      <div className="shell mt-12">
-        {project.story ? (
-          <p className="max-w-2xl text-base leading-relaxed text-[rgb(var(--text-muted))]">{project.story}</p>
-        ) : null}
-        {file ? (
-          <dl className={`spec-grid max-w-3xl ${project.story ? 'mt-10' : ''}`}>
-            {file.specs.map((spec) => (
-              <div key={spec.label}>
-                <dt>
-                  <span>{spec.label}</span>
-                </dt>
-                <dd>
-                  <strong>{spec.value}</strong>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-        <div className="mt-10">
-          <AlbumPager slug={project.slug} fromPath={back.href} />
+          ) : null}
+          {back ? (
+            <Link className="lnk" href={back.href}>
+              Back to {back.label}
+            </Link>
+          ) : null}
         </div>
-      </div>
+      </section>
+
+      <section aria-label="The full set">
+        <AlbumGallery slug={project.slug} title={project.title} images={images} downloadAccess={project.downloadAccess ?? 'none'} downloadCode={project.downloadCode} />
+      </section>
+
+      <section className="yours" aria-label="Book">
+        <h2 className="d">Yours next?</h2>
+        <div>
+          <p>Sessions start at ${startingPrice}: up to an hour, 15 edited photos, in your gallery in 1–5 days.</p>
+          <Link className="btn dark" href={startProjectHref}>
+            Start a project
+          </Link>
+        </div>
+      </section>
+
+      {previous || next ? (
+        <nav className="more" aria-label="More shoots">
+          {previous ? <MoreShoot file={previous} label="Previous shoot" /> : null}
+          {next ? <MoreShoot file={next} label="Next shoot" /> : null}
+        </nav>
+      ) : null}
     </main>
   )
 }

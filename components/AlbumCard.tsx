@@ -47,7 +47,7 @@ export default function AlbumCard({ href, title, category, cover, date, priority
           {location ?? category}
         </span>
         <span className="album-title">{title}</span>
-        <span className="album-cat">{category}</span>
+        {location ? <span className="album-cat">{category}</span> : null}
         {showDate && dateLabel ? <span className="album-date">{dateLabel}</span> : null}
       </span>
     </Link>

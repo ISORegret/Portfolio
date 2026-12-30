@@ -9,24 +9,19 @@ type Props = {
 }
 
 /**
- * Direction B fix (Dec 5, 2026): fast scrolling on mobile left blank
- * gaps — sections sat at opacity 0 until the observer fired, and on
- * a quick flick the content painted late. The reveal is now shorter,
- * shallower, and triggers earlier (a small percentage of the element
- * in view, instead of a fixed 120px lead), so there is no visible
- * empty band while scrolling fast.
+ * A short fade as a section scrolls in. Reduced motion keeps the same element
+ * and only drops the animation: swapping in a plain div left the server's
+ * opacity: 0 behind, so those visitors saw blank sections.
  */
 export default function Reveal({ children, className, delay = 0 }: Props) {
   const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
-
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay }}
+      transition={reduce ? { duration: 0 } : { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
     </motion.div>

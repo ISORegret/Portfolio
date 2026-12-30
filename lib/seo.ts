@@ -6,6 +6,7 @@
  */
 
 import type { Metadata } from 'next'
+import { sessions, startingPrice } from '../app/data/sessions'
 
 export const SITE_URL = 'https://isoregretmedia.com'
 
@@ -47,7 +48,7 @@ export function siteLocalBusinessJsonLd() {
     },
     areaServed: [...BUSINESS.areaServed],
     sameAs: [...BUSINESS.sameAs],
-    priceRange: '$150+',
+    priceRange: `$${startingPrice}+`,
   }
 }
 
@@ -88,23 +89,21 @@ export function faqPageJsonLd(faqs: readonly Faq[]) {
   }
 }
 
-/** Dec 5, 2026 pricing change: only the $150 starting price is published — everything else is quoted. */
+/** Every published session, straight from the price list. */
 export function offerCatalogJsonLd() {
   const seller = businessEntityRef()
   return {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
-    name: 'ISO.Regret photography packages',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        name: 'Essential',
-        price: '150',
-        priceCurrency: 'USD',
-        description: 'Short session, up to 1 hour. 15 edited photos. Online gallery delivery. Everything else is quoted.',
-        seller,
-      },
-    ],
+    name: 'ISO.Regret photography sessions',
+    itemListElement: sessions.map((session) => ({
+      '@type': 'Offer',
+      name: session.name,
+      price: String(session.price),
+      priceCurrency: 'USD',
+      description: `${session.includes.join('. ')}.`,
+      seller,
+    })),
   }
 }
 

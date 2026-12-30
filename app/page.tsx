@@ -1,138 +1,177 @@
-import Link from 'next/link'
 import type { Metadata } from 'next'
-import CarSets from '../components/CarSets'
-import FaqAccordion from '../components/FaqAccordion'
-import HomeHero from '../components/HomeHero'
-import Reveal from '../components/Reveal'
+import Image from 'next/image'
+import Link from 'next/link'
+import HomeShoots from '../components/HomeShoots'
+import Questions from '../components/Questions'
+import Waterfront, { WaterfrontStrip } from '../components/Waterfront'
 import { startProjectHref } from '../lib/nav'
 import { faqPageJsonLd, mergeSocialMetadata, SITE_URL } from '../lib/seo'
-import { siteConfig } from '../app/data/site'
+import { daysToShow } from '../lib/waterfront'
+import { halfDayPrice, rollersPrice, startingPrice } from './data/sessions'
+import { siteConfig } from './data/site'
 
-const homeTitle = `${siteConfig.brandName} | Jacksonville photographer · automotive, real estate & events`
+/** Rebuilt hourly so the Waterfront countdown stays right and takes itself down after the show. */
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
   ...mergeSocialMetadata({
-    title: homeTitle,
+    title: `${siteConfig.brandName} | Jacksonville photographer · automotive, real estate & events`,
     description: siteConfig.defaultDescription,
     url: SITE_URL,
   }),
 }
 
-/**
- * Dec 5, 2026 rebuild — sikkshoots layout, Amy Shore sets, dream
- * voice (Ryan's own lines). Homepage order: short hero, one line,
- * Start a project → 3–5 car sets, one at a time (big photo, serif
- * title, one short line, type · date · frames) → All work, the
- * rates line, and the guide link, all in the same band → close
- * line → FAQ. Pictures first. No labelled "sections", no numbered
- * services, no "How it works" block, no homepage form — booking
- * lives on its own /contact page.
- *
- * Rates (Dec 5, 2026 — Ryan): the homepage carries NO package
- * block at all, not even Essential $150. The rates area is just
- * the one line "Sessions from $150. See rates →" to /pricing. The
- * full "Let's break it down" copy lives on /pricing only.
- *
- * Spacing (Dec 5, 2026 — Ryan's screenshot): the old rates band
- * and guide band stacked two bands' worth of padding (9–12rem of
- * black) around one-line links, so the page read as dead voids.
- * The rates + guide lines now sit in the work band with the sets,
- * and band padding is tighter sitewide. The close + FAQ band is
- * also NOT wrapped in Reveal — its content is server-rendered and
- * must never sit invisible at opacity 0 while scrolling fast, or
- * the bottom half of the page looks blank.
- *
- * The old Direction B homepage (numbered services, How it works,
- * Shoots wall, Films band, full rates, homepage form) is gone.
- * Its components (HomeServices, ShootFilter, SpecBuilder) are now
- * unused; they stay in the repo because this push route cannot
- * delete files — delete them in a follow-up if wanted.
- *
- * Voice rule (Dec 5, ~6:40am, Ryan): the new headline/hero/close
- * copy says "it" / "your dream", never "car" — some clients have a
- * motorcycle, a truck, or something else. SEO pages keep their
- * car-photography terms for Google.
- */
 const faqs = [
-  {
-    q: 'How fast is turnaround?',
-    a: 'Photos are delivered within 1–5 days.',
-  },
-  {
-    q: 'What if it rains on event day?',
-    a: 'Weather permitting we are still on! If it looks like rain, the location can be moved to a covered location.',
-  },
-  {
-    q: 'Do you travel outside Jacksonville?',
-    a: 'Regularly across the First Coast — St. Augustine, Amelia Island, Daytona — with travel quoted up front.',
-  },
-  {
-    q: 'Can I get the raw files?',
-    a: 'No — delivery is the edited gallery only (Pixieset, high resolution). Raw files are not included.',
-  },
-] as const
+  { q: 'How fast is turnaround?', a: 'Photos are delivered within 1–5 days.' },
+  { q: 'What if it rains?', a: 'Weather permitting, we’re still on. If it looks like rain, we can move to a covered location.' },
+  { q: 'Do you travel outside Jacksonville?', a: 'Regularly: St. Augustine, Amelia Island and Daytona, with travel quoted up front.' },
+  { q: 'Can I get the raw files?', a: 'No. You get the edited gallery in high resolution.' },
+]
 
-const guideHref = '/blog/how-to-get-your-dream-car-photographed-in-jacksonville'
+const wheels = [
+  'Polished split-spoke wheel on a dark Porsche',
+  'Bronze multi-spoke wheel on a red car',
+  'Bronze mesh wheel with a red brake caliper',
+  'Silver multi-spoke wheel with a red brake caliper',
+  'Gold wire wheel on a lowrider',
+  'Forged spoke wheel on an orange truck',
+]
 
-export default function Page() {
+export default function HomePage() {
+  const days = daysToShow()
   return (
-    <main>
+    <main className="iso">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(faqs)) }} />
-      <HomeHero />
+      <WaterfrontStrip initialDays={days} />
 
-      <section id="shoots" className="band band-charcoal" aria-label="Selected work">
-        <div className="shell">
-          <Reveal>
-            <p className="eyebrow">Selected work</p>
-          </Reveal>
-          <div className="mt-10">
-            <CarSets />
+      <section aria-label="Recent shoots">
+        <HomeShoots />
+        <div className="home-intro">
+          <h1 className="d">
+            Your dream deserves better than a <span className="s red">parking lot photo.</span>
+          </h1>
+          <div>
+            <Link className="btn" href={startProjectHref}>
+              Start a project
+            </Link>
+            <p>
+              <Link href="/automotive">Automotive photographer</Link> in Jacksonville, Florida. Sessions from&nbsp;${startingPrice}.
+            </p>
           </div>
-          {/* Dec 5, 2026 — Ryan's screenshots: the two bottom links
-              sat far apart and read as unrelated. mt-3 / mt-2 keeps
-              them a tight pair, one right under the other. */}
-          <p className="mt-3">
-            <Link href="/pricing" className="text-link">
-              Sessions from $150. See rates →
-            </Link>
-          </p>
-          <p className="measure mt-2 text-lg leading-relaxed">
-            New to this?{' '}
-            <Link href={guideHref} className="text-link">
-              Here&rsquo;s how a session works
-            </Link>
-          </p>
-          {/* Dec 28, 2026 — Ryan: one line for Waterfront Auto Show III
-              (he's shooting it for Culture Driven) with the live
-              registration link, same tight stack as the two lines above. */}
-          <p className="measure mt-2 text-lg leading-relaxed">
-            Waterfront Auto Show III — Sat, April 3, 2027 · St. Mary&rsquo;s Waterfront Park. I&rsquo;ll be there shooting it.{' '}
-            <a
-              href="https://tickets.thefoat.com/CultureDrivenEvents/The+Waterfront+Auto+Show+III/tickets/id-5Ed2zfiZ_cQ0/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link"
-            >
-              Register your ride →
-            </a>
-          </p>
         </div>
       </section>
 
-      <section className="band band-ink" aria-label="Start a project">
-        <div className="shell">
-          <p className="display display-md max-w-3xl">
-            It&rsquo;s been your dream for a while. Let&rsquo;s show it off.
-          </p>
-          <p className="mt-7">
-            <Link href={startProjectHref} className="btn btn-gold">
-              Start a project
-            </Link>
-          </p>
-          <div className="mt-14 max-w-3xl">
-            <FaqAccordion items={[...faqs]} />
+      <Waterfront initialDays={days} />
+
+      <section id="work" aria-label="What I shoot">
+        <div className="roller">
+          <Image src="/gallery/site/roller.jpg" alt="Red Cadillac at speed on the Dames Point Bridge at dusk" fill sizes="100vw" />
+          <div className="fade" />
+          <div className="roller-text">
+            <h2 className="d">Rollers</h2>
+            <p>One car, one camera, and one driver who can hold 35 mph. A short briefing, then three or four passes that count.</p>
           </div>
+        </div>
+        <div className="services">
+          <article>
+            <div className="shot">
+              <Image src="/gallery/site/static.jpg" alt="Red Nissan Skyline parked in low sun under the Dames Point Bridge" fill sizes="(max-width: 960px) 100vw, 50vw" />
+            </div>
+            <h2 className="d xl">Statics</h2>
+            <p>One car, placed for light and background. For a post, a build or a sale. Everything else stays out of the way.</p>
+          </article>
+          <article>
+            <div className="shot">
+              <Image src="/gallery/site/shelby.jpg" alt="Red Shelby GT500 with the downtown Jacksonville skyline behind it" fill sizes="(max-width: 960px) 100vw, 50vw" />
+            </div>
+            <h2 className="d xl">Meets</h2>
+            <p>Atmosphere, detail and owner-ready files, for the people who run the show and the people who bring the cars.</p>
+          </article>
+        </div>
+        <p className="work-more">
+          <Link className="lnk" href="/collections/automotive">
+            See every car gallery
+          </Link>
+        </p>
+      </section>
+
+      <section aria-label="Wheel details">
+        <div className="wheels">
+          {wheels.map((alt, index) => (
+            <Image key={alt} src={`/gallery/site/w${index + 1}.jpg`} alt={alt} width={560} height={560} sizes="(max-width: 760px) 33vw, 17vw" />
+          ))}
+        </div>
+        <p className="d l wheels-line">
+          The parts you saved up for <span className="s red nowrap">get their own frames.</span>
+        </p>
+      </section>
+
+      <section id="rates" aria-label="Rates">
+        <div className="start-at">
+          <h2 className="d">
+            <span className="start-line">Sessions start at</span> <span className="start-price">${startingPrice}</span>
+          </h2>
+          <Image src="/gallery/site/r8.webp" alt="White Audi R8, cut out from its background" width={1782} height={724} sizes="(max-width: 760px) 94vw, 52vw" />
+        </div>
+        <div className="start-facts">
+          <div>
+            <p className="d">1 hour</p>
+            <p>A short session around Jacksonville.</p>
+          </div>
+          <div>
+            <p className="d">15 photos</p>
+            <p>Every one edited by me.</p>
+          </div>
+          <div>
+            <p className="d">1–5 days</p>
+            <p>Then they’re in your online gallery.</p>
+          </div>
+          <div className="start-more">
+            <p>
+              Add rollers for ${rollersPrice} total, or book a half day for ${halfDayPrice}.
+            </p>
+            <Link className="btn" href="/pricing">
+              See all rates
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="also" aria-labelledby="also">
+        <h2 id="also" className="d xl">
+          Not a car? <span className="s red nowrap">Still my job.</span>
+        </h2>
+        <div>
+          <article>
+            <div className="shot">
+              <Image src="/gallery/site/event.jpg" alt="Spectators watching a classic Chevrolet roll past at Turkey Rod Run" fill sizes="(max-width: 900px) 100vw, 50vw" />
+            </div>
+            <h3 className="d">Events</h3>
+            <p>Half days, recap films or full coverage, priced for the event.</p>
+          </article>
+          <article>
+            <div className="shot">
+              <Image src="/gallery/site/estate.jpg" alt="Building exterior lit up under a purple dusk sky" fill sizes="(max-width: 900px) 100vw, 50vw" />
+            </div>
+            <h3 className="d">Real estate</h3>
+            <p>MLS-ready photos, inside and out, delivered in high resolution.</p>
+          </article>
+        </div>
+      </section>
+
+      <Questions id="questions" items={faqs} />
+
+      <section className="endcap" aria-labelledby="close">
+        <Image src="/gallery/site/sun.jpg" alt="Silhouette of a sports car against a low golden sun" fill sizes="100vw" />
+        <div className="fade" />
+        <div className="endcap-text">
+          <h2 id="close" className="d xl">
+            It’s been your dream for&nbsp;a&nbsp;while. <span className="s">Let’s show it off.</span>
+          </h2>
+          <Link className="btn" href={startProjectHref}>
+            Start a project
+          </Link>
         </div>
       </section>
     </main>

@@ -35,15 +35,9 @@ export const siteConfig = {
   colorStory:
     'True-to-life color for listings, punch and atmosphere for cars and events, and mood when the story calls for it—graded for wherever your images live.',
   hero: {
-    /**
-     * Poster still. Shown on its own when video is off or motion is reduced.
-     * Dec 5, 2026 — Ryan: splash (loader) stays the blue S650 Mustang,
-     * hero is a DIFFERENT car — the yellow Lamborghini from the
-     * Waterfront Auto Show (Chrome by the Water cover). The loader
-     * crossfades Mustang splash → Lambo hero by design.
-     */
-    imageSrc: '/gallery/waterfront-auto-show-2026/cover.jpg',
-    imageAlt: 'Yellow Lamborghini at the Waterfront Auto Show — ISO.Regret',
+    /** Sits under the splash screen, so the home page's first photo is already cached. */
+    imageSrc: '/gallery/site/mustang.jpg',
+    imageAlt: 'Blue Mustang rolling past at speed',
     /**
      * Muted full-bleed loop. H.264, 1080p, faststart, no audio.
      * Set to '' to use the poster only. Homepage hero is a still roller
@@ -66,25 +60,4 @@ export const siteConfig = {
   ] as const,
   /** Optional “as seen in” — name + link; leave empty to hide */
   press: [] as { name: string; href: string }[],
-  /**
-   * Published rates, Dec 5, 2026 (Ryan): only the $150 starting
-   * price is published — everything else is quoted. The old
-   * higher tiers were removed sitewide; they must not come back.
-   */
-  packages: [
-    {
-      name: 'Essential',
-      price: '$150',
-      priceNote: 'from',
-      bullets: [
-        'Short session, up to 1 hour',
-        '15 edited photos',
-        'Online gallery delivery',
-        'Suits listings, meets & single-car sessions',
-      ],
-      cta: 'Start a project',
-      href: '/contact',
-      featured: true,
-    },
-  ],
 } as const;
